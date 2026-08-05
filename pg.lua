@@ -1,14599 +1,2642 @@
---[[ strong-light seed=160162545 ]]
-local function _D(a,k)local t={}for i=1,#a do t[i]=string.char(bit32.bxor(a[i],bit32.band(k+i*13,255)))end return table.concat(t)end
-local HttpService=game:GetService(_D({238,199,180,189,137,130,134,119,103,120,77},166))
-local RunService=game:GetService(_D({244,198,174,158,191,149,130,104,109,126},166))
-local Players=game:GetService(_D({246,223,161,180,191,149,135},166))
-local LocalPlayer=Players.LocalPlayer
-local lp=LocalPlayer
-local UIS=game:GetService(_D({243,192,165,191,147,137,132,116,122,72,77,71,52,38,63,12},166))
-local w=workspace
-local _0x0tfa=_D({235,202,131,162,180,129,157,102,125},166)
-local _0x1dvn={}
-local _0x2gjy=nil
-local function _0x3pnn()
-if _0x2gjy then
-return
-end
-_0x2gjy=RunService.Heartbeat:Connect(function(dt)
-for _,t in pairs(_0x1dvn)do
-if t.isActive and not t.isActive()then
-t.acc=0
-continue
-end
-local iv=t.getInterval()
-if not iv or iv<=0 then
-t.acc=0
-continue
-end
-t.acc+=dt
-if t.acc>=iv then
-t.acc-=iv
-local ok,err=pcall(t.onTick,dt)
-if not ok then
-warn(_D({253,251,181,175,137,132,156,100,106,70,8},166),tostring(err))
-end
-end
-end
-end)
-end
-function hubSchedRegister(id,getInterval,onTick,isActive)
-_0x1dvn[id]={
-getInterval=getInterval,
-onTick=onTick,
-isActive=isActive,
-acc=0,
-}
-_0x3pnn()
-end
-if not isfolder(_0x0tfa)then
-makefolder(_0x0tfa)
-end
-local _0x5ufy=loadstring(game:HttpGet(_D({206,199,180,189,169,221,219,46,125,114,90,92,55,60,114,4,19,237,229,178,216,214,189,183,183,142,148,97},166)))()
-local _0x6nun=_0x5ufy:CreateWindow({
-Name=_D({244,210,185,171,179,130,152,101,46,94,80,84,47,63,48,12,86,212,249,243,206,216,179},166),
-Icon=0,
-LoadingTitle=_D({244,210,185,171,179,130,152,101,46,82,70,65,39,61,58,8,21,230,176,206,223,222,176,180},166),
-LoadingSubtitle=_D({196,202,224,158,179,149,157,116,125},166),
-ShowText=_D({244,210,185,171,179,130,152,101},166),
-Theme=_D({226,214,166,172,175,139,128},166),
-ToggleUIKeybind="K",
-DisableRayfieldPrompts=false,
-DisableBuildWarnings=false,
-ConfigurationSaving={
-Enabled=false
-},
-Discord={
-Enabled=false,
-Invite=_D({200,220,169,163,172,142,128,100,98,114,70,94},166),
-RememberJoins=true
-},
-KeySystem=false,
-})
-local _0x7jvd={
-MOV_Enabled=false,
-MOV_Speed=16,
-MOV_SpeedMin=16,
-MOV_SpeedMax=19,
-MOV_Jump=50,
-MOV_Fly=false,
-MOV_FlySpeed=200,
-MOV_Follow_Enabled=false,
-MOV_Follow_Speed=220,
-MOV_Follow_Lead=2,
-MOV_Follow_MaxDist=500,
-MOV_Follow_NearRange=4,
-MOV_Follow_Height=2,
-MOV_Follow_SkipFriends=false,
-MOV_Follow_UseThud=false,
-MOV_Noclip=false,
-FugerAR_Enabled=false,
-FugerAR_Freeze=false,
-FugerAR_Detector=false,
-Hub_Binds={},
-AutoPickupToggle=false,
-ChestPickupToggle=false,
-PickupRange=20,
-ItemsDropdown={},
-AutoDropToggle=false,
-AutoDrop_Cooldown=0.02,
-DropItemDropdown=_D({228,223,175,162,190,129,134,116,103,111},166),
-Drop_Items={},
-AutoDropCustomToggle=false,
-CustomDropItem=_D({228,223,175,162,190,129,134,116,103,111},166),
-GT_OnlyFull=false,
-GT_Debug=false,
-GT_Bindings={
-[_D({228,218,167,237,149,139,211,33,70,110,92},166)]="G",
-[_D({239,193,175,163,250,176,149,109,98},166)]="H",
-[_D({225,220,164,237,146,146,128},166)]="J",
-[_D({234,210,164,169,191,149},166)]="K",
-[_D({229,219,165,190,174},166)]="L",
-},
-GT_OnlyAlive=false,
-GT_Range=70,
-GT_Snap=false,
-GT_AllowGround=false,
-GT_Lead=1.5,
-GT_Yaw=0,
-GT_Yofs=0,
-GT_AutoOn=false,
-GT_AutoGodHut=false,
-GT_AutoBuild=_D({228,218,167,237,149,139,211,33,70,110,92},166),
-GT_AutoCD=0.25,
-Farm_Fruit=_D({228,223,175,162,190,129,134,116,103,111},166),
-Farm_AutoPlant=false,
-Farm_AutoPlantFly=false,
-Farm_PlantRange=30,
-Farm_PlantDelay=0.1,
-Farm_AutoHarvest=false,
-Farm_HarvestRange=30,
-Farm_GridStepDelay=0.3,
-Farm_GridFastPlace=false,
-Farm_PlantYaw=27,
-Farm_GridYaw=0,
-Farm_Preview3D=false,
-Farm_GridOverlay=false,
-Farm_GridOverlaySize=16,
-Farm_GridOverlayFollow=false,
-Farm_GridOverlayRotate=false,
-Farm_GridOverlayGap=1,
-Farm_GridOverlayLift=0,
-Farm_GridOverlayTiltRight=0,
-Farm_GridOverlayAutoPlace=false,
-Farm_GridOverlayFlyPlace=false,
-Farm_ZoneA=nil,
-Farm_ZoneB=nil,
-Farm_ZoneCenter=nil,
-Farm_ZoneSide=nil,
-Farm_AutoPlaceZone=false,
-Farm_ZoneFlySpeed=18.5,
-Farm_GridSizeText=_D({148,131,184,255,234},166),
-Farm_PlantTweenSpeed=18,
-F3_Fruit=_D({228,223,175,162,190,129,134,116,103,111},166),
-F3_AutoPlant=false,
-F3_PlantRange=30,
-F3_PlantInteractRange=12,
-F3_PlantDelay=0.05,
-F3_AutoHarvest=false,
-F3_HarvestRange=30,
-F3_TweenRange=120,
-F3_WalkToPlantBox=false,
-F3_WalkToBush=false,
-F3_TweenSpeed=20.7,
-Heal_Enabled=false,
-Heal_Item=_D({228,223,175,162,190,129,134,116,103,111},166),
-Heal_Min=70,
-Heal_Max=90,
-Heal_HB=false,
-Heal_CD=0.02,
-Heal_Tick=0.01,
-Heal_CyclePause=3,
-Heal_Overdrive=false,
-Heal_Burst=3,
-Heal_YieldN=6,
-Heal_Debug=false,
-Loot_Enabled=false,
-Loot_Range=40,
-Loot_Batch=48,
-Loot_CD=0.01,
-Loot_Chests=false,
-Loot_Blacklist=false,
-Loot_Debug=false,
-Loot_Items={},
-ItemTp_Enabled=false,
-ItemTp_Items={},
-ItemTp_ChestRange=500,
-ItemTp_ItemRange=25,
-ItemTp_ChestManualKey="",
-ItemTp_Target=_D({229,219,165,190,174},166),
-ItemTp_PlayerName="",
-ItemTp_Esp=false,
-ItemTp_CD=0.03,
-ItemTp_Batch=12,
-ItemTp_SmartScan=false,
-ItemTp_ScanInterval=0.4,
-ItemTp2_Enabled=false,
-ItemTp2_Items={},
-ItemTp2_ChestRange=20,
-ItemTp2_ItemRange=25,
-ItemTp2_Anchored=false,
-ItemTp2_CD=0.03,
-Opt_NoShadows=false,
-Opt_SmartPhysics=false,
-Opt_Graphics=false,
-Opt_ResourcesHide=false,
-Opt_ResourcesDist=100,
-Opt_ResourcesAlpha=1,
-Opt_DestroyItemsNear=false,
-Opt_DestroyItemsDist=25,
-Opt_Destroy_Items={},
-Opt_Destroy_CustomText="",
-KA_Enabled=false,
-KA_Range=8,
-KA_MaxTargets=1,
-KA_Cooldown=0,
-KA_Speed=_D({229,198,179,185,181,138},166),
-KA_SkipFriends=false,
-KA_HitboxExpand=true,
-KA_HitboxFollow=true,
-AN_Enabled=false,
-AN_Range=38,
-AN_MaxTargets=6,
-AN_PerTargetCD=95,
-AN_CycleCD=24,
-AN_LOS=false,
-AN_Exact=false,
-AN_Debug=false,
-AN_Names={},
-THUD_Active=false,
-THUD_TargetRange=120,
-THUD_NearRange=35,
-THUD_FriendHitRange=18,
-AB_Enabled=false,
-AB_Radius=200,
-AB_SkipFriends=false,
-AB_MinDraw=0.92,
-AB_ProjSpeed=240,
-AB_Lead=1.35,
-AB_PostDraw=0.45,
-AB_FOV=110,
-AB_PreferTHUD=false,
-AB_AimPart=_D({242,220,178,190,181},166),
-AutoRebirth=false,
-MR_Debug=false,
-MR_Period=2,
-MR_Cooldown=3,
-MR_CheckMojo=false,
-MR_MinMojo=0,
-BS_Debug=false,
-BS_Period=0.2,
-BS_Cooldown=0.5,
-BS_AfterRebirth=false,
-AutoBedSpawn=false,
-ESP_Main=false,
-ESP_PureSkins=false,
-ESP_Text=false,
-ESP_TextSize=13,
-ESP_TextOffset=2.5,
-ESP_Style=_D({225,223,161,190,169},166),
-ESP_Pulse=false,
-ESP_ShowHealth=false,
-ESP_God_Enabled=false,
-Atmo_Enabled=false,
-Atmo_Preset=_D({235,202,179,185,179,132},166),
-Atmo_Fog=false,
-Atmo_FogDensity=55,
-Atmo_FogUseCustom=false,
-Atmo_FogColorR=128,
-Atmo_FogColorG=128,
-Atmo_FogColorB=200,
-Atmo_Particles=false,
-Atmo_ParticleStyle=_D({118,18,16,120,11,103,36,181,223,157,248,128},166),
-Atmo_ParticleColorR=255,
-Atmo_ParticleColorG=70,
-Atmo_ParticleColorB=90,
-Atmo_ParticleSize=70,
-Atmo_ParticleCount=40,
-Atmo_ParticleAlpha=85,
-Atmo_ParticleFadeIn=45,
-Atmo_ParticleFadeOut=50,
-Atmo_ParticleLifetime=55,
-Atmo_ParticleSpeed=25,
-Atmo_Bloom=false,
-Atmo_BloomIntensity=45,
-ESP_God_MaxDist=1200,
-ESP_God_Label=false,
-ESP_God_Highlight=false,
-ESP_God_OnlyFull=false,
-Music_Volume=0.45,
-Music_Loop=false,
-Music_Preset=_D({229,219,169,161,182,199,184,110,108,121,81},166),
-Music_CustomId="",
-AFK_Enabled=false,
-AFK_MinInterval=45,
-AFK_MaxInterval=75,
-AFK_UseClick=false,
-AFK_ClickHoldMs=40,
-AFK_Debug=false,
-P3D_Active=false,
-P3D_WindowShow=false,
-P3D_WindowScale=100,
-P3D_Scale=0.8,
-P3D_RotationSpeed=15,
-}
-_G.HubConfigLoading=false
-_G.HubModelDescendantCount=function(model)
-if not model then
-return 0
-end
-local count=0
-for _,_ in ipairs(model:GetDescendants())do
-count+=1
-end
-return count
-end
-do
-local T={}
-_G.HubToast=T
-local core=game:GetService(_D({229,220,178,168,157,146,157},166))
-local _0xanzc=Instance.new(_D({245,208,178,168,191,137,179,116,103},166))
-_0xanzc.Name=_D({238,198,162,153,181,134,135,117,73,110,65},166)
-_0xanzc.ResetOnSpawn=false
-_0xanzc.IgnoreGuiInset=true
-_0xanzc.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
-_0xanzc.DisplayOrder=250
-_0xanzc.Parent=core:FindFirstChild(_D({244,220,162,161,181,159,179,116,103},166))or LocalPlayer:WaitForChild(_D({246,223,161,180,191,149,179,116,103},166))
-local _0xberv=Instance.new(_D({224,193,161,160,191},166))
-_0xberv.Name=_D({242,220,161,190,174,171,157,114,122},166)
-_0xberv.AnchorPoint=Vector2.new(1,1)
-_0xberv.Position=UDim2.new(1,-14,1,-14)
-_0xberv.Size=UDim2.new(0,300,0,0)
-_0xberv.AutomaticSize=Enum.AutomaticSize.Y
-_0xberv.BackgroundTransparency=1
-_0xberv.Parent=_0xanzc
-Instance.new(_D({243,250,140,164,169,147,184,96,119,116,93,65},166),_0xberv).SortOrder=Enum.SortOrder.LayoutOrder
-_0xberv:FindFirstChildOfClass(_D({243,250,140,164,169,147,184,96,119,116,93,65},166)).Padding=UDim.new(0,8)
-_0xberv:FindFirstChildOfClass(_D({243,250,140,164,169,147,184,96,119,116,93,65},166)).VerticalAlignment=Enum.VerticalAlignment.Bottom
-local _0xcgym=0
-function T.show(title,message,isOn)
-_0xcgym+=1
-if _0xcgym>5 then
-for _,ch in ipairs(_0xberv:GetChildren())do
-if ch:IsA(_D({224,193,161,160,191},166))then
-ch:Destroy()
-break
-end
-end
-end
-local _0xdrpn=isOn and Color3.fromRGB(55,200,95)or Color3.fromRGB(220,75,75)
-local card=Instance.new(_D({224,193,161,160,191},166))
-card.Name=_D({242,220,161,190,174},166)
-card.Size=UDim2.new(1,0,0,52)
-card.BackgroundColor3=Color3.fromRGB(18,18,22)
-card.BackgroundTransparency=0.08
-card.BorderSizePixel=0
-card.LayoutOrder=tick()
-card.Parent=_0xberv
-local _0xfjya=Instance.new(_D({243,250,131,162,168,137,145,115},166))
-_0xfjya.CornerRadius=UDim.new(0,8)
-_0xfjya.Parent=card
-local _0x10cqi=Instance.new(_D({224,193,161,160,191},166))
-_0x10cqi.Size=UDim2.new(0,4,1,-8)
-_0x10cqi.Position=UDim2.new(0,6,0,4)
-_0x10cqi.BackgroundColor3=_0xdrpn
-_0x10cqi.BorderSizePixel=0
-_0x10cqi.Parent=card
-Instance.new(_D({243,250,131,162,168,137,145,115},166),_0x10cqi).CornerRadius=UDim.new(0,3)
-local _0x11hmv=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-_0x11hmv.BackgroundTransparency=1
-_0x11hmv.Position=UDim2.new(0,16,0,6)
-_0x11hmv.Size=UDim2.new(1,-20,0,20)
-_0x11hmv.Font=Enum.Font.GothamBold
-_0x11hmv.TextSize=14
-_0x11hmv.TextXAlignment=Enum.TextXAlignment.Left
-_0x11hmv.TextColor3=Color3.fromRGB(245,245,245)
-_0x11hmv.Text=tostring(title or_D({238,198,162},166))
-_0x11hmv.Parent=card
-local _0x12ygd=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-_0x12ygd.BackgroundTransparency=1
-_0x12ygd.Position=UDim2.new(0,16,0,26)
-_0x12ygd.Size=UDim2.new(1,-20,0,18)
-_0x12ygd.Font=Enum.Font.Gotham
-_0x12ygd.TextSize=12
-_0x12ygd.TextXAlignment=Enum.TextXAlignment.Left
-_0x12ygd.TextColor3=Color3.fromRGB(170,170,180)
-_0x12ygd.Text=tostring(message or"")
-_0x12ygd.Parent=card
-task.delay(2.8,function()
-if card.Parent then
-card:Destroy()
-_0xcgym=math.max(0,_0xcgym-1)
-end
-end)
-end
-end
-local _0x13ika={_0x16kgz={},last=0,ttl=60}
-local function _0x14qbu(force)
-if not force and(tick()-_0x13ika.last)<_0x13ika.ttl then
-return
-end
-_0x13ika.last=tick()
-local ok,pages=pcall(function()
-return Players:GetFriendsAsync(LocalPlayer.UserId)
-end)
-if not ok or not pages then
-return
-end
-local _0x16kgz={}
-local guard=0
-repeat
-guard+=1
-local _0x18ekd,page=pcall(function()
-return pages:GetCurrentPage()
-end)
-if _0x18ekd and page then
-for _,f in ipairs(page)do
-if f and f.Id then
-_0x16kgz[f.Id]=true
-end
-end
-end
-if pages.IsFinished then
-break
-end
-local advOk=pcall(function()
-pages:AdvanceToNextPageAsync()
-end)
-if not advOk then
-break
-end
-task.wait()
-until guard>=64
-_0x13ika._0x16kgz=_0x16kgz
-end
-local function _0x1bowv(p)
-if not p or not p.UserId then
-return false
-end
-if _0x13ika._0x16kgz[p.UserId]then
-return true
-end
-local ok,v=pcall(function()
-return LocalPlayer:IsFriendsWith(p.UserId)
-end)
-if ok and v then
-_0x13ika._0x16kgz[p.UserId]=true
-return true
-end
-return false
-end
-task.defer(function()
-pcall(_0x14qbu,true)
-end)
-hubSchedRegister(_D({192,193,169,168,180,131,135,83,107,125,90,80,49,39},166),function()
-return 30
-end,function()
-pcall(_0x14qbu,false)
-end)
-local function _0x1caku(a,b,...)
-local label,fn
-if type(a)==_D({213,199,178,164,180,128},166)then label,fn=a,b else fn=a end
-if type(fn)~=_D({192,198,174,174,174,142,155,111},166)then return false,_D({213,210,166,168,153,134,152,109,52,59,78,91,98,38,47,73,24,236,228,189,203,151,162,164,176,136,140,108,125,113},166)end
-local args=table.pack(...)
-local ok,res=xpcall(function()return fn(table.unpack(args,1,args.n))end,debug and debug.traceback or tostring)
-if not ok then warn((_D({253,251,181,175,135,194,135,33,43,104},166)):format(label and(_D({134,232},166)..label.."]")or"",tostring(res)))end
-return ok,res
-end
-local function _0x20kwp(label,packetObj,_0x176sau)
-if not packetObj or type(packetObj)~=_D({210,210,162,161,191},166)then return false end
-local send=packetObj.send
-if type(send)~=_D({192,198,174,174,174,142,155,111},166)then return false end
-return _0x1caku((label or_D({214,210,163,166,191,147},166)).._D({136,192,165,163,190},166),send,_0x176sau)
-end
-local function _0x21rpd(id)
-if id==nil then
-return nil
-end
-local n=tonumber(id)
-if n and n>0 then
-return n
-end
-return nil
-end
-local PACKET_MIN_INTERVAL=0.03
-local PICKUP_PACKET_MIN_INTERVAL=0.006
-local SWING_PACKET_MIN_INTERVAL=0.15
-local PLACE_PACKET_MIN_INTERVAL=0.25
-local PLACE_GRID_PACKET_MIN_INTERVAL=0.05
-local _0x22bgr={}
-local function _0x23nnr(key)
-local now=tick()
-local _0x25oqd=PACKET_MIN_INTERVAL
-if key==_D({245,196,169,163,189,179,155,110,98},166)then
-return true
-elseif key==_D({246,223,161,174,191,180,128,115,123,120,92,64,48,42},166)or(type(key)==_D({213,199,178,164,180,128},166)and key:sub(1,15)==_D({246,223,161,174,191,180,128,115,123,120,92,64,48,42,102},166))then
-if type(key)==_D({213,199,178,164,180,128},166)and key==_D({246,223,161,174,191,180,128,115,123,120,92,64,48,42,102,47,23,241,253,218,216,222,160},166)then
-_0x25oqd=PLACE_GRID_PACKET_MIN_INTERVAL
-else
-_0x25oqd=PLACE_PACKET_MIN_INTERVAL
-end
-elseif key==_D({239,221,180,168,168,134,151,117,93,111,90,64,33,59,41,27,19},166)then
-_0x25oqd=PACKET_MIN_INTERVAL
-elseif key==_D({246,218,163,166,175,151},166)or(type(key)==_D({213,199,178,164,180,128},166)and key:sub(1,7)==_D({246,218,163,166,175,151,206},166))then
-_0x25oqd=PICKUP_PACKET_MIN_INTERVAL
-elseif key==_D({224,220,178,174,191,174,154,117,107,105,73,86,54},166)or(type(key)==_D({213,199,178,164,180,128},166)and key:sub(1,15)==_D({224,220,178,174,191,174,154,117,107,105,73,86,54,117},166))then
-_0x25oqd=PICKUP_PACKET_MIN_INTERVAL
-end
-local last=_0x22bgr[key]
-if last and(now-last)<_0x25oqd then return false end
-_0x22bgr[key]=now
-return true
-end
-local function _0x27vbu()
-local rep=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-local mods=rep:WaitForChild(_D({235,220,164,184,182,130,135},166),3)
-local pMod=mods and(mods:FindFirstChild(_D({246,210,163,166,191,147,135},166))or mods:FindFirstChild(_D({246,210,163,166,191,147,135,82,102,122,90,80,38},166)))
-return pMod and require(pMod)or{}
-end
-local _0x2bmmo=_0x27vbu()
-local function _0x2cjhb()
-local pg=LocalPlayer:FindFirstChild(_D({246,223,161,180,191,149,179,116,103},166))
-if not pg then return nil end
-local mg=pg:FindFirstChild(_D({235,210,169,163,157,146,157},166))
-if not mg then return nil end
-local rp=mg:FindFirstChild(_D({244,218,167,165,174,183,149,111,107,119},166))
-if not rp then return nil end
-local inv=rp:FindFirstChild(_D({239,221,182,168,180,147,155,115,119},166))
-if not inv then return nil end
-return inv:FindFirstChild(_D({234,218,179,185},166))
-end
-local function _0x2ewlh(itemName)
-local list=_0x2cjhb()
-if not list then return nil end
-for _,child in ipairs(list:GetChildren())do
-if child:IsA(_D({239,222,161,170,191,171,149,99,107,119},166))and child.Name==itemName then
-return child.LayoutOrder
-end
-end
-return nil
-end
-local function _0x30vmm(slot)
-if not slot then return false end
-if _0x2bmmo.UseBagItem and _0x2bmmo.UseBagItem.send then
-pcall(function()_0x2bmmo.UseBagItem.send(slot)end)
-return true
-end
-if _0x2bmmo.ConsumeBagItem and _0x2bmmo.ConsumeBagItem.send then
-pcall(function()_0x2bmmo.ConsumeBagItem.send(slot)end)
-return true
-end
-if _0x2bmmo.ConsumeItem and _0x2bmmo.ConsumeItem.send then
-pcall(function()_0x2bmmo.ConsumeItem.send(slot)end)
-return true
-end
-if _0x2bmmo.UseItem and _0x2bmmo.UseItem.send then
-pcall(function()_0x2bmmo.UseItem.send(slot)end)
-return true
-end
-return false
-end
-local FRUIT_TO_ITEM_ID={
-Bloodfruit=94,Bluefruit=377,Lemon=99,Coconut=1,Jelly=604,Banana=606,Orange=602,
-Oddberry=32,Berry=35,Strangefruit=302,Strawberry=282,Sunfruit=128,Pumpkin=80,
-[_D({246,193,169,174,177,139,141,33,94,126,73,71},166)]=378,Apple=243,Barley=247,Cloudberry=101,Carrot=147,
-Essence=28,
-}
-local function _0x31wvp(name)
-if type(name)~=_D({213,199,178,164,180,128},166)then
-return nil
-end
-local t=_G.fruittoitemid
-if t and t[name]then
-return t[name]
-end
-return FRUIT_TO_ITEM_ID[name]
-end
-local function _0x32dug(val)
-if type(val)==_D({213,199,178,164,180,128},166)and val~=""then
-return val
-end
-if type(val)==_D({210,210,162,161,191},166)then
-if type(val[1])==_D({213,199,178,164,180,128},166)and val[1]~=""then
-return val[1]
-end
-for k,v in pairs(val)do
-if type(v)==_D({213,199,178,164,180,128},166)and v~=""then
-return v
-end
-if type(k)==_D({213,199,178,164,180,128},166)and k~=""and v==true then
-return k
-end
-end
-end
-return_D({228,223,175,162,190,129,134,116,103,111},166)
-end
-local function _0x33lzs(val)
-local name=_0x32dug(val)
-return _0x31wvp(name)or FRUIT_TO_ITEM_ID.Bloodfruit
-end
-local function _0x35khb(val)
-if type(val)==_D({213,199,178,164,180,128},166)and val~=""then
-return{[val]=true}
-end
-if type(val)~=_D({210,210,162,161,191},166)then
-return{}
-end
-if val[1]~=nil then
-local m={}
-for _,n in ipairs(val)do
-if type(n)==_D({213,199,178,164,180,128},166)and n~=""then
-m[n]=true
-end
-end
-return m
-end
-local m={}
-for k,v in pairs(val)do
-if type(k)==_D({200,198,173,175,191,149},166)and type(v)==_D({213,199,178,164,180,128},166)and v~=""then
-m[v]=true
-elseif v then
-m[k]=true
-end
-end
-return m
-end
-local function _0x36qqc(val)
-local map=_0x35khb(val)
-local list={}
-for name,on in pairs(map)do
-if on then
-list[#list+1]=name
-end
-end
-table.sort(list)
-return list
-end
-local function _0x38chd(val)
-return _0x35khb(val)
-end
-local function _0x39mls(id)
-if not id then return false end
-if _0x2bmmo.ConsumeItem and _0x2bmmo.ConsumeItem.send then
-pcall(function()_0x2bmmo.ConsumeItem.send(id)end)
-return true
-end
-if _0x2bmmo.UseItem and _0x2bmmo.UseItem.send then
-pcall(function()_0x2bmmo.UseItem.send({_0x36aebw=id})end)
-return true
-end
-if _0x2bmmo.Eat and _0x2bmmo.Eat.send then
-pcall(function()_0x2bmmo.Eat.send(id)end)
-return true
-end
-if _0x2bmmo.EatFood and _0x2bmmo.EatFood.send then
-pcall(function()_0x2bmmo.EatFood.send(id)end)
-return true
-end
-return false
-end
-local function _0x3alxy(str)
-if typeof(str)~=_D({213,199,178,164,180,128},166)then
-return str
-end
-if#str<3 then
-return 0
-end
-local b1,b2,b3=string.byte(str,-4,-2)
-return(b1 or 0)+(b2 or 0)*256+(b3 or 0)*65536
-end
-local KA_BUF_LEN=35
-local KA_EID_OFFSET=4
-local KA_COUNT_OFFSET=2
-local _0x3bfuf=nil
-local KA_DEFAULT_HEX={
-0x00,0x13,0x01,0x00,0x99,0x31,0x00,0x00,0x00,0x95,0x63,0xDC,0xC3,0x01,0x00,
-0x40,0x00,0xF1,0xC2,0x3C,0xC3,0x00,0x00,0x76,0xB6,0x00,0x00,0xF0,0x17,0x51,
-0xD9,0x87,0x83,0xDA,0x41,
-}
-local function _0x3cxpk(fn)
-if type(newcclosure)==_D({192,198,174,174,174,142,155,111},166)then
-local ok,_0x3duha=pcall(newcclosure,fn)
-if ok and _0x3duha then
-return _0x3duha
-end
-end
-return fn
-end
-local _0x3erdm=false
-local _0x3febc=false
-local HUB_SLASH_SRC=_D({193,210,173,168,224,160,145,117,93,126,90,67,43,44,57,65,84,209,245,237,198,222,167,176,170,142,156,86,102,112,94,88,33,54,66,68,84,192,245,204,203,149,188,186,141,131,210,90,122,66,67,85},166)
-local function _0x40yet()
-if not _0x2bmmo or not _0x2bmmo.SwingTool or type(_0x2bmmo.SwingTool.send)~=_D({192,198,174,174,174,142,155,111},166)then
-if type(_0x27vbu)==_D({192,198,174,174,174,142,155,111},166)then
-local ok,res=pcall(_0x27vbu)
-if ok and type(res)==_D({210,210,162,161,191},166)then
-_0x2bmmo=res
-end
-end
-end
-return _0x2bmmo and _0x2bmmo.SwingTool and type(_0x2bmmo.SwingTool.send)==_D({192,198,174,174,174,142,155,111},166)
-end
-local function _0x41mja()
-return _0x3erdm or _0x40yet()or _0x3febc
-end
-local function _0x42yvc()
-if _0x3erdm then
-return true
-end
-if type(debug)~=_D({210,210,162,161,191},166)or type(debug.info)~=_D({192,198,174,174,174,142,155,111},166)then
-return _0x40yet()
-end
-local _0x43ntn=debug.info
-local _0x44dok=nil
-pcall(function()
-local tool=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166)):FindFirstChild(_D({225,210,173,168},166))
-tool=tool and tool:FindFirstChild(_D({210,220,175,161},166))
-local slash=tool and tool:FindFirstChild(_D({245,223,161,190,178},166))
-if slash then
-_0x44dok=require(slash)
-end
-end)
-local _0x47zkq=pcall(function()
-debug.info=_0x3cxpk(function(level,field,...)
-local _0x48mfe=true
-if type(checkcaller)==_D({192,198,174,174,174,142,155,111},166)then
-_0x48mfe=checkcaller()~=true
-end
-if _0x48mfe then
-if field=="s"then
-return HUB_SLASH_SRC
-elseif field=="n"then
-return""
-elseif field=="f"then
-return _0x44dok or _0x43ntn(level,field,...)
-end
-end
-return _0x43ntn(level,field,...)
-end)
-end)
-if _0x47zkq then
-_0x3erdm=true
-return true
-end
-return _0x40yet()
-end
-local function _0x49fyd()
-local HR=_G.HubR
-local _0x4awoy=tonumber(HR and HR.kaRange)or tonumber(_0x7jvd.KA_Range)or 8
-local _0x4bjoh=tonumber(HR and HR.anRange)or tonumber(_0x7jvd.AN_Range)or 38
-local r=_0x4awoy
-if HR and HR.anEnabled and HR.kaEnabled then
-r=math.max(_0x4awoy,_0x4bjoh)
-elseif HR and HR.anEnabled then
-r=_0x4bjoh
-end
-local s=math.clamp(r*2,8,200)
-_G.size=Vector3.new(s,s,s)
-_G.changecf=_0x7jvd.KA_HitboxFollow~=false
-local root=HR and HR.root
-if(not root or not root.Parent)and LocalPlayer.Character then
-root=LocalPlayer.Character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-end
-if root and root.Parent then
-_G.cf=root.CFrame
-end
-end
-local function _0x4dyku()
-if _0x3febc then
-_0x49fyd()
-return true
-end
-if type(hookmetamethod)~=_D({192,198,174,174,174,142,155,111},166)then
-return false
-end
-_0x49fyd()
-local ok=pcall(function()
-local old
-old=hookmetamethod(game,_D({249,236,174,172,183,130,151,96,98,119},166),_0x3cxpk(function(self,...)
-local _0x4fzfd=getnamecallmethod()
-if self==workspace and _0x4fzfd==_D({225,214,180,157,187,149,128,67,97,110,70,81,49,6,50,43,25,251},166)then
-local args={...}
-if typeof(args[1])==_D({229,245,178,172,183,130},166)and typeof(args[2])==_D({240,214,163,185,181,149,199},166)then
-args[2]=_G.size or Vector3.new(50,50,50)
-if _G.changecf then
-local cf=_G.cf
-if typeof(cf)~=_D({229,245,178,172,183,130},166)then
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-cf=hrp and hrp.CFrame
-end
-if typeof(cf)==_D({229,245,178,172,183,130},166)then
-args[1]=cf
-end
-end
-return old(self,unpack(args))
-end
-end
-return old(self,...)
-end))
-end)
-if not ok then
-return false
-end
-_0x3febc=true
-return true
-end
-local function _0x51wpu()
-_0x42yvc()
-if _0x7jvd.KA_HitboxExpand~=false then
-_0x4dyku()
-_0x49fyd()
-end
-end
-local function _0x52dck()
-if _0x3bfuf then
-return
-end
-_0x3bfuf=buffer.create(KA_BUF_LEN)
-for i,v in ipairs(KA_DEFAULT_HEX)do
-buffer.writeu8(_0x3bfuf,i-1,v)
-end
-end
-local function _0x53dga(buf)
-if typeof(buf)~=_D({196,198,166,171,191,149},166)or buffer.len(buf)~=KA_BUF_LEN then
-return
-end
-_0x3bfuf=buffer.create(KA_BUF_LEN)
-buffer.copy(_0x3bfuf,0,buf,0,KA_BUF_LEN)
-end
-local function _0x54etm(entityIds)
-if not _0x2bmmo or not _0x2bmmo.SwingTool or type(_0x2bmmo.SwingTool.send)~=_D({192,198,174,174,174,142,155,111},166)then
-if not _0x2bmmo or not next(_0x2bmmo)then
-_0x2bmmo=_0x27vbu()
-end
-end
-if not _0x2bmmo or not _0x2bmmo.SwingTool or type(_0x2bmmo.SwingTool.send)~=_D({192,198,174,174,174,142,155,111},166)then
-return false
-end
-local rag={}
-if type(entityIds)~=_D({210,210,162,161,191},166)then
-entityIds={entityIds}
-end
-for i=1,#entityIds do
-local id=tonumber(entityIds[i])
-if id and id>0 then
-rag[#rag+1]={entityID=id}
-end
-end
-if#rag==0 then
-return false
-end
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not hrp then
-return false
-end
-local ts=workspace:GetServerTimeNow()
-_0x51wpu()
-local ok=pcall(function()
-_0x2bmmo.SwingTool.send({
-entityIDs=rag,
-cframe=hrp.CFrame,
-timestamp=ts,
-})
-end)
-return ok==true
-end
-local function _0x56kzp(_0x5btzk,entityId)
-local eid=tonumber(entityId)
-if not eid or eid<=0 then
-return false
-end
-if not _0x23nnr(_D({245,196,169,163,189,179,155,110,98},166))then
-return false
-end
-if _0x54etm({eid})then
-return true
-end
-if not _0x5btzk then
-return false
-end
-_0x52dck()
-local b=buffer.create(KA_BUF_LEN)
-buffer.copy(b,0,_0x3bfuf,0,KA_BUF_LEN)
-buffer.writeu8(b,KA_COUNT_OFFSET,1)
-buffer.writeu32(b,KA_EID_OFFSET,eid)
-_G.__kaSending=true
-local ok=pcall(function()
-_0x5btzk:FireServer(b)
-end)
-_G.__kaSending=false
-return ok
-end
-local function _0x58epb(entityIds)
-if type(entityIds)~=_D({210,210,162,161,191},166)or#entityIds==0 then
-return false
-end
-if not _0x23nnr(_D({245,196,169,163,189,179,155,110,98},166))then
-return false
-end
-if _0x54etm(entityIds)then
-return true
-end
-local rep=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-local bn=rep:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166))
-local _0x59qwp=false
-for i=1,math.min(#entityIds,8)do
-if _0x56kzp(bn,entityIds[i])then
-_0x59qwp=true
-end
-end
-return _0x59qwp
-end
-_G.hubSwing=_0x58epb
-_G._0x42yvc=_0x42yvc
-_G._0x4dyku=_0x4dyku
-local function _0x5akcn(targets,packett,itemid)
-local rep=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-local _0x5btzk=rep:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166))or rep:WaitForChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166),5)
-if packett==_D({213,196,169,163,189},166)then
-local eids=typeof(targets)==_D({210,210,162,161,191},166)and targets or{targets}
-if#eids==0 then
-return
-end
-if _0x58epb(eids)then
-return
-end
-if not _0x5btzk then
-return
-end
-for i=1,math.min(#eids,8)do
-_0x56kzp(_0x5btzk,eids[i])
-end
-elseif packett==_D({244,157,176,164,185,140,129,113},166)then
-local eid=tonumber(targets)
-if not eid or not _0x23nnr(_D({246,218,163,166,175,151,206},166)..eid)then return end
-local PICKUP_ID=231
-if eid then
-local b=buffer.create(5)
-buffer.writeu8(b,0,PICKUP_ID)
-buffer.writeu32(b,1,eid)
-_G.__kaSending=true
-_0x5btzk:FireServer(b)
-_G.__kaSending=false
-end
-elseif packett==_D({207,221,180,168,168,134,151,117,125,111,90,64,33,59,41,27,19},166)then
-if not _0x2bmmo or not next(_0x2bmmo)then
-_0x2bmmo=_0x27vbu()
-end
-if _0x2bmmo.InteractStructure and _0x2bmmo.InteractStructure.send then
-local _0x5dghr=typeof(targets)==_D({213,199,178,164,180,128},166)and _0x3alxy(targets)or tonumber(targets)
-local iid=tonumber(itemid)
-if _0x5dghr and typeof(_0x5dghr)==_D({200,198,173,175,191,149},166)and iid then
-pcall(function()
-_0x2bmmo.InteractStructure.send({entityID=_0x5dghr,_0x36aebw=iid})
-end)
-end
-end
-elseif packett==_D({210,220,167,170,182,130,144,110,97,105},166)then
-if not _0x2bmmo or not next(_0x2bmmo)then
-_0x2bmmo=_0x27vbu()
-end
-if _0x2bmmo.ToggleDoor and _0x2bmmo.ToggleDoor.send then
-local _0x5dghr=typeof(targets)==_D({213,199,178,164,180,128},166)and _0x3alxy(targets)or tonumber(targets)
-if _0x5dghr and typeof(_0x5dghr)==_D({200,198,173,175,191,149},166)then
-pcall(function()
-_0x2bmmo.ToggleDoor.send(_0x5dghr)
-end)
-end
-end
-end
-end
-_G.HubR={
-UIElements={},
-Move={
-Enabled=_0x7jvd.MOV_Enabled,
-Speed=_0x7jvd.MOV_Speed,
-Jump=_0x7jvd.MOV_Jump,
-Fly=_0x7jvd.MOV_Fly==true,
-FlySpeed=_0x7jvd.MOV_FlySpeed or 200,
-},
-flyBodyVelocity=nil,
-flyLinearVelocity=nil,
-flyAttachment=nil,
-plr=nil,
-char=nil,
-root=nil,
-hum=nil,
-rs=nil,
-fugerAREnabled=_0x7jvd.FugerAR_Enabled,
-fugerARConnection=nil,
-fugerARRenderConnection=nil,
-fugerARSteppedConnection=nil,
-fugerLastPosition=nil,
-fugerTargetPosition=nil,
-fugerLastValidPosition=nil,
-fugerFreezePosition=nil,
-fugerForceAnchorUntil=0,
-fugerDetServerPos=nil,
-fugerDetShowUntil=0,
-fugerDetFolder=nil,
-fugerDetGreen=nil,
-fugerDetRed=nil,
-fugerDetBeam=nil,
-autoPickupEnabled=_0x7jvd.AutoPickupToggle,
-chestPickupEnabled=_0x7jvd.ChestPickupToggle,
-pickupRange=_0x7jvd.PickupRange,
-selecteditems=_0x7jvd.ItemsDropdown or{},
-autoDropEnabled=_0x7jvd.AutoDropToggle,
-autoDropCustomEnabled=_0x7jvd.AutoDropCustomToggle,
-dropItem=_0x32dug(_0x7jvd.DropItemDropdown),
-dropItemSel={},
-customDropItem=tostring(_0x7jvd.CustomDropItem or_D({228,223,175,162,190,129,134,116,103,111},166)),
-itemTpEnabled=_0x7jvd.ItemTp_Enabled==true,
-itemTp2Enabled=_0x7jvd.ItemTp2_Enabled==true,
-dropDebounce=0,
-dropCooldown=tonumber(_0x7jvd.AutoDrop_Cooldown)or 0.02,
-farm_fruit_v=_0x32dug(_0x7jvd.Farm_Fruit),
-farm_auto_plant_v=_0x7jvd.Farm_AutoPlant,
-farm_auto_plant_fly_v=_0x7jvd.Farm_AutoPlantFly==true,
-farm_plant_range_v=_0x7jvd.Farm_PlantRange,
-farm_plant_delay_v=_0x7jvd.Farm_PlantDelay,
-farm_auto_harvest_v=_0x7jvd.Farm_AutoHarvest,
-farm_harvest_range_v=_0x7jvd.Farm_HarvestRange,
-farm_grid_step_v=_0x7jvd.Farm_GridStepDelay,
-farm_plant_yaw_v=45,
-farm_grid_yaw_v=_0x7jvd.Farm_GridYaw or 0,
-farm_preview_on_v=_0x7jvd.Farm_Preview3D,
-farm_grid_overlay_v=_0x7jvd.Farm_GridOverlay==true,
-farm_grid_overlay_size_v=tonumber(_0x7jvd.Farm_GridOverlaySize)or 16,
-farm_grid_overlay_follow_v=_0x7jvd.Farm_GridOverlayFollow~=false,
-farm_grid_overlay_rotate_v=_0x7jvd.Farm_GridOverlayRotate~=false,
-farm_grid_overlay_gap_v=tonumber(_0x7jvd.Farm_GridOverlayGap)or 1,
-farm_grid_overlay_lift_v=tonumber(_0x7jvd.Farm_GridOverlayLift)or 0,
-farm_grid_overlay_tilt_right_v=tonumber(_0x7jvd.Farm_GridOverlayTiltRight)or 0,
-farm_grid_overlay_auto_place_v=_0x7jvd.Farm_GridOverlayAutoPlace==true,
-farm_grid_overlay_fly_place_v=_0x7jvd.Farm_GridOverlayFlyPlace==true,
-farm_zone_fly_speed_v=tonumber(_0x7jvd.Farm_ZoneFlySpeed)or 18.5,
-farmGridOverlayFolder=nil,
-farmGridOverlayConn=nil,
-farmGridOverlayCells={},
-farmGridOverlayAnchor=nil,
-farmGridOverlayFixedYaw=nil,
-farm_auto_place_zone_v=_0x7jvd.Farm_AutoPlaceZone==true,
-farmPreviewFolder=nil,
-farmPreviewMouse=nil,
-farmPreviewConn=nil,
-farmPlantYawLockConn=nil,
-farmHrpPlantYawLockConn=nil,
-farmZoneFolder=nil,
-farmPreviewAdornee=nil,
-farmPerfectGridFolder=nil,
-farmPerfectZoneLayout=nil,
-farmPlantHitboxMeta=nil,
-farmPreviewGrid={},
-gt_only_full_v=_0x7jvd.GT_OnlyFull,
-gt_only_alive_v=_0x7jvd.GT_OnlyAlive,
-gt_range_v=_0x7jvd.GT_Range,
-gt_snap_v=_0x7jvd.GT_Snap,
-gt_allow_ground_v=_0x7jvd.GT_AllowGround,
-gt_lead_v=_0x7jvd.GT_Lead,
-gt_yaw_v=_0x7jvd.GT_Yaw,
-gt_yofs_v=_0x7jvd.GT_Yofs,
-gt_debug_v=_0x7jvd.GT_Debug,
-gt_auto_on_v=_0x7jvd.GT_AutoOn,
-gt_auto_god_hut_v=_0x7jvd.GT_AutoGodHut==true,
-gt_auto_build_v=_0x7jvd.GT_AutoBuild,
-gt_auto_cd_v=_0x7jvd.GT_AutoCD,
-awaitingRebindFor=nil,
-configName=_D({194,214,166,172,175,139,128},166),
-noclipEnabled=_0x7jvd.MOV_Noclip==true,
-noclipStepConn=nil,
-noclipRenderConn=nil,
-noclipCollideCache={},
-healEnabled=_0x7jvd.Heal_Enabled,
-healItem=_0x7jvd.Heal_Item,
-healMin=_0x7jvd.Heal_Min,
-healMax=_0x7jvd.Heal_Max,
-healHB=_0x7jvd.Heal_HB,
-healCD=_0x7jvd.Heal_CD,
-healTick=_0x7jvd.Heal_Tick,
-healCyclePause=_0x7jvd.Heal_CyclePause,
-healOverdrive=_0x7jvd.Heal_Overdrive,
-healBurst=_0x7jvd.Heal_Burst,
-healYieldN=_0x7jvd.Heal_YieldN,
-healDebug=_0x7jvd.Heal_Debug,
-lootOn=_0x7jvd.Loot_Enabled,
-lootRange=_0x7jvd.Loot_Range,
-lootBatch=_0x7jvd.Loot_Batch,
-lootCd=_0x7jvd.Loot_CD,
-lootChests=_0x7jvd.Loot_Chests,
-lootBlacklist=_0x7jvd.Loot_Blacklist,
-lootDebug=_0x7jvd.Loot_Debug,
-lootItemSel=nil,
-itemTpItemSel={},
-itemTp2ItemSel={},
-kaEnabled=_0x7jvd.KA_Enabled,
-kaRange=_0x7jvd.KA_Range,
-kaMaxTargets=_0x7jvd.KA_MaxTargets,
-kaCooldown=_0x7jvd.KA_Cooldown,
-kaSkipFriends=_0x7jvd.KA_SkipFriends==true,
-anEnabled=_0x7jvd.AN_Enabled==true,
-anRange=_0x7jvd.AN_Range or 38,
-anMaxTargets=_0x7jvd.AN_MaxTargets or 6,
-anPerTargetCD=_0x7jvd.AN_PerTargetCD or 95,
-anCycleCD=_0x7jvd.AN_CycleCD or 24,
-anLOS=_0x7jvd.AN_LOS==true,
-anExact=_0x7jvd.AN_Exact==true,
-anDebug=_0x7jvd.AN_Debug==true,
-anNameSet={},
-abEnabled=_0x7jvd.AB_Enabled==true,
-abRadius=_0x7jvd.AB_Radius or 200,
-abSkipFriends=_0x7jvd.AB_SkipFriends~=false,
-abMinDraw=_0x7jvd.AB_MinDraw or 0.92,
-abAimBone=_0x7jvd.AB_AimPart or_D({242,220,178,190,181},166),
-abProjSpeed=_0x7jvd.AB_ProjSpeed or 240,
-abLeadMult=_0x7jvd.AB_Lead or 1.35,
-abPostDraw=_0x7jvd.AB_PostDraw or 0.45,
-abFov=_0x7jvd.AB_FOV or 110,
-abPreferThud=_0x7jvd.AB_PreferTHUD~=false,
-ESP_Enabled=_0x7jvd.ESP_Main,
-ESP_PureSkins=_0x7jvd.ESP_PureSkins,
-ESP_Names=_0x7jvd.ESP_Text,
-ESP_TextSize=_0x7jvd.ESP_TextSize,
-ESP_TextOffset=_0x7jvd.ESP_TextOffset,
-ESP_Style=_0x7jvd.ESP_Style or_D({225,223,161,190,169},166),
-ESP_Pulse=_0x7jvd.ESP_Pulse~=false,
-ESP_ShowHealth=_0x7jvd.ESP_ShowHealth~=false,
-ESP_God_Enabled=_0x7jvd.ESP_God_Enabled==true,
-ESP_God_MaxDist=_0x7jvd.ESP_God_MaxDist or 1200,
-ESP_God_Label=_0x7jvd.ESP_God_Label~=false,
-ESP_God_Highlight=_0x7jvd.ESP_God_Highlight~=false,
-ESP_God_OnlyFull=_0x7jvd.ESP_God_OnlyFull==true,
-Music_Volume=tonumber(_0x7jvd.Music_Volume)or 0.45,
-Music_Loop=_0x7jvd.Music_Loop~=false,
-Music_Preset=_0x7jvd.Music_Preset or_D({229,219,169,161,182,199,184,110,108,121,81},166),
-Music_CustomId=_0x7jvd.Music_CustomId or"",
-P3D_Active=_0x7jvd.P3D_Active,
-P3D_Scale=_0x7jvd.P3D_Scale,
-P3D_RotationSpeed=_0x7jvd.P3D_RotationSpeed,
-rebuildViewportModel=nil,
-pickup=nil,
-hubSendPlaceStructure=nil,
-hubGetPlacePackets=nil,
-hubSnapGround=nil,
-updateAntiRubberband=nil,
-updateFugerAntiRubberband=nil,
-updateNoclip=nil,
-applyMovement=nil,
-applyFly=nil,
-stopFly=nil,
-ensureFlyConstraint=nil,
-farmStartPreviewLoop=nil,
-farmStopPreviewLoop=nil,
-farmUpdateZoneVisuals=nil,
-farmShowGridPreviewsRect=nil,
-farmUpdateGridSizePreview=nil,
-farm_grid_size_text_v=tostring(_0x7jvd.Farm_GridSizeText or_D({148,131,184,255,234},166)),
-SaveConfig=nil,
-LoadConfig=nil,
-}
-_0x7jvd.DropItemDropdown=_G.HubR.dropItem
-_0x7jvd.Farm_Fruit=_G.HubR.farm_fruit_v
-local R=_G.HubR
-_0x7jvd.KA_Speed=_D({229,198,179,185,181,138},166)
-R.kaCooldown=tonumber(_0x7jvd.KA_Cooldown)or 0
-do
-local _0x5figf=nil
-local HUB_BIND_REGISTRY={}
-local HUB_MOVEMENT_BIND_IDS={}
-local HUB_COMBAT_BIND_IDS={}
-local HUB_ANT_BIND_IDS={}
-local MOUSE_INPUT_TO_BIND={}
-local HUB_BIND_TO_KEYCODE={}
-local function _0x60qjz(name)
-local ok,value=pcall(function()
-return Enum.UserInputType[name]
-end)
-if ok then
-return value
-end
-return nil
-end
-local function _0x62gfm(name)
-local ok,value=pcall(function()
-return Enum.KeyCode[name]
-end)
-if ok then
-return value
-end
-return nil
-end
-for _,mouseName in ipairs({_D({235,220,181,190,191,165,129,117,122,116,70,4},166),_D({235,220,181,190,191,165,129,117,122,116,70,7},166),_D({235,220,181,190,191,165,129,117,122,116,70,6},166),_D({235,220,181,190,191,165,129,117,122,116,70,1},166),_D({235,220,181,190,191,165,129,117,122,116,70,0},166)})do
-local ut=_0x60qjz(mouseName)
-if ut then
-MOUSE_INPUT_TO_BIND[ut]=mouseName
-end
-end
-local HUB_MOUSE_KEY_ALIASES={
-MouseButton4=_D({228,198,180,185,181,137,172,48},166),
-MouseButton5=_D({228,198,180,185,181,137,172,51},166),
-Button4=_D({228,198,180,185,181,137,172,48},166),
-Button5=_D({228,198,180,185,181,137,172,51},166),
-X1=_D({228,198,180,185,181,137,172,48},166),
-X2=_D({228,198,180,185,181,137,172,51},166),
-}
-for bindLabel,keyName in pairs(HUB_MOUSE_KEY_ALIASES)do
-local kc=_0x62gfm(keyName)
-if kc then
-HUB_BIND_TO_KEYCODE[bindLabel]=kc
-end
-end
-local HUB_KEYCODE_TO_BIND_LABEL={
-ButtonX1=_D({235,220,181,190,191,165,129,117,122,116,70,1},166),
-ButtonX2=_D({235,220,181,190,191,165,129,117,122,116,70,0},166),
-}
-local function _0x63gpn(input)
-if input.UserInputType==Enum.UserInputType.Keyboard then
-if input.KeyCode==Enum.KeyCode.Unknown or input.KeyCode==Enum.KeyCode.Escape then
-return nil
-end
-return HUB_KEYCODE_TO_BIND_LABEL[input.KeyCode.Name]or input.KeyCode.Name
-end
-return MOUSE_INPUT_TO_BIND[input.UserInputType]
-end
-local function _0x64tge(_0x394xbx,input)
-if not _0x394xbx or _0x394xbx==""then
-return false
-end
-local cap=_0x63gpn(input)
-if cap and cap==_0x394xbx then
-return true
-end
-local ut=_0x60qjz(_0x394xbx)
-if ut and input.UserInputType==ut then
-return true
-end
-local kc=HUB_BIND_TO_KEYCODE[_0x394xbx]
-if kc then
-if input.UserInputType==Enum.UserInputType.Keyboard and input.KeyCode==kc then
-return true
-end
-if input.KeyCode==kc then
-return true
-end
-end
-return false
-end
-local function _0x66xej()
-local pg=LocalPlayer:FindFirstChildOfClass(_D({246,223,161,180,191,149,179,116,103},166))
-if not pg then
-return false
-end
-local loc=UIS:GetMouseLocation()
-for _,sg in ipairs(pg:GetChildren())do
-if sg:IsA(_D({245,208,178,168,191,137,179,116,103},166))and sg.Enabled then
-local n=string.lower(sg.Name)
-if n:find(_D({212,210,185,171,179,130,152,101},166),1,true)or sg:GetAttribute(_D({244,210,185,171,179,130,152,101},166))then
-for _,gui in ipairs(sg:GetDescendants())do
-if gui:IsA(_D({225,198,169,130,184,141,145,98,122},166))and gui.Visible then
-local ap,asz=gui.AbsolutePosition,gui.AbsoluteSize
-if asz.X>4 and asz.Y>4
-and loc.X>=ap.X and loc.X<=ap.X+asz.X
-and loc.Y>=ap.Y and loc.Y<=ap.Y+asz.Y then
-return true
-end
-end
-end
-end
-end
-end
-return false
-end
-local function _0x69bxz(id)
-local s=_0x7jvd.Hub_Binds and _0x7jvd.Hub_Binds[id]
-if s and s~=""then
-return s
-end
-return_D({118,14,16,120,11,101},166)
-end
-function _G.hubSyncToggle(flagKey,value)
-if _G.HubConfigLoading then
-return
-end
-pcall(function()
-local el=_G.HubR and _G.HubR.UIElements
-if el and el[flagKey]and el[flagKey].Set then
-el[flagKey]:Set(value)
-end
-end)
-end
-local function _0x6aerw(id,label,tab,onToggle)
-if not _0x7jvd.Hub_Binds then
-_0x7jvd.Hub_Binds={}
-end
-if _0x7jvd.Hub_Binds[id]==nil then
-_0x7jvd.Hub_Binds[id]=""
-end
-HUB_BIND_REGISTRY[id]={
-label=label,
-tab=tab,
-kind=_D({210,220,167,170,182,130},166),
-onToggle=onToggle,
-}
-if tab==_D({235,220,182,168,183,130,154,117},166)then
-table.insert(HUB_MOVEMENT_BIND_IDS,id)
-elseif tab==_D({229,220,173,175,187,147},166)then
-table.insert(HUB_COMBAT_BIND_IDS,id)
-elseif tab==_D({231,221,180,142,181,138,150,96,122},166)then
-table.insert(HUB_ANT_BIND_IDS,id)
-end
-end
-local function _0x6bzuc(id,label,tab,onPress)
-if not _0x7jvd.Hub_Binds then
-_0x7jvd.Hub_Binds={}
-end
-if _0x7jvd.Hub_Binds[id]==nil then
-_0x7jvd.Hub_Binds[id]=""
-end
-HUB_BIND_REGISTRY[id]={
-label=label,
-tab=tab,
-kind=_D({199,208,180,164,181,137},166),
-onPress=onPress,
-}
-if tab==_D({235,220,182,168,183,130,154,117},166)then
-table.insert(HUB_MOVEMENT_BIND_IDS,id)
-elseif tab==_D({229,220,173,175,187,147},166)then
-table.insert(HUB_COMBAT_BIND_IDS,id)
-elseif tab==_D({231,221,180,142,181,138,150,96,122},166)then
-table.insert(HUB_ANT_BIND_IDS,id)
-end
-end
-local function _0x6chua(tabUi,tabName,idList)
-tabUi:CreateSection(tabName)
-for _,id in ipairs(idList)do
-local def=HUB_BIND_REGISTRY[id]
-if def then
-tabUi:CreateButton({
-Name=_D({68,63,104,237},166)..def.label.._D({134,147,34,75,72,199,212},166).._0x69bxz(id),
-Callback=function()
-_0x5figf=id
-_0x5ufy:Notify({
-Title=_D({118,34,16,117,10,90,36,181},166),
-Content=_D({118,41,16,118,10,87,36,179,222,163,249,189,146,255,124,70,86,83,11,77,48,103,88,241,14,116,40,159,194,131,12,233,231,131,250,189,230,167,187,129,126,10,24,107,50,85,44,183,198,145,225,182,154,226,68,89,38,186,122,35,32,242,142,237,202,211,88,63,248,161,166,12,12,110,65,91,162,202,239,202,150,33,80,73,202,39,186,192,156,251,132,149,231,143,209,169,54},166),
-Duration=5,
-})
-end,
-})
-end
-end
-tabUi:CreateButton({
-Name=_D({118,18,16,124,11,103,36,191,223,154,248,141,147,205,141,229,86,83,33,77,18,103,121,1,106,58,115,63,50},166)..tabName,
-Callback=function()
-for _,bid in ipairs(idList)do
-_0x7jvd.Hub_Binds[bid]=""
-end
-_0x5ufy:Notify({
-Title=_D({118,34,16,117,10,90,36,181,223,144},166),
-Content=_D({118,18,16,124,11,103,36,191,223,147,248,128,146,242,141,226,76,163},166)..tabName,
-Duration=2,
-})
-end,
-})
-end
-local function _0x6eqce(tabUi)
-tabUi:CreateSection(_D({118,41,16,125,10,93,212,209,179,203,152,229,245,159,225,185,198,82,23,77,18,102,70,0,82},166))
-tabUi:CreateParagraph({
-Title=_D({118,34,16,117,10,90,36,181,223,144},166),
-Content=_D({118,46,16,125,10,81,36,189,222,163,8,229,248,159,225,185,200,83,47,77,16,102,71,241,14,95,40,176,194,166,253,184,151,209,176,223,170,63,69,46,142,89,78,71,194,63,65,217,166,243,134,237,246,135,220,81,174,49,72,30,98,15,28,107,54,75,209,133,203,164,20,145,246,139,211,165,58,175,76,19,102,126,0,99,58,72,212,171,207,168,24,149,238,142,231,168,14,67,24,131,154,130,167,130,206,25,136,129,2,255,130,152,212,179,204,173,63,71,25,97,14,229,248,177,157,152,107,117,67,30,144,252,138,223,164,60,94,47,121,62,226,31,99,57,67,210,144,205,159,231,254,129,229,186,246,84,21,79,28,104,72,2,98,205,43,131,197,162,254,134,152,239,179,233,172,49,71,45,156,157,139,180,144,152,145,101,56,199,178,171,108,137,216,163,52,93,34,119,9,225,31,91,56,69,210,184,50},166),
-})
-_0x6chua(tabUi,_D({235,220,182,168,183,130,154,117},166),HUB_MOVEMENT_BIND_IDS)
-_0x6chua(tabUi,_D({229,220,173,175,187,147},166),HUB_COMBAT_BIND_IDS)
-_0x6chua(tabUi,_D({231,221,180,142,181,138,150,96,122},166),HUB_ANT_BIND_IDS)
-tabUi:CreateSection(_D({118,18,16,124,11,103,36,191,223,154},166))
-tabUi:CreateButton({
-Name=_D({118,18,16,124,11,103,36,191,223,154,248,141,147,205,141,229,86,83,2,77,11,103,81,241,14,90,40,189,194,162,252,141,151,216},166),
-Callback=function()
-local all={}
-for _,id in ipairs(HUB_MOVEMENT_BIND_IDS)do
-all[#all+1]=id
-end
-for _,id in ipairs(HUB_COMBAT_BIND_IDS)do
-all[#all+1]=id
-end
-for _,id in ipairs(HUB_ANT_BIND_IDS)do
-all[#all+1]=id
-end
-for _,bid in ipairs(all)do
-_0x7jvd.Hub_Binds[bid]=""
-end
-_0x5ufy:Notify({Title=_D({118,34,16,117,10,90,36,181,223,144},166),Content=_D({118,33,17,76,10,82,212,209,191,203,144,229,255,159,232,184,253,163,65,28,122,6,21,81,14,85,41,141,194,170,252,132,151,216},166),Duration=2})
-end,
-})
-end
-local HUB_BIND_GET_STATE={
-MOV_Enabled=function()
-return _0x7jvd.MOV_Enabled==true
-end,
-MOV_Fly=function()
-return _0x7jvd.MOV_Fly==true
-end,
-MOV_Follow_SkipFriends=function()
-return _0x7jvd.MOV_Follow_SkipFriends~=false
-end,
-MOV_Noclip=function()
-return _0x7jvd.MOV_Noclip==true
-end,
-FugerAR_Enabled=function()
-return _0x7jvd.FugerAR_Enabled==true
-end,
-FugerAR_Freeze=function()
-return _0x7jvd.FugerAR_Freeze==true
-end,
-FugerAR_Detector=function()
-return _0x7jvd.FugerAR_Detector==true
-end,
-KA_Enabled=function()
-return _0x7jvd.KA_Enabled==true
-end,
-KA_SkipFriends=function()
-return _0x7jvd.KA_SkipFriends~=false
-end,
-THUD_Active=function()
-return _0x7jvd.THUD_Active==true
-end,
-AB_Enabled=function()
-return _0x7jvd.AB_Enabled==true
-end,
-AN_Enabled=function()
-return _0x7jvd.AN_Enabled==true
-end,
-}
-local function _0x70sgm(input,gameProcessed)
-if gameProcessed then
-return
-end
-if _0x5figf then
-_G.HubAwaitingRebindId=_0x5figf
-if input.UserInputType==Enum.UserInputType.Keyboard and input.KeyCode==Enum.KeyCode.Escape then
-_0x5figf=nil
-_G.HubAwaitingRebindId=nil
-_0x5ufy:Notify({Title=_D({118,34,16,117,10,90,36,181},166),Content=_D({118,45,17,79,10,91,36,180,222,166,248,128,146,242,140,215},166),Duration=2})
-return
-end
-local cap=_0x63gpn(input)
-if cap then
-if not _0x7jvd.Hub_Binds then
-_0x7jvd.Hub_Binds={}
-end
-local id=_0x5figf
-_0x7jvd.Hub_Binds[id]=cap
-local def=HUB_BIND_REGISTRY[id]
-_0x5figf=nil
-_G.HubAwaitingRebindId=nil
-_0x5ufy:Notify({
-Title=_D({118,34,16,117,10,90,36,181},166),
-Content=(def and def.label or id).._D({134,81,70,95,250},166)..cap,
-Duration=3,
-})
-end
-return
-end
-_G.HubAwaitingRebindId=nil
-if R.awaitingRebindFor then
-return
-end
-local _0x71hcz=input.UserInputType==Enum.UserInputType.MouseButton1
-or input.UserInputType==Enum.UserInputType.MouseButton2
-or input.UserInputType==Enum.UserInputType.MouseButton3
-if _0x71hcz and _0x66xej()then
-return
-end
-local function _0x72vtu(id)
-local def=HUB_BIND_REGISTRY[id]
-local key=_0x7jvd.Hub_Binds and _0x7jvd.Hub_Binds[id]
-if not def or not key or key==""then
-return
-end
-if not _0x64tge(key,input)then
-return
-end
-if def.kind==_D({210,220,167,170,182,130},166)and def.onToggle then
-def.onToggle()
-local _0x74mvp=HUB_BIND_GET_STATE[id]
-if _0x74mvp and _G.HubToast and _G.HubToast.show then
-local on=_0x74mvp()
-_G.HubToast.show(def.label,on and_D({118,33,16,119,10,92,37,143,223,156,248,128,146,242,140,215},166)or_D({118,33,17,70,10,93,36,186,223,149,249,178,146,250,140,212,166,61},166),on)
-end
-elseif def.kind==_D({199,208,180,164,181,137},166)and def.onPress then
-def.onPress()
-end
-end
-for _,id in ipairs(HUB_MOVEMENT_BIND_IDS)do
-_0x72vtu(id)
-end
-for _,id in ipairs(HUB_COMBAT_BIND_IDS)do
-_0x72vtu(id)
-end
-for _,id in ipairs(HUB_ANT_BIND_IDS)do
-_0x72vtu(id)
-end
-end
-_G._0x70sgm=_0x70sgm
-_G._0x66xej=_0x66xej
-_G._0x6aerw=_0x6aerw
-_G._0x6bzuc=_0x6bzuc
-_G._0x6chua=_0x6chua
-_G._0x6eqce=_0x6eqce
-_G._0x63gpn=_0x63gpn
-_G._0x64tge=_0x64tge
-_G._0x62gfm=_0x62gfm
-_G.HUB_BIND_TO_KEYCODE=HUB_BIND_TO_KEYCODE
-_G.HUB_MOVEMENT_BIND_IDS=HUB_MOVEMENT_BIND_IDS
-_G.HUB_COMBAT_BIND_IDS=HUB_COMBAT_BIND_IDS
-_G.HUB_ANT_BIND_IDS=HUB_ANT_BIND_IDS
-end
-local function _0x75sam()
-local R=_G.HubR
-R.UIElements={}
-local _0x76prj=_0x6nun:CreateTab(_D({228,218,174,169,169},166),4483362458)
-do
-local _0x77crb=_0x6nun:CreateTab(_D({244,214,174,169,191,149},166),_D({195,202,165},166))
-_0x77crb:CreateParagraph({
-Title=_D({118,43,17,76,11,101,36,191,223,156,248,136,146,247,140,211,86,198,195,205},166),
-Content=_D({118,17,16,115,10,92,37,141,222,161,248,139,98,56,51,27,29,240,224,252,201,210,234,129,178,138,129,96,96,108,22,25,150,239,176,211,170,51,68,20,126,0,24,109,194,63,68,217,165,242,176,237,244,135,222,161,192,91,42,133,98,7,236,9,89,34,128,221,175,247,128,145,242,139,221,164,0,94,23,134,102,114,1,93,58,73,212,172,207,164,24,149,239,143,220,89,86,46,112,21,107,66,250,193,62,101,217,148,243,173,236,249,134,216,161,241,90,42,116,15,110,114,248,146,157,141,103,106,86,82,35,40,122,183,201,81,59,187,121,52,18,117,12,89,38,190,192,165,251,183,149,210,142,222,169,7,67,30,125,54,232},166),
-})
-R.UIElements.ESP_Main=_0x77crb:CreateToggle({
-Name=_D({118,33,16,119,10,92,37,143,223,156,248,141,147,205,141,229,86,198,195,205},166),
-CurrentValue=_0x7jvd.ESP_Main,
-Flag=_D({227,224,144,146,151,134,157,111},166),
-Callback=function(v)
-_0x7jvd.ESP_Main=v
-R.ESP_Enabled=v
-if not v then
-if _G._0x426quk then
-_G._0x426quk()
-elseif _G.HubESP and _G.HubESP.stripAllPlayers then
-_G.HubESP.stripAllPlayers()
-end
-end
-end,
-})
-R.UIElements.ESP_PureSkins=_0x77crb:CreateToggle({
-Name=_D({118,44,16,115,10,83,37,128,222,169,248,128,147,205,140,211,166,51,176,77,18,103,119,0,94,59,70,213,168,207,146,233,244,115,72,189,192,87,36,113,20,155,152,185,131,129,136,41,84,76,72,20},166),
-CurrentValue=_0x7jvd.ESP_PureSkins,
-Flag=_D({244,157,133,158,138,184,164,116,124,126,123,94,43,33,47},166),
-Callback=function(v)
-_0x7jvd.ESP_PureSkins=v
-R.ESP_PureSkins=v
-if not v and _G.HubESP and _G.HubESP.stripAllPlayers then
-_G.HubESP.stripAllPlayers()
-end
-end,
-})
-R.UIElements.ESP_Text=_0x77crb:CreateToggle({
-Name=_D({118,46,16,117,10,93,36,185,46,203,144,21,146,219,140,209,167,2,65,31,122,7,20,108,15,109,40,189,195,144},166),
-CurrentValue=_0x7jvd.ESP_Text,
-Flag=_D({227,224,144,146,142,130,140,117},166),
-Callback=function(v)
-_0x7jvd.ESP_Text=v
-R.ESP_Names=v
-if _G.HubESP then
-if not v then
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh~=LocalPlayer then
-local ch=_G.HubESP.getCustomCharacter(_0x201uoh)
-local bb=ch and ch:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166))
-if bb then
-bb:Destroy()
-end
-end
-end
-elseif R.ESP_Enabled then
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh~=LocalPlayer then
-_G.HubESP.applyPlayer(_0x201uoh)
-end
-end
-end
-end
-end,
-})
-R.UIElements.ESP_TextSize=_0x77crb:CreateSlider({
-Name=_D({118,19,16,125,10,80,36,189,222,174,249,181,98,158,222,185,195,83,42,76,43,102,70,1,110,203,40,184,194,167,252,131,150,237,176,223},166),
-Range={10,24},
-Increment=1,
-Suffix=_D({134,99,127,29,96,54,117},166),
-CurrentValue=R.ESP_TextSize,
-Flag=_D({244,157,133,158,138,184,160,100,118,111,123,92,56,42},166),
-Callback=function(v)
-_0x7jvd.ESP_TextSize=v
-R.ESP_TextSize=v
-end,
-})
-R.UIElements.ESP_TextOffset=_0x77crb:CreateSlider({
-Name=_D({118,33,17,70,11,102,36,191,223,153,248,133,98,158,222,185,195,83,42,76,43,102,70,1,110,203,208,213,128,206,167,232,206,131,213,66,170,26,68,25,126,13,24,96,203},166),
-Range={0,6},
-Increment=0.1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=R.ESP_TextOffset,
-Flag=_D({244,157,133,158,138,184,160,100,118,111,103,83,36,60,57,29},166),
-Callback=function(v)
-_0x7jvd.ESP_TextOffset=v
-R.ESP_TextOffset=v
-end,
-})
-R.UIElements.ESP_Pulse=_0x77crb:CreateToggle({
-Name=_D({118,44,17,78,10,92,37,141,223,154,248,133,147,201,140,209,167,12,176,77,20,103,117,1,108,59,70,213,166,207,150,233,254},166),
-CurrentValue=_0x7jvd.ESP_Pulse~=false,
-Flag=_D({227,224,144,146,138,146,152,114,107},166),
-Callback=function(v)
-_0x7jvd.ESP_Pulse=v
-R.ESP_Pulse=v
-end,
-})
-R.UIElements.ESP_ShowHealth=_0x77crb:CreateToggle({
-Name=_D({118,44,16,115,10,92,36,191,223,154,248,143,146,255,124,33,38,163,64,32,122,7,228,0,92,59,77,213,161,207,153},166),
-CurrentValue=_0x7jvd.ESP_ShowHealth~=false,
-Flag=_D({227,224,144,146,137,143,155,118,70,126,73,89,54,39},166),
-Callback=function(v)
-_0x7jvd.ESP_ShowHealth=v
-R.ESP_ShowHealth=v
-end,
-})
-_0x77crb:CreateSection(_D({225,220,164,237,10,86,37,129,222,165,248,136,147,192,124,65,51,208,192,180},166))
-_0x77crb:CreateParagraph({
-Title=_D({118,44,16,115,10,83,37,128,222,169,248,128,147,205,140,211,166,51},166),
-Content=_D({118,17,16,115,10,92,37,141,222,161,248,139,98,56,51,27,29,240,224,252,201,210,234,129,178,138,129,96,96,108,2,25,150,196,176,216,170,60,69,48,126,6,25,94,50,83,198,41,81,76,84,29,25,50,16,81,77,164,171,133,98,7,236,139,137,145,108,98,98,10,228,245,159,219,185,246,82,56,77,37,103,76,240,245,58,72,212,175,206,159,232,250,130,231,189,248,87,31,128,111,17,23,64,48,110,42,139,197,145,237,135,96,120,67,160,236,91,23,116,15,110,118,9,106,210,47,180,200,175,227,245,156,216,182,245,80,1,187,120,8,18,127,252,57,74,211,174,205,158,231,241,129,229,187,192,165,66,39,124,10,23,83,48,83,42,189,196,145,0},166),
-})
-R.UIElements.ESP_God_Enabled=_0x77crb:CreateToggle({
-Name=_D({227,224,144,237,157,136,144,33,93,126,92,21,106,124,115,90,95},166),
-CurrentValue=_0x7jvd.ESP_God_Enabled==true,
-Flag=_D({227,224,144,146,157,136,144,94,75,117,73,87,46,42,56},166),
-Callback=function(v)
-_0x7jvd.ESP_God_Enabled=v
-R.ESP_God_Enabled=v
-if _G.HubConfigLoading then
-return
-end
-if _G.HubGodESP then
-if v then
-_G.HubGodESP.start()
-else
-_G.HubGodESP.stop()
-if _G._0x426quk then
-_G._0x426quk()
-end
-end
-end
-end,
-})
-R.UIElements.ESP_God_MaxDist=_0x77crb:CreateSlider({
-Name=_D({118,39,16,117,11,102,37,131,222,171,248,136,147,201,140,209,167,12,176,218,197,211,228,148,141,187},166),
-Range={100,3000},
-Increment=50,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.ESP_God_MaxDist or 1200,
-Flag=_D({227,224,144,146,157,136,144,94,67,122,80,113,43,60,40},166),
-Callback=function(v)
-_0x7jvd.ESP_God_MaxDist=v
-R.ESP_God_MaxDist=v
-end,
-})
-R.UIElements.ESP_God_Label=_0x77crb:CreateToggle({
-Name=_D({118,17,16,120,10,93,37,128,223,153,8,229,255,159,236,185,194,163,64,46,122,9,20,106,14,85,40,183,194,161,252,128,102,123,39,2,30,167,167,142,157,146},166),
-CurrentValue=_0x7jvd.ESP_God_Label~=false,
-Flag=_D({227,224,144,146,157,136,144,94,66,122,74,80,46},166),
-Callback=function(v)
-_0x7jvd.ESP_God_Label=v
-R.ESP_God_Label=v
-end,
-})
-R.UIElements.ESP_God_Highlight=_0x77crb:CreateToggle({
-Name=_D({118,45,16,124,10,85,36,191,222,175,248,143,146,255,124,65,69,172,163,180},166),
-CurrentValue=_0x7jvd.ESP_God_Highlight~=false,
-Flag=_D({227,224,144,146,157,136,144,94,70,114,79,93,46,38,59,1,2},166),
-Callback=function(v)
-_0x7jvd.ESP_God_Highlight=v
-R.ESP_God_Highlight=v
-end,
-})
-end
-do
-local _0x78xju=_0x6nun:CreateTab(_D({231,221,180,164,247,166,178,74},166),4483362458)
-local _0x79zvh=game:GetService(_D({240,218,178,185,175,134,152,72,96,107,93,65,15,46,50,8,17,230,226},166))
-local A=_G.HubAntiAFK or{}
-_G.HubAntiAFK=A
-local function _0x7alxf(a,b)
-a,b=tonumber(a)or 45,tonumber(b)or 75
-if a>b then
-a,b=b,a
-end
-return a+math.random()*(b-a)
-end
-function A.debug(...)
-if _0x7jvd.AFK_Debug==true then
-print(_D({253,242,174,185,179,166,178,74,83},166),...)
-end
-end
-function A.fakeClickCenter()
-local cam=workspace.CurrentCamera
-if not cam then
-return false
-end
-local vps=cam.ViewportSize
-local x,y=math.floor(vps.X/2),math.floor(vps.Y/2)
-local hold=math.clamp(tonumber(_0x7jvd.AFK_ClickHoldMs)or 40,10,200)/1000
-pcall(function()
-_0x79zvh:SendMouseButtonEvent(x,y,0,true,game,0)
-task.wait(hold)
-_0x79zvh:SendMouseButtonEvent(x,y,0,false,game,0)
-end)
-A.debug(_D({229,223,169,174,177},166),x,y)
-return true
-end
-function A.runOnce()
-if _0x7jvd.AFK_UseClick~=false then
-A.fakeClickCenter()
-end
-end
-math.randomseed(math.floor(tick()*1000)%2147483647)
-hubSchedRegister(
-_D({199,213,171},166),
-function()
-return _0x7alxf(_0x7jvd.AFK_MinInterval,_0x7jvd.AFK_MaxInterval)
-end,
-function()
-pcall(A.runOnce)
-end,
-function()
-return _0x7jvd.AFK_Enabled~=false
-end
-)
-pcall(function()
-LocalPlayer.Idled:Connect(function()
-A.debug(_D({244,220,162,161,181,159,212,72,106,119,77,81},166))
-if _0x7jvd.AFK_Enabled==false then
-return
-end
-if _0x7jvd.AFK_UseClick~=false then
-pcall(A.fakeClickCenter)
-end
-end)
-end)
-_0x78xju:CreateSection(_D({231,221,180,164,247,166,178,74},166))
-_0x78xju:CreateParagraph({
-Title=_D({118,41,16,125,10,93,212,208,142,203,152,229,243,159,226,184,244,83,32,77,31,102,70},166),
-Content=_D({118,44,16,120,11,103,36,185,222,165,248,129,146,247,141,238,166,54,65,28,122,13,20,105,254,59,66,213,169,207,148,233,252,115,176,210,170,57,180,112,40,107,125,5,95,62,126,216,150,242,179,29,155,218,180,203,175,11,72,21,98,2,28,105,198,219,208,181,58,247,139,144,206,139,208,85,83,14,77,41,102,115,0,108,58,71,213,147,207,160,232,247,130,239,188,196,86,43,112,21,154,142,176,141,139,159,33,59,2,255,163,153,232,179,204,173,52,71,23,97,14,27,109,52,112,223,220,164,246,134,96,157,232,182,255,81,53,75,29,100,64,31,105,56,116,210,156,61,250,136,148,239,126,42,62,206,188},166),
-})
-R.UIElements.AFK_Enabled=_0x78xju:CreateToggle({
-Name=_D({118,33,16,119,10,92,37,143,223,156,248,141,147,205,141,229,86,194,254,233,195,154,133,151,149},166),
-CurrentValue=_0x7jvd.AFK_Enabled~=false,
-Flag=_D({231,245,139,146,159,137,149,99,98,126,76},166),
-Callback=function(v)
-_0x7jvd.AFK_Enabled=v
-end,
-})
-R.UIElements.AFK_MinInterval=_0x78xju:CreateSlider({
-Name=_D({118,47,16,117,10,90,218,33,222,163,248,136,147,205,140,220,167,3,64,47,122,7,20,106,254,195,41,132,194,170,252,131,111},166),
-Range={25,120},
-Increment=1,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.AFK_MinInterval or 45,
-Flag=_D({231,245,139,146,151,142,154,72,96,111,77,71,52,46,48},166),
-Callback=function(v)
-_0x7jvd.AFK_MinInterval=v
-end,
-})
-R.UIElements.AFK_MaxInterval=_0x78xju:CreateSlider({
-Name=_D({118,47,16,125,10,93,37,128,32,59,248,141,146,242,141,235,166,54,65,29,122,5,20,97,14,80,216,45,195,158,252,140,150,233,73},166),
-Range={30,180},
-Increment=1,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.AFK_MaxInterval or 75,
-Flag=_D({231,245,139,146,151,134,140,72,96,111,77,71,52,46,48},166),
-Callback=function(v)
-_0x7jvd.AFK_MaxInterval=v
-end,
-})
-_0x78xju:CreateSection(_D({118,41,16,118,10,95,36,187},166))
-R.UIElements.AFK_UseClick=_0x78xju:CreateToggle({
-Name=_D({118,41,16,118,10,95,36,187,46,203,148,228,201,158,212,185,206,163,184,76,44,103,113,1,99,58,122,212,146,63,253,180,150,233,177,237,170,55,68,28,126,11,225},166),
-CurrentValue=_0x7jvd.AFK_UseClick~=false,
-Flag=_D({231,245,139,146,143,148,145,66,98,114,75,94},166),
-Callback=function(v)
-_0x7jvd.AFK_UseClick=v
-end,
-})
-R.UIElements.AFK_ClickHoldMs=_0x78xju:CreateSlider({
-Name=_D({118,39,16,118,10,95,37,131,222,174,248,142,147,195,140,212,166,61,65,28,123,53,21,93,254,59,66,213,169,207,148,233,252,131,208,77,82,87,40,112,47,146},166),
-Range={10,200},
-Increment=5,
-Suffix=_D({134,222,179},166),
-CurrentValue=_0x7jvd.AFK_ClickHoldMs or 40,
-Flag=_D({231,245,139,146,153,139,157,98,101,83,71,89,38,2,47},166),
-Callback=function(v)
-_0x7jvd.AFK_ClickHoldMs=v
-end,
-})
-R.UIElements.AFK_Debug=_0x78xju:CreateToggle({
-Name=_D({226,214,162,184,189,199,220,71,55,50},166),
-CurrentValue=_0x7jvd.AFK_Debug==true,
-Flag=_D({231,245,139,146,158,130,150,116,105},166),
-Callback=function(v)
-_0x7jvd.AFK_Debug=v
-end,
-})
-end
-do
-local _0x7ebmf=_0x6nun:CreateTab(_D({231,198,180,162,183,134,128,104,97,117},166),4483362458)
-local ReplicatedStorage=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-_0x7jvd.AutoRebirth=_0x7jvd.AutoRebirth==true
-_0x7jvd.MR_Debug=_0x7jvd.MR_Debug==true
-_0x7jvd.MR_Period=math.clamp(tonumber(_0x7jvd.MR_Period)or 2,0.5,10)
-_0x7jvd.MR_Cooldown=math.clamp(tonumber(_0x7jvd.MR_Cooldown)or 3,0.5,15)
-_0x7jvd.MR_CheckMojo=_0x7jvd.MR_CheckMojo~=false
-_0x7jvd.MR_MinMojo=math.clamp(math.floor(tonumber(_0x7jvd.MR_MinMojo)or 0),0,10)
-local MR_PACKET_KEYS={
-_D({244,214,162,164,168,147,156},166),_D({235,220,170,162,136,130,150,104,124,111,64},166),_D({226,220,146,168,184,142,134,117,102},166),_D({244,214,169,163,185,134,134,111,111,111,77},166),_D({246,193,165,190,174,142,147,100},166),
-_D({235,220,170,162},166),_D({233,195,165,163,151,136,158,110},166),_D({229,220,174,171,179,149,153,83,107,121,65,71,54,39},166),
-}
-local MR_REMOTE_PATHS={
-_D({227,197,165,163,174,148,218,83,107,121,65,71,54,39},166),_D({227,197,165,163,174,148,218,76,97,113,71,103,39,45,53,27,2,235},166),_D({227,197,165,163,174,148,218,83,107,114,70,86,35,61,50,8,2,230},166),_D({227,197,165,163,174,148,218,81,124,126,91,65,43,40,57},166),
-_D({244,214,173,162,174,130,135,47,92,126,74,92,48,59,52},166),_D({244,214,173,162,174,130,135,47,67,116,66,90,16,42,62,0,4,247,248},166),
-_D({235,220,170,162,244,181,145,99,103,105,92,93},166),_D({235,220,170,162,244,164,155,111,104,114,90,88},166),_D({235,220,170,162,244,164,155,111,104,114,90,88,16,42,62,0,4,247,248},166),
-}
-local _0x7fmlv=0
-local function _0x80svt(...)
-if _0x7jvd.MR_Debug then
-print(_D({253,254,175,167,181,181,145,99,103,105,92,93,31},166),...)
-end
-end
-local function _0x81zey()
-local a=lp:GetAttribute(_D({235,220,170,162},166))
-if typeof(a)==_D({200,198,173,175,191,149},166)then
-return a
-end
-local pg=lp:FindFirstChild(_D({246,223,161,180,191,149,179,116,103},166))
-if pg then
-for _,inst in ipairs(pg:GetDescendants())do
-if inst:IsA(_D({242,214,184,185,150,134,150,100,98},166))or inst:IsA(_D({242,214,184,185,152,146,128,117,97,117},166))then
-local t=string.lower(tostring(inst.Text or""))
-if t:find(_D({203,220,170,162},166),1,true)then
-local num=tonumber(t:match(_D({142,232,237,230,135,216,209,101,37,62,6,10,103,43,118,64},166)))
-if num then
-return num
-end
-end
-end
-end
-end
-for _,v in ipairs(lp:GetDescendants())do
-if v.Name:lower():find(_D({203,220,170,162},166),1,true)and(v:IsA(_D({232,198,173,175,191,149,162,96,98,110,77},166))or v:IsA(_D({239,221,180,155,187,139,129,100},166)))then
-return tonumber(v.Value)or 0
-end
-end
-return nil
-end
-local function _0x83twz(path)
-local node=ReplicatedStorage
-for seg in string.gmatch(path,_D({253,237,229,227,135,204},166))do
-node=node and node:FindFirstChild(seg)
-end
-return node
-end
-local function _0x85jth()
-local okAny=false
-if not _0x2bmmo or not next(_0x2bmmo)then
-_0x2bmmo=_0x27vbu()
-end
-for _,k in ipairs(MR_PACKET_KEYS)do
-local m=_0x2bmmo and _0x2bmmo[k]
-if m and m.send then
-local ok=pcall(function()
-m.send()
-end)
-_0x80svt((_D({214,210,163,166,191,147,135,47,43,104,8,24,124,111,121,26},166)):format(k,ok and_D({201,216},166)or_D({192,210,169,161},166)))
-okAny=okAny or ok
-end
-end
-for _,rp in ipairs(MR_REMOTE_PATHS)do
-local obj=_0x83twz(rp)
-if obj then
-if obj:IsA(_D({244,214,173,162,174,130,177,119,107,117,92},166))then
-local ok=pcall(function()
-obj:FireServer()
-end)
-_0x80svt((_D({212,214,173,162,174,130,212,36,125,59,0,112,52,42,50,29,95,163,189,163,138,146,183},166)):format(rp,ok and_D({201,216},166)or_D({192,210,169,161},166)))
-okAny=okAny or ok
-elseif obj:IsA(_D({244,214,173,162,174,130,178,116,96,120,92,92,45,33},166))then
-local ok=pcall(function()
-obj:InvokeServer()
-end)
-_0x80svt((_D({212,214,173,162,174,130,212,36,125,59,0,115,55,33,63,29,31,236,254,180,138,154,250,241,251,152},166)):format(rp,ok and_D({201,216},166)or_D({192,210,169,161},166)))
-okAny=okAny or ok
-end
-end
-end
-return okAny
-end
-local function _0x88hmf()
-return(tick()-_0x7fmlv)>=(tonumber(_0x7jvd.MR_Cooldown)or 3)
-end
-function R.mojoDoRebirth()
-if _0x7jvd.MR_CheckMojo then
-local mj=_0x81zey()
-if mj~=nil and mj<(tonumber(_0x7jvd.MR_MinMojo)or 0)then
-_0x80svt((_D({213,216,169,189,224,199,153,110,100,116,21,16,49,111,96,73,27,234,254,160,143,211},166)):format(tostring(mj),_0x7jvd.MR_MinMojo))
-return false
-end
-end
-if not _0x88hmf()then
-return false
-end
-local ok=_0x85jth()
-if ok then
-_0x7fmlv=tick()
-if _0x7jvd.BS_AfterRebirth~=false then
-task.spawn(function()
-task.wait(0.35)
-if R.bedSpamUntilSpawn then
-R.bedSpamUntilSpawn(40)
-end
-end)
-end
-end
-return ok
-end
-_0x7ebmf:CreateSection(_D({235,220,170,162,250,200,212,83,107,121,65,71,54,39},166))
-_0x7ebmf:CreateParagraph({
-Title=_D({118,41,16,125,10,93,212,208,142,203,152,229,243,159,226,184,244,83,32,77,31,102,70},166),
-Content=_D({118,45,17,79,10,88,37,129,222,171,248,135,146,245,140,217,86,83,47,77,26,103,126,1,107,58,122,213,172,207,158,25,20,54,2,4,8,243,252,142,227,212,162,186,194,199,190,112,98,70,126,88,62,119,79,81,12,238,245,202,198,218,191,240,200,211,208,156,202,146,228,246,110,28,61,60,175,95,38,121,13,19,104,13,80,39,186,193,172,5},166),
-})
-R.UIElements.AutoRebirth=_0x7ebmf:CreateToggle({
-Name=_D({231,198,180,162,250,181,145,99,103,105,92,93,98,103,44,8,21,232,245,233,217,158},166),
-CurrentValue=_0x7jvd.AutoRebirth,
-Flag=_D({231,198,180,162,136,130,150,104,124,111,64},166),
-Callback=function(v)
-_0x7jvd.AutoRebirth=v==true
-end,
-})
-R.UIElements.MR_Debug=_0x7ebmf:CreateToggle({
-Name=_D({226,214,162,184,189,199,220,71,55,50},166),
-CurrentValue=_0x7jvd.MR_Debug,
-Flag=_D({235,225,159,137,191,133,129,102},166),
-Callback=function(v)
-_0x7jvd.MR_Debug=v==true
-end,
-})
-R.UIElements.MR_Period=_0x7ebmf:CreateSlider({
-Name=_D({245,208,161,163,250,142,154,117,107,105,94,84,46},166),
-Range={0.5,10},
-Increment=0.1,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.MR_Period,
-Flag=_D({235,225,159,157,191,149,157,110,106},166),
-Callback=function(v)
-_0x7jvd.MR_Period=v
-end,
-})
-R.UIElements.MR_Cooldown=_0x7ebmf:CreateSlider({
-Name=_D({229,220,175,161,190,136,131,111,46,122,78,65,39,61,124,26,3,224,243,248,217,196},166),
-Range={0.5,15},
-Increment=0.1,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.MR_Cooldown,
-Flag=_D({235,225,159,142,181,136,152,101,97,108,70},166),
-Callback=function(v)
-_0x7jvd.MR_Cooldown=v
-end,
-})
-R.UIElements.MR_CheckMojo=_0x7ebmf:CreateToggle({
-Name=_D({229,219,165,174,177,199,185,110,100,116,8,87,39,41,51,27,19,163,227,248,196,211},166),
-CurrentValue=_0x7jvd.MR_CheckMojo,
-Flag=_D({235,225,159,142,178,130,151,106,67,116,66,90},166),
-Callback=function(v)
-_0x7jvd.MR_CheckMojo=v==true
-end,
-})
-R.UIElements.MR_MinMojo=_0x7ebmf:CreateSlider({
-Name=_D({235,218,174,237,151,136,158,110,46,111,71,21,48,42,62,0,4,247,248},166),
-Range={0,10},
-Increment=1,
-CurrentValue=_0x7jvd.MR_MinMojo,
-Flag=_D({235,225,159,128,179,137,185,110,100,116},166),
-Callback=function(v)
-_0x7jvd.MR_MinMojo=math.floor(v)
-end,
-})
-_0x7ebmf:CreateButton({
-Name=_D({245,214,174,169,250,181,177,67,71,73,124,125,98,33,51,30},166),
-Callback=function()
-local ok=R.mojoDoRebirth()
-_0x5ufy:Notify({
-Title=_D({235,220,170,162,250,200,212,83,107,121,65,71,54,39},166),
-Content=ok and_D({244,214,162,164,168,147,156,33,126,122,75,94,39,59,116,26,95,163,227,248,196,195,234},166)or_D({232,220,224,191,181,146,128,100,46,52,8,86,45,32,48,13,25,244,254,189,133,151,168,190,169,203,181,106,120,112,2},166),
-Duration=3,
-})
-end,
-})
-hubSchedRegister(
-_D({203,220,170,162,136,130,150,104,124,111,64},166),
-function()
-return math.clamp(tonumber(_0x7jvd.MR_Period)or 2,0.5,10)
-end,
-function()
-if _0x7jvd.AutoRebirth then
-local ok=R.mojoDoRebirth()
-if ok then
-_0x80svt(_D({199,198,180,162,250,202,202,33,125,126,70,65},166))
-end
-end
-end,
-function()
-return _0x7jvd.AutoRebirth==true
-end
-)
-_0x7jvd.BS_Debug=_0x7jvd.BS_Debug==true
-_0x7jvd.BS_Period=math.clamp(tonumber(_0x7jvd.BS_Period)or 0.2,0.1,10)
-_0x7jvd.BS_Cooldown=math.clamp(tonumber(_0x7jvd.BS_Cooldown)or 0.5,0.1,10)
-_0x7jvd.BS_AfterRebirth=_0x7jvd.BS_AfterRebirth~=false
-_0x7jvd.AutoBedSpawn=_0x7jvd.AutoBedSpawn==true
-local _0x89ohe=0
-local _0x8agfg=0
-local _0x8bsno=false
-local function _0x8cjce(...)
-if _0x7jvd.BS_Debug then
-print(_D({253,241,165,169,137,151,149,118,96,70},166),...)
-end
-end
-local function _0x8dwsm(s)
-return string.lower(tostring(s or""))
-end
-local function _0x8eage()
-local ch=lp.Character
-if not ch then
-return false
-end
-local hum=ch:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local hrp=ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not(hum and hrp)then
-return false
-end
-return hum.Health>0
-end
-local function _0x90hnz(obj,root)
-local cur=obj
-while cur and cur~=root do
-if cur:IsA(_D({245,208,178,168,191,137,179,116,103},166))or cur:IsA(_D({245,198,178,171,187,132,145,70,123,114},166))or cur:IsA(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))then
-local ok,en=pcall(function()
-return cur.Enabled
-end)
-if ok and not en then
-return false
-end
-elseif cur:IsA(_D({225,198,169,130,184,141,145,98,122},166))then
-local ok,vis=pcall(function()
-return cur.Visible
-end)
-if ok and not vis then
-return false
-end
-end
-cur=cur.Parent
-end
-return true
-end
-local function _0x93twg(obj)
-if not obj then
-return""
-end
-if obj:IsA(_D({242,214,184,185,152,146,128,117,97,117},166))then
-return _0x8dwsm(obj.Text or"")
-end
-local function _0x94skc(inst)
-if inst:IsA(_D({242,214,184,185,150,134,150,100,98},166))or inst:IsA(_D({242,214,184,185,152,146,128,117,97,117},166))then
-return _0x8dwsm(inst.Text or"")
-end
-return nil
-end
-if obj:IsA(_D({239,222,161,170,191,165,129,117,122,116,70},166))or obj:IsA(_D({225,198,169,143,175,147,128,110,96},166))then
-for _,child in ipairs(obj:GetDescendants())do
-local t=_0x94skc(child)
-if t and t~=""then
-return t
-end
-end
-return""
-end
-for _,child in ipairs(obj:GetDescendants())do
-local t=_0x94skc(child)
-if t and t~=""then
-return t
-end
-end
-return""
-end
-local function _0x95oxu(obj)
-if not(obj:IsA(_D({242,214,184,185,152,146,128,117,97,117},166))or obj:IsA(_D({239,222,161,170,191,165,129,117,122,116,70},166)))then
-return false
-end
-local name=_0x8dwsm(obj.Name)
-if name==_D({212,214,166,191,191,148,156},166)then
-return false
-end
-local text=_0x93twg(obj)
-if text==_D({196,214,164,237,169,151,149,118,96},166)then
-return true
-end
-if string.find(text,"bed")and string.find(text,_D({213,195,161,186,180},166))then
-return true
-end
-if name==_D({196,214,164,175,175,147,128,110,96},166)or name==_D({196,214,164,190,170,134,131,111,108,110,92,65,45,33},166)then
-return text==""or text==_D({196,214,164,237,169,151,149,118,96},166)or string.find(text,"bed")~=nil
-end
-return false
-end
-local function _0x97fup(btn)
-local ok,x,y=pcall(function()
-local _0x98cpg,_0x99qkq=btn.AbsolutePosition,btn.AbsoluteSize
-if _0x99qkq.X<=0 or _0x99qkq.Y<=0 then
-return nil,nil
-end
-local _0x9acjx=0
-pcall(function()
-local inset=game:GetService(_D({225,198,169,158,191,149,130,104,109,126},166)):GetGuiInset()
-if typeof(inset)==_D({240,214,163,185,181,149,198},166)then
-_0x9acjx=inset.Y
-end
-end)
-local px=math.floor(_0x98cpg.X+_0x99qkq.X*0.5)
-local py=math.floor(_0x98cpg.Y+_0x99qkq.Y*0.68+_0x9acjx)
-return px,py
-end)
-if ok and x and y then
-return x,y
-end
-return nil,nil
-end
-local function _0x9crlv(btn)
-if not btn or not btn.Parent then
-return false
-end
-if typeof(firesignal)==_D({192,198,174,174,174,142,155,111},166)then
-local fired=false
-if btn:IsA(_D({242,214,184,185,152,146,128,117,97,117},166))or btn:IsA(_D({239,222,161,170,191,165,129,117,122,116,70},166))then
-if pcall(firesignal,btn.MouseButton1Click)then
-fired=true
-end
-pcall(firesignal,btn.MouseButton1Down)
-pcall(firesignal,btn.MouseButton1Up)
-end
-if not fired then
-pcall(firesignal,btn.Activated)
-fired=true
-end
-if fired then
-return true
-end
-end
-if typeof(fireclickdetector)==_D({192,198,174,174,174,142,155,111},166)then
-local cd=btn:FindFirstChildOfClass(_D({229,223,169,174,177,163,145,117,107,120,92,90,48},166))
-if cd then
-pcall(fireclickdetector,cd)
-return true
-end
-end
-local ok=pcall(function()
-local x,y=_0x97fup(btn)
-if not x or not y then
-error(_D({207,221,182,172,182,142,144,33,109,119,65,86,41,111,44,6,31,237,228},166))
-end
-local vim=game:GetService(_D({240,218,178,185,175,134,152,72,96,107,93,65,15,46,50,8,17,230,226},166))
-vim:SendMouseMoveEvent(x,y,game)
-vim:SendMouseButtonEvent(x,y,0,true,game,0)
-vim:SendMouseButtonEvent(x,y,0,false,game,0)
-end)
-return ok
-end
-local function _0x9fybf()
-local pg=lp and lp:FindFirstChild(_D({246,223,161,180,191,149,179,116,103},166))
-if not pg then
-return nil
-end
-local best,_0xa1ggz=nil,-math.huge
-for _,obj in ipairs(pg:GetDescendants())do
-if _0x95oxu(obj)and _0x90hnz(obj,pg)then
-local ok,_0xa2kyt=pcall(function()
-return obj.AbsolutePosition.Y+obj.AbsoluteSize.Y
-end)
-if ok and _0xa2kyt and _0xa2kyt>_0xa1ggz then
-_0xa1ggz=_0xa2kyt
-best=obj
-end
-end
-end
-return best
-end
-local function _0xa3zui(obj)
-if not obj or not obj.Parent then
-return false
-end
-if typeof(firesignal)==_D({192,198,174,174,174,142,155,111},166)then
-local fired=false
-local _0xa4wde=pcall(function()
-firesignal(obj.MouseButton1Click)
-end)
-if _0xa4wde then
-fired=true
-end
-pcall(function()
-firesignal(obj.Activated)
-end)
-if fired then
-_0x8cjce(_D({192,218,178,168,169,142,147,111,111,119,8,90,41},166),_0x93twg(obj))
-return true
-end
-end
-local x,y=_0x97fup(obj)
-if not x or not y then
-return false
-end
-local vim=game:GetService(_D({240,218,178,185,175,134,152,72,96,107,93,65,15,46,50,8,17,230,226},166))
-local ok=pcall(function()
-vim:SendMouseMoveEvent(x,y,game)
-vim:SendMouseButtonEvent(x,y,0,true,game,0)
-vim:SendMouseButtonEvent(x,y,0,false,game,0)
-end)
-_0x8cjce(_D({208,218,173,237,185,139,157,98,101},166),x,y,_0x93twg(obj))
-return ok
-end
-local function _0xa5app()
-return(tick()-_0x89ohe)>=(tonumber(_0x7jvd.BS_Cooldown)or 0.5)
-end
-function R.bedDoSpawn()
-if not _0xa5app()or _0x8bsno then
-return false
-end
-local btn=_0x9fybf()
-if not btn then
-_0x8cjce(_D({196,198,180,185,181,137,212,111,97,111,8,83,45,58,50,13},166))
-return false
-end
-local ok=_0xa3zui(btn)
-if ok then
-_0x89ohe=tick()
-_0x8cjce(_D({197,223,169,174,177,130,144},166))
-end
-return ok
-end
-function R.bedSpamUntilSpawn(timeoutSec)
-_0x8bsno=true
-timeoutSec=timeoutSec or 40
-local t0=tick()
-while tick()-t0<timeoutSec do
-if _0x8eage()then
-_0x8cjce(_D({197,219,161,191,187,132,128,100,124,59,91,69,35,56,50,12,18},166))
-_0x8bsno=false
-return true
-end
-local btn=_0x9fybf()
-if not btn then
-break
-end
-_0xa3zui(btn)
-task.wait(0.08)
-end
-_0x8bsno=false
-return _0x8eage()
-end
-R.bedPressSpawn=R.bedDoSpawn
-lp.CharacterAdded:Connect(function()
-_0x89ohe=0
-_0x8agfg=0
-end)
-_0x7ebmf:CreateSection(_D({228,214,164,237,137,151,149,118,96},166))
-_0x7ebmf:CreateParagraph({
-Title=_D({118,41,16,125,10,93,212,208,142,203,152,229,243,159,226,184,244,83,32,77,31,102,70},166),
-Content=_D({118,41,16,118,10,95,36,187,46,203,151,229,252,111,140,211,166,62,64,35,122,8,20,107,14,94,216,71,87,91,12,106,22,18,55,35,90,168,180,227,203,223,138,160,150,155,147,103,54,243,130,29,26,59,5,8,27,249,223,208,219,159,228,191,143,129,101,126,115,64,90,32,34,123,67,85,212,198,209,128,152,227,0,66,58,73,213,144,206,144,232,240,114,13,9,27,239,225,212,197,154,37,84,117,206,42,137,197,157,255,140,153,234,67,160,201,90,41,132,97,9,27,104,52,115,47,179,201,150,227,242,157,231,183,196,175},166),
-})
-R.UIElements.BS_Debug=_0x7ebmf:CreateToggle({
-Name=_D({226,214,162,184,189,199,220,71,55,50},166),
-CurrentValue=_0x7jvd.BS_Debug,
-Flag=_D({228,224,159,137,191,133,129,102},166),
-Callback=function(v)
-_0x7jvd.BS_Debug=v==true
-end,
-})
-R.UIElements.BS_Period=_0x7ebmf:CreateSlider({
-Name=_D({245,208,161,163,250,142,154,117,107,105,94,84,46},166),
-Range={0.1,10},
-Increment=0.1,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.BS_Period,
-Flag=_D({228,224,159,157,191,149,157,110,106},166),
-Callback=function(v)
-_0x7jvd.BS_Period=v
-end,
-})
-R.UIElements.BS_Cooldown=_0x7ebmf:CreateSlider({
-Name=_D({229,220,175,161,190,136,131,111,46,122,78,65,39,61,124,26,3,224,243,248,217,196},166),
-Range={0.1,10},
-Increment=0.1,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.BS_Cooldown,
-Flag=_D({228,224,159,142,181,136,152,101,97,108,70},166),
-Callback=function(v)
-_0x7jvd.BS_Cooldown=v
-end,
-})
-R.UIElements.BS_AfterRebirth=_0x7ebmf:CreateToggle({
-Name=_D({245,195,161,160,250,134,146,117,107,105,8,103,39,45,53,27,2,235},166),
-CurrentValue=_0x7jvd.BS_AfterRebirth,
-Flag=_D({228,224,159,140,188,147,145,115,92,126,74,92,48,59,52},166),
-Callback=function(v)
-_0x7jvd.BS_AfterRebirth=v==true
-end,
-})
-R.UIElements.AutoBedSpawn=_0x7ebmf:CreateToggle({
-Name=_D({231,198,180,162,250,165,145,101,46,72,88,84,53,33},166),
-CurrentValue=_0x7jvd.AutoBedSpawn,
-Flag=_D({231,198,180,162,152,130,144,82,126,122,95,91},166),
-Callback=function(v)
-_0x7jvd.AutoBedSpawn=v==true
-end,
-})
-_0x7ebmf:CreateButton({
-Name=_D({229,223,169,174,177,199,182,68,74,59,123,101,3,24,18,73,24,236,231},166),
-Callback=function()
-local ok,_0xa7ija=pcall(function()
-return R.bedDoSpawn()
-end)
-if not ok then
-warn(_D({253,241,165,169,137,151,149,118,96,70,8,86,35,35,48,11,23,224,251,189,207,197,182,190,172,209},166),_0xa7ija)
-pcall(function()
-_0x5ufy:Notify({
-Title=_D({228,214,164,237,137,151,149,118,96},166),
-Content=_D({227,193,178,162,168,221,212},166)..tostring(_0xa7ija),
-Duration=4,
-})
-end)
-return
-end
-pcall(function()
-_0x5ufy:Notify({
-Title=_D({228,214,164,237,137,151,149,118,96},166),
-Content=_0xa7ija and_D({228,246,132,237,137,183,181,86,64,59,75,89,43,44,55,12,18,173},166)or_D({228,198,180,185,181,137,212,111,97,111,8,83,45,58,50,13,86,172,176,254,197,216,168,181,177,156,150,37,61,63,78,76,53,42,78},166),
-Duration=3,
-})
-end)
-end,
-})
-hubSchedRegister(
-_D({196,214,164,158,170,134,131,111},166),
-function()
-return math.clamp(tonumber(_0x7jvd.BS_Period)or 0.2,0.1,10)
-end,
-function()
-if _0x7jvd.AutoBedSpawn and not _0x8bsno then
-local _0xa8kie=_0x9fybf()
-if _0xa8kie and tick()-_0x8agfg>0.1 then
-_0x8agfg=tick()
-_0xa3zui(_0xa8kie)
-_0x8cjce(_D({199,198,180,162,250,202,202,33,109,119,65,86,41,42,56},166))
-end
-end
-end,
-function()
-return _0x7jvd.AutoBedSpawn==true
-end
-)
-end
-do
-local _0xa9rfp=_0x6nun:CreateTab(_D({235,220,182,168,183,130,154,117},166),4483362458)
-R.Move.Enabled=_0x7jvd.MOV_Enabled
-R.Move.Speed=_0x7jvd.MOV_Speed
-R.Move.Jump=_0x7jvd.MOV_Jump
-local function _0xaagez()
-local char2=LocalPlayer.Character;if not char2 then return nil end
-return char2:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-end
-local function _0xacslv()
-local _0xadame=tonumber(_0x7jvd.MOV_SpeedMin)or 16
-local _0xaecou=tonumber(_0x7jvd.MOV_SpeedMax)or 19
-return math.clamp(tonumber(R.Move.Speed)or tonumber(_0x7jvd.MOV_Speed)or _0xadame,_0xadame,_0xaecou)
-end
-local function _0xafmki(h)
-local jmp=tonumber(R.Move.Jump)or tonumber(_0x7jvd.MOV_Jump)or 50
-if h and h.UseJumpPower then
-return jmp
-end
-return math.clamp(jmp/7,2,50)
-end
-local _0xb1yei={}
-local function _0xb2nee()
-for _,c in ipairs(_0xb1yei)do
-pcall(function()
-c:Disconnect()
-end)
-end
-table.clear(_0xb1yei)
-end
-local function _0xb3fct(h)
-_0xb2nee()
-if not h then
-return
-end
-local function _0xb4qjx()
-if R.Move.Enabled and not _G.HubConfigLoading then
-R.applyMovement()
-end
-end
-_0xb1yei[#_0xb1yei+1]=h:GetPropertyChangedSignal(_D({241,210,172,166,137,151,145,100,106},166)):Connect(_0xb4qjx)
-_0xb1yei[#_0xb1yei+1]=h:GetPropertyChangedSignal(_D({236,198,173,189,138,136,131,100,124},166)):Connect(_0xb4qjx)
-_0xb1yei[#_0xb1yei+1]=h:GetPropertyChangedSignal(_D({236,198,173,189,146,130,157,102,102,111},166)):Connect(_0xb4qjx)
-end
-R.applyMovement=function()
-if not R.Move.Enabled then
-return
-end
-local h=_0xaagez()
-if not h then
-return
-end
-local _0xb5ldi=_0xacslv()
-if math.abs((h.WalkSpeed or 0)-_0xb5ldi)>0.01 then
-h.WalkSpeed=_0xb5ldi
-end
-local _0xb6qyg=_0xafmki(h)
-if h.UseJumpPower then
-if math.abs((h.JumpPower or 0)-_0xb6qyg)>0.01 then
-h.JumpPower=_0xb6qyg
-end
-else
-if math.abs((h.JumpHeight or 0)-_0xb6qyg)>0.01 then
-h.JumpHeight=_0xb6qyg
-end
-end
-end
-R.stopFly=function()
-if R.flyLinearVelocity then
-R.flyLinearVelocity:Destroy()
-R.flyLinearVelocity=nil
-end
-if R.flyBodyVelocity then
-R.flyBodyVelocity:Destroy()
-R.flyBodyVelocity=nil
-end
-if R.flyAttachment then
-R.flyAttachment:Destroy()
-R.flyAttachment=nil
-end
-local h=_0xaagez()
-if h then
-h.PlatformStand=false
-end
-end
-R.ensureFlyConstraint=function(hrp)
-if R.flyAttachment and R.flyAttachment.Parent~=hrp then
-R.flyAttachment:Destroy()
-R.flyAttachment=nil
-end
-if not R.flyAttachment then
-R.flyAttachment=Instance.new(_D({231,199,180,172,185,143,153,100,96,111},166))
-R.flyAttachment.Name=_D({238,198,162,139,182,158,181,117,122},166)
-R.flyAttachment.Parent=hrp
-end
-if R.flyLinearVelocity and R.flyLinearVelocity.Parent==hrp then
-return_D({202,218,174,168,187,149},166)
-end
-if R.flyBodyVelocity and R.flyBodyVelocity.Parent==hrp then
-return_D({196,220,164,180},166)
-end
-if R.flyLinearVelocity then
-R.flyLinearVelocity:Destroy()
-R.flyLinearVelocity=nil
-end
-if R.flyBodyVelocity then
-R.flyBodyVelocity:Destroy()
-R.flyBodyVelocity=nil
-end
-local ok=pcall(function()
-local lv=Instance.new(_D({234,218,174,168,187,149,162,100,98,116,75,92,54,54},166))
-lv.Name=_D({238,198,162,139,182,158,184,87},166)
-lv.Attachment0=R.flyAttachment
-lv.RelativeTo=Enum.ActuatorRelativeTo.World
-lv.MaxForce=500000
-lv.Parent=hrp
-R.flyLinearVelocity=lv
-end)
-if ok and R.flyLinearVelocity then
-return_D({202,218,174,168,187,149},166)
-end
-R.flyBodyVelocity=Instance.new(_D({228,220,164,180,140,130,152,110,109,114,92,76},166))
-R.flyBodyVelocity.Name=_D({238,198,162,139,182,158,182,87},166)
-R.flyBodyVelocity.MaxForce=Vector3.new(500000,500000,500000)
-R.flyBodyVelocity.P=12500
-R.flyBodyVelocity.Parent=hrp
-return_D({196,220,164,180},166)
-end
-local function _0xb7ktx(_0x201uoh)
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if wp then
-local m=wp:FindFirstChild(_0x201uoh.Name)
-if m and m:IsA(_D({235,220,164,168,182},166))then
-return m
-end
-end
-return _0x201uoh.Character
-end
-function R.followResolveTargetHRP()
-local _0xb8vpx=LocalPlayer.Character
-local _0xb9kro=_0xb8vpx and _0xb8vpx:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not _0xb9kro then
-return nil
-end
-local _0xbacge=_0xb9kro.Position
-local _0xbbnwn=math.clamp(tonumber(_0x7jvd.MOV_Follow_NearRange)or 4,0,8)
-local _0xbcyxs=_0xbbnwn*_0xbbnwn
-local _0xbdlzh=_0x7jvd.MOV_Follow_SkipFriends~=false
-pcall(_0x14qbu,false)
-local _0xbehxs,_0xbfuei,_0xc0xzg=nil,nil,_0xbcyxs
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh~=LocalPlayer then
-local model=_0xb7ktx(_0x201uoh)
-local hrp=model and(model:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or model.PrimaryPart)
-local hum=model and model:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hrp and hum and hum.Health>0 then
-local d=hrp.Position-_0xbacge
-local d2=d.X*d.X+d.Y*d.Y+d.Z*d.Z
-if d2<=_0xbcyxs then
-local okFr,_0xc3yrq=pcall(_0x1bowv,_0x201uoh)
-if _0xbdlzh and okFr and _0xc3yrq then
-continue
-end
-if d2<_0xc0xzg then
-_0xc0xzg=d2
-_0xbehxs=hrp
-_0xbfuei=_0x201uoh.Name
-end
-end
-end
-end
-end
-return _0xbehxs,_0xbfuei
-end
-function R.followComputeGoalPos(_0xcbkwl)
-local lead=math.clamp(tonumber(_0x7jvd.MOV_Follow_Lead)or 2,0,2)
-local _0xc5rqw=math.clamp(tonumber(_0x7jvd.MOV_Follow_Height)or 2,0,2)
-local vel=_0xcbkwl.AssemblyLinearVelocity
-local flat=Vector3.new(vel.X,0,vel.Z)
-local dir
-if flat.Magnitude>1.5 then
-dir=flat.Unit
-else
-local look=_0xcbkwl.CFrame.LookVector
-dir=Vector3.new(look.X,0,look.Z)
-if dir.Magnitude<0.05 then
-dir=Vector3.new(0,0,-1)
-else
-dir=dir.Unit
-end
-end
-return _0xcbkwl.Position+dir*lead+Vector3.new(0,_0xc5rqw,0)
-end
-R.applyFollowFly=function()
-if _0x7jvd.MOV_Follow_Enabled~=true then
-_G.HubFollowFlyActive=false
-return false
-end
-if _G.HubFarmFlyActive then
-return false
-end
-local _0xcavsu=LocalPlayer.Character
-if not _0xcavsu or not _0xcavsu:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))then
-return false
-end
-local hrp=_0xcavsu.HumanoidRootPart
-local _0xcbkwl=R.followResolveTargetHRP()
-if not _0xcbkwl then
-_G.HubFollowFlyActive=false
-return false
-end
-_G.HubFollowFlyActive=true
-local _0xccmdb=_0xcavsu:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if _0xccmdb then
-_0xccmdb.PlatformStand=true
-end
-local _0xcdzfu=R.ensureFlyConstraint(hrp)
-local goal=R.followComputeGoalPos(_0xcbkwl)
-local delta=goal-hrp.Position
-local dist=delta.Magnitude
-local spd=math.max(tonumber(_0x7jvd.MOV_Follow_Speed)or 220,30)
-local vel=Vector3.zero
-if dist>0.4 then
-vel=delta.Unit*math.min(spd,dist*14)
-end
-if _0xcdzfu==_D({202,218,174,168,187,149},166)and R.flyLinearVelocity then
-R.flyLinearVelocity.VectorVelocity=vel
-elseif R.flyBodyVelocity then
-R.flyBodyVelocity.Velocity=vel
-end
-hrp.AssemblyAngularVelocity=Vector3.zero
-return true
-end
-R.applyFly=function()
-if _0x7jvd.MOV_Follow_Enabled==true then
-if R.applyFollowFly()then
-return
-end
-end
-if not R.Move.Fly then
-if R.flyLinearVelocity or R.flyBodyVelocity or R.flyAttachment then
-R.stopFly()
-end
-return
-end
-if _G.HubFarmFlyActive or _G.HubFollowFlyActive then
-return
-end
-local _0xcavsu=LocalPlayer.Character
-if not _0xcavsu or not _0xcavsu:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))then
-return
-end
-local hrp=_0xcavsu.HumanoidRootPart
-local _0xccmdb=_0xcavsu:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if _0xccmdb then
-_0xccmdb.PlatformStand=true
-end
-local _0xcdzfu=R.ensureFlyConstraint(hrp)
-local cam=workspace.CurrentCamera
-local spd=math.max(R.Move.FlySpeed or 200,25)
-local _0xd2lij=Vector3.new(0,0,0)
-local look=cam.CFrame.LookVector
-local right=cam.CFrame.RightVector
-if UIS:IsKeyDown(Enum.KeyCode.W)then
-_0xd2lij+=look
-end
-if UIS:IsKeyDown(Enum.KeyCode.S)then
-_0xd2lij-=look
-end
-if UIS:IsKeyDown(Enum.KeyCode.A)then
-_0xd2lij-=right
-end
-if UIS:IsKeyDown(Enum.KeyCode.D)then
-_0xd2lij+=right
-end
-if UIS:IsKeyDown(Enum.KeyCode.Space)then
-_0xd2lij+=Vector3.yAxis
-end
-if UIS:IsKeyDown(Enum.KeyCode.LeftShift)then
-_0xd2lij-=Vector3.yAxis
-end
-if _0xd2lij.Magnitude>0.01 then
-_0xd2lij=_0xd2lij.Unit*spd
-end
-if _0xcdzfu==_D({202,218,174,168,187,149},166)and R.flyLinearVelocity then
-R.flyLinearVelocity.VectorVelocity=_0xd2lij
-elseif R.flyBodyVelocity then
-R.flyBodyVelocity.Velocity=_0xd2lij
-end
-hrp.AssemblyAngularVelocity=Vector3.zero
-end
-do
-local _0xd4nzi=R.applyMovement
-local _0xd5xry=R.applyFly
-local _0xd6ohi=R.stopFly
-R.applyMovement=function()
-if _G.HubConfigLoading then
-return
-end
-return _0xd4nzi()
-end
-R.applyFly=function()
-if _G.HubConfigLoading then
-return
-end
-return _0xd5xry()
-end
-R.stopFly=function()
-if _G.HubConfigLoading then
-return
-end
-return _0xd6ohi()
-end
-end
-LocalPlayer.CharacterAdded:Connect(function()
-task.wait(0.2)
-_0xb3fct(_0xaagez())
-R.applyMovement()
-if R.Move.Fly then
-R.flyLinearVelocity=nil
-R.flyBodyVelocity=nil
-R.flyAttachment=nil
-R.applyFly()
-end
-if R.noclipEnabled then
-R.noclipCollideCache={}
-R.updateNoclip()
-end
-end)
-task.defer(function()
-_0xb3fct(_0xaagez())
-end)
-local function _0xd7qbq()
-if _G.HubFarmFlyActive then
-return false
-end
-return R.Move.Fly==true or _0x7jvd.MOV_Follow_Enabled==true
-end
-RunService.RenderStepped:Connect(function()
-if _0xd7qbq()then
-R.applyFly()
-end
-end)
-RunService.Stepped:Connect(function()
-if _G.HubConfigLoading then
-return
-end
-if R.Move.Enabled then
-R.applyMovement()
-end
-end)
-R.UIElements.MOV_Enabled=_0xa9rfp:CreateToggle({Name=_D({235,220,182,168,183,130,154,117,46,94,70,84,32,35,57,13},166),CurrentValue=_0x7jvd.MOV_Enabled,Flag=_D({235,252,150,146,159,137,149,99,98,126,76},166),Callback=function(v)
-_0x7jvd.MOV_Enabled=v;R.Move.Enabled=v
-if not v then local h=_0xaagez();if h then h.WalkSpeed=16;if h.UseJumpPower then h.JumpPower=50 else h.JumpHeight=7.2 end end
-else R.applyMovement()end
-end})
-R.UIElements.MOV_Speed=_0xa9rfp:CreateSlider({
-Name=_D({241,210,172,166,137,151,145,100,106},166),
-Range={16,19},
-Increment=0.1,
-Suffix=_D({134,192,176,169},166),
-CurrentValue=math.clamp(tonumber(_0x7jvd.MOV_Speed)or 16,16,19),
-Flag=_D({235,252,150,146,137,151,145,100,106},166),
-Callback=function(v)
-v=math.clamp(v,16,19)
-_0x7jvd.MOV_Speed=v
-R.Move.Speed=v
-R.applyMovement()
-end,
-})
-R.UIElements.MOV_Jump=_0xa9rfp:CreateSlider({Name=_D({236,198,173,189,250,207,164,110,121,126,90,28},166),Range={10,200},Increment=1,Suffix=_D({134,217,173,189},166),CurrentValue=_0x7jvd.MOV_Jump,Flag=_D({235,252,150,146,144,146,153,113},166),Callback=function(v)_0x7jvd.MOV_Jump=v;R.Move.Jump=v;R.applyMovement()end})
-_0xa9rfp:CreateButton({
-Name=_D({244,214,179,168,174,199,167,113,107,126,76,26,8,58,49,25},166),
-Callback=function()
-R.Move.Speed=16
-R.Move.Jump=50
-_0x7jvd.MOV_Speed=16
-_0x7jvd.MOV_Jump=50
-pcall(function()
-if R.UIElements.MOV_Speed and R.UIElements.MOV_Speed.Set then
-R.UIElements.MOV_Speed:Set(16)
-end
-if R.UIElements.MOV_Jump and R.UIElements.MOV_Jump.Set then
-R.UIElements.MOV_Jump:Set(50)
-end
-end)
-R.applyMovement()
-end,
-})
-_0xa9rfp:CreateSection(_D({224,223,185},166))
-R.UIElements.MOV_Fly=_0xa9rfp:CreateToggle({
-Name=_D({224,223,185},166),
-CurrentValue=_0x7jvd.MOV_Fly==true,
-Flag=_D({235,252,150,146,156,139,141},166),
-Callback=function(v)
-_0x7jvd.MOV_Fly=v
-R.Move.Fly=v
-if not v and _0x7jvd.MOV_Follow_Enabled~=true then
-R.stopFly()
-else
-R.applyFly()
-end
-end,
-})
-R.UIElements.MOV_FlySpeed=_0xa9rfp:CreateSlider({
-Name=_D({224,223,185,237,137,151,145,100,106},166),
-Range={50,800},
-Increment=10,
-Suffix=_D({134,192,176,169},166),
-CurrentValue=_0x7jvd.MOV_FlySpeed or 200,
-Flag=_D({235,252,150,146,156,139,141,82,126,126,77,81},166),
-Callback=function(v)
-_0x7jvd.MOV_FlySpeed=v
-R.Move.FlySpeed=v
-end,
-})
-_0xa9rfp:CreateSection(_D({224,220,172,161,181,144,212,227,142,143,8,229,252,159,237,185,197,83,46,77,23,151,236,151,178,146,209},166))
-R.UIElements.MOV_Follow_Enabled=_0xa9rfp:CreateToggle({
-Name=_D({224,220,172,161,181,144,206,33,222,160,248,128,147,205,140,220,167,1,65,17,138,103,118,1,97,59,77,212,146,207,153,233,242,131,216,77,170,63,68,18,127,59,24,107,50,85,44,185},166),
-CurrentValue=_0x7jvd.MOV_Follow_Enabled==true,
-Flag=_D({235,252,150,146,156,136,152,109,97,108,119,112,44,46,62,5,19,231},166),
-Callback=function(v)
-_0x7jvd.MOV_Follow_Enabled=v
-if not v then
-_G.HubFollowFlyActive=false
-if not R.Move.Fly then
-R.stopFly()
-end
-end
-end,
-})
-R.UIElements.MOV_Follow_Speed=_0xa9rfp:CreateSlider({
-Name=_D({118,18,16,119,10,89,37,129,222,165,249,180,147,205,141,229,86,197,255,241,198,216,179,241,246,59,70,212,144,207,152,233,243,131,219,188,246,87,41,113,16,155,24,107,51,109,220,79,122,90,25},166),
-Range={40,900},
-Increment=10,
-Suffix=_D({134,192,176,169},166),
-CurrentValue=_0x7jvd.MOV_Follow_Speed or 220,
-Flag=_D({235,252,150,146,156,136,152,109,97,108,119,102,50,42,57,13},166),
-Callback=function(v)
-_0x7jvd.MOV_Follow_Speed=v
-end,
-})
-R.UIElements.MOV_Follow_Lead=_0xa9rfp:CreateSlider({
-Name=_D({118,33,16,114,10,82,37,129,222,174,248,129,146,247,124,184,240,83,37,77,17,103,124,241,246,152,140,112,118,108,5},166),
-Range={0,2},
-Increment=0.1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=math.clamp(tonumber(_0x7jvd.MOV_Follow_Lead)or 2,0,2),
-Flag=_D({235,252,150,146,156,136,152,109,97,108,119,121,39,46,56},166),
-Callback=function(v)
-_0x7jvd.MOV_Follow_Lead=math.clamp(v,0,2)
-end,
-})
-R.UIElements.MOV_Follow_NearRange=_0xa9rfp:CreateSlider({
-Name=_D({224,220,172,161,181,144,206,33,222,161,249,183,146,241,124,184,246,82,31,77,30,103,122,1,98,203,208,212,146,207,156,233,242,131,216,188,249,86,21,136},166),
-Range={0,8},
-Increment=0.1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=math.clamp(tonumber(_0x7jvd.MOV_Follow_NearRange)or 4,0,8),
-Flag=_D({235,252,150,146,156,136,152,109,97,108,119,123,39,46,46,59,23,237,247,248},166),
-Callback=function(v)
-_0x7jvd.MOV_Follow_NearRange=math.clamp(v,0,8)
-end,
-})
-R.UIElements.MOV_Follow_SkipFriends=_0xa9rfp:CreateToggle({
-Name=_D({224,220,172,161,181,144,206,33,222,166,248,128,98,159,231,185,195,82,18,77,31,102,70,0,82,203,40,178,194,175,12,233,242,130,224,188,249,87,35,112,34,106,71,5,94,63,68,41,68,76,82,81,37,47},166),
-CurrentValue=_0x7jvd.MOV_Follow_SkipFriends~=false,
-Flag=_D({235,252,150,146,156,136,152,109,97,108,119,102,41,38,44,47,4,234,245,243,206,196},166),
-Callback=function(v)
-_0x7jvd.MOV_Follow_SkipFriends=v
-end,
-})
-R.UIElements.MOV_Follow_Height=_0xa9rfp:CreateSlider({
-Name=_D({118,33,17,70,11,102,36,191,223,153,248,133,98,159,225,185,198,83,36,189,123,49,20,100,14,80,41,137,195,145},166),
-Range={0,2},
-Increment=0.1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=math.clamp(tonumber(_0x7jvd.MOV_Follow_Height)or 2,0,2),
-Flag=_D({235,252,150,146,156,136,152,109,97,108,119,125,39,38,59,1,2},166),
-Callback=function(v)
-_0x7jvd.MOV_Follow_Height=math.clamp(v,0,2)
-end,
-})
-local function _0xd8jsj()
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if wp then
-local model=wp:FindFirstChild(LocalPlayer.Name)
-if model and model:IsA(_D({235,220,164,168,182},166))then
-return model
-end
-end
-return LocalPlayer.Character
-end
-local function _0xd9jjo()
-local _0xdabmb=_0xd8jsj()
-if not _0xdabmb then
-return
-end
-local cache=R.noclipCollideCache
-for _,inst in ipairs(_0xdabmb:GetDescendants())do
-if inst:IsA(_D({228,210,179,168,138,134,134,117},166))then
-if cache[inst]==nil then
-cache[inst]=inst.CanCollide
-end
-inst.CanCollide=false
-end
-end
-end
-local function _0xdcknx()
-for inst,wasCollide in pairs(R.noclipCollideCache)do
-if inst.Parent then
-inst.CanCollide=wasCollide
-end
-end
-R.noclipCollideCache={}
-end
-local function _0xddavk()
-if R.noclipStepConn then
-R.noclipStepConn:Disconnect()
-R.noclipStepConn=nil
-end
-if R.noclipRenderConn then
-R.noclipRenderConn:Disconnect()
-R.noclipRenderConn=nil
-end
-_0xdcknx()
-end
-R.updateNoclip=function()
-_0xddavk()
-if not R.noclipEnabled then
-return
-end
-_0xd9jjo()
-R.noclipStepConn=RunService.Stepped:Connect(_0xd9jjo)
-R.noclipRenderConn=RunService.RenderStepped:Connect(_0xd9jjo)
-end
-_0xa9rfp:CreateSection(_D({232,220,163,161,179,151},166))
-R.UIElements.MOV_Noclip=_0xa9rfp:CreateToggle({
-Name=_D({232,220,163,161,179,151},166),
-CurrentValue=_0x7jvd.MOV_Noclip==true,
-Flag=_D({235,252,150,146,148,136,151,109,103,107},166),
-Callback=function(v)
-_0x7jvd.MOV_Noclip=v
-R.noclipEnabled=v
-R.updateNoclip()
-end,
-})
-R.updateAntiRubberband=function()end
-local function _0xdeoaf(pos)
-R.fugerFreezePosition=pos
-R.fugerTargetPosition=pos
-R.fugerLastValidPosition=pos
-R.fugerLastPosition=pos
-end
-local function _0xdfnbl()
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if wp then
-local m=wp:FindFirstChild(LocalPlayer.Name)
-if m and m:IsA(_D({235,220,164,168,182},166))then
-local hrp=m:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or m.PrimaryPart
-if hrp then
-return hrp,m
-end
-end
-end
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-return hrp,ch
-end
-local function _0xe0jjm(pos)
-if not pos then
-return false
-end
-local cf=CFrame.new(pos)
-local ok=false
-local function snap(part)
-if not part or not part.Parent then
-return
-end
-pcall(function()
-if part.CanSetNetworkOwnership and part:CanSetNetworkOwnership()then
-part:SetNetworkOwner(LocalPlayer)
-end
-end)
-part.CFrame=cf
-part.AssemblyLinearVelocity=Vector3.zero
-part.AssemblyAngularVelocity=Vector3.zero
-if part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-part.Velocity=Vector3.zero
-end
-ok=true
-end
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-local pm=wp and wp:FindFirstChild(LocalPlayer.Name)
-if pm and pm:IsA(_D({235,220,164,168,182},166))then
-snap(pm:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or pm.PrimaryPart)
-for _,p in ipairs(pm:GetDescendants())do
-if p:IsA(_D({228,210,179,168,138,134,134,117},166))and p.Anchored==false then
-p.AssemblyLinearVelocity=Vector3.zero
-p.AssemblyAngularVelocity=Vector3.zero
-end
-end
-end
-local ch=LocalPlayer.Character
-if ch then
-snap(ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166)))
-end
-return ok
-end
-local function _0xe2ime(pos,seconds)
-if pos then
-_0xdeoaf(pos)
-end
-R.fugerForceAnchorUntil=tick()+(seconds or 3)
-if type(R.updateFugerAntiRubberband)==_D({192,198,174,174,174,142,155,111},166)then
-R.updateFugerAntiRubberband()
-end
-end
-local function _0xe3jix()
-return tick()<(R.fugerForceAnchorUntil or 0)
-end
-local function _0xe4nik()
-_0x7jvd.FugerAR_Freeze=false
-_0x7jvd.FugerAR_Enabled=false
-R.fugerAREnabled=false
-R.fugerFreezePosition=nil
-R.fugerForceAnchorUntil=0
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local hum=ch and ch:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum then
-hum.PlatformStand=false
-end
-if hrp then
-R.fugerLastPosition=hrp.Position
-R.fugerTargetPosition=hrp.Position
-R.fugerLastValidPosition=hrp.Position
-pcall(function()
-hrp.AssemblyLinearVelocity=Vector3.zero
-hrp.AssemblyAngularVelocity=Vector3.zero
-end)
-end
-if type(R.updateFugerAntiRubberband)==_D({192,198,174,174,174,142,155,111},166)then
-R.updateFugerAntiRubberband()
-end
-_G.HubConfigLoading=true
-pcall(function()
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,75,117,73,87,46,42,56},166),false)
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,72,105,77,80,56,42},166),false)
-end)
-_G.HubConfigLoading=false
-end
-R._0xe4nik=_0xe4nik
-local function _0xe5uth(hrp,anchorPos)
-if not hrp or not anchorPos then
-return
-end
-local _0xe6oql=hrp.Position
-local _0xe7dtn=(_0xe6oql-anchorPos).Magnitude
-if _0xe7dtn>0.12 then
-R.fugerDetServerPos=_0xe6oql
-R.fugerDetShowUntil=tick()+0.85
-end
-local cf=CFrame.new(anchorPos)
-hrp.CFrame=cf
-hrp.Velocity=Vector3.zero
-hrp.AssemblyLinearVelocity=Vector3.zero
-hrp.AssemblyAngularVelocity=Vector3.zero
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-local pm=wp and wp:FindFirstChild(LocalPlayer.Name)
-if pm and pm:IsA(_D({235,220,164,168,182},166))then
-local phrp=pm:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or pm.PrimaryPart
-if phrp and phrp~=hrp then
-phrp.CFrame=cf
-phrp.AssemblyLinearVelocity=Vector3.zero
-phrp.AssemblyAngularVelocity=Vector3.zero
-end
-end
-end
-local function _0xe9aah(hrp)
-if hrp then
-_0xdeoaf(hrp.Position)
-end
-end
-local function _0xeapxi(pos)
-_0xdeoaf(pos)
-_0x7jvd.FugerAR_Freeze=true
-_0x7jvd.FugerAR_Enabled=true
-R.fugerAREnabled=true
-_0xe2ime(pos,4)
-local hum=LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum then
-hum.PlatformStand=true
-end
-if type(R.updateFugerAntiRubberband)==_D({192,198,174,174,174,142,155,111},166)then
-R.updateFugerAntiRubberband()
-end
-_0xdeoaf(pos)
-_0xe0jjm(pos)
-_G.HubConfigLoading=true
-pcall(function()
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,75,117,73,87,46,42,56},166),true)
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,72,105,77,80,56,42},166),true)
-end)
-_G.HubConfigLoading=false
-end
-local function _0xebnhn()
-if R.fugerARConnection then
-R.fugerARConnection:Disconnect()
-R.fugerARConnection=nil
-end
-if R.fugerARRenderConnection then
-R.fugerARRenderConnection:Disconnect()
-R.fugerARRenderConnection=nil
-end
-if R.fugerARSteppedConnection then
-R.fugerARSteppedConnection:Disconnect()
-R.fugerARSteppedConnection=nil
-end
-R.fugerLastPosition=nil
-R.fugerTargetPosition=nil
-R.fugerLastValidPosition=nil
-end
-local function _0xecxff()
-local char3=LocalPlayer.Character
-if char3 and char3:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))then
-local hrp=char3.HumanoidRootPart
-pcall(function()
-hrp:SetNetworkOwner(LocalPlayer)
-end)
-if _0x7jvd.FugerAR_Freeze and R.fugerFreezePosition then
-R.fugerLastValidPosition=R.fugerFreezePosition
-R.fugerTargetPosition=R.fugerFreezePosition
-R.fugerLastPosition=R.fugerFreezePosition
-else
-R.fugerLastValidPosition=hrp.Position
-end
-end
-end
-local function _0xeedft()
-if _0x7jvd.FugerAR_Freeze and R.fugerFreezePosition then
-return R.fugerFreezePosition
-end
-return R.fugerTargetPosition
-end
-local function _0xefaes()
-if _0x7jvd.FugerAR_Freeze then
-return 0.15
-end
-return 0.45
-end
-local function _0xf0uwl(rawPos,_0x102zsb)
-if not _0x102zsb or not _0x7jvd.FugerAR_Detector then
-return
-end
-local drift=(rawPos-_0x102zsb).Magnitude
-if drift>_0xefaes()then
-R.fugerDetServerPos=rawPos
-R.fugerDetShowUntil=tick()+0.85
-end
-end
-local function _0xf2dru()
-if R.fugerDetFolder then
-R.fugerDetFolder:Destroy()
-end
-R.fugerDetFolder=nil
-R.fugerDetGreen=nil
-R.fugerDetRed=nil
-R.fugerDetBeam=nil
-end
-local function _0xf3fwr(name,color,labelText)
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=name
-p.Shape=Enum.PartType.Ball
-p.Size=Vector3.new(1.4,1.4,1.4)
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.CastShadow=false
-p.Material=Enum.Material.Neon
-p.Color=color
-p.Transparency=0.2
-local att=Instance.new(_D({231,199,180,172,185,143,153,100,96,111},166))
-att.Name=_D({226,214,180,140,174,147},166)
-att.Parent=p
-local bb=Instance.new(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))
-bb.Name=_D({226,214,180,129,187,133,145,109},166)
-bb.Size=UDim2.new(0,100,0,36)
-bb.StudsOffset=Vector3.new(0,2.2,0)
-bb.AlwaysOnTop=true
-bb.Parent=p
-local tl=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-tl.Size=UDim2.new(1,0,1,0)
-tl.BackgroundTransparency=1
-tl.Text=labelText
-tl.TextColor3=color
-tl.TextStrokeTransparency=0.4
-tl.TextSize=14
-tl.Font=Enum.Font.GothamBold
-tl.Parent=bb
-return p,att
-end
-local function _0xf5wtt()
-if R.fugerDetFolder and R.fugerDetFolder.Parent then
-return
-end
-R.fugerDetFolder=Instance.new(_D({224,220,172,169,191,149},166))
-R.fugerDetFolder.Name=_D({238,198,162,139,175,128,145,115,74,126,92,80,33,59,51,27},166)
-R.fugerDetFolder.Parent=workspace
-R.fugerDetGreen,_=_0xf3fwr(_D({224,198,167,168,168,164,152,104,107,117,92},166),Color3.fromRGB(70,255,110),_D({229,255,137,136,148,179},166))
-R.fugerDetGreen.Parent=R.fugerDetFolder
-R.fugerDetRed,_=_0xf3fwr(_D({224,198,167,168,168,180,145,115,120,126,90},166),Color3.fromRGB(255,55,55),_D({245,246,146,155,159,181},166))
-R.fugerDetRed.Parent=R.fugerDetFolder
-R.fugerDetBeam=Instance.new(_D({228,214,161,160},166))
-R.fugerDetBeam.Name=_D({224,198,167,168,168,180,132,109,103,111,106,80,35,34},166)
-R.fugerDetBeam.Width0=0.35
-R.fugerDetBeam.Width1=0.35
-R.fugerDetBeam.FaceCamera=true
-R.fugerDetBeam.Color=ColorSequence.new(Color3.fromRGB(255,80,80))
-R.fugerDetBeam.LightEmission=1
-R.fugerDetBeam.Transparency=NumberSequence.new(0.2)
-R.fugerDetBeam.Parent=R.fugerDetFolder
-end
-local function _0xf6wfv()
-if not _0x7jvd.FugerAR_Detector or not R.fugerAREnabled then
-_0xf2dru()
-return
-end
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not hrp then
-_0xf2dru()
-return
-end
-_0xf5wtt()
-local _0xf7tyq=_0xeedft()or hrp.Position
-local _0xf8mlh=(hrp.Position-_0xf7tyq).Magnitude
-local _0xf9gdf=_0xefaes()
-local _0xfabng=R.fugerDetServerPos and tick()<R.fugerDetShowUntil
-local _0xfbkrn=_0xfabng or _0xf8mlh>_0xf9gdf
-local _0xfcclk=(_0xfabng and R.fugerDetServerPos)or hrp.Position
-R.fugerDetGreen.CFrame=CFrame.new(_0xf7tyq)
-R.fugerDetGreen.Transparency=0.2
-if _0xfbkrn then
-R.fugerDetRed.CFrame=CFrame.new(_0xfcclk)
-R.fugerDetRed.Transparency=0.15
-local gAtt=R.fugerDetGreen:FindFirstChild(_D({226,214,180,140,174,147},166))
-local rAtt=R.fugerDetRed:FindFirstChild(_D({226,214,180,140,174,147},166))
-if gAtt and rAtt then
-R.fugerDetBeam.Attachment0=gAtt
-R.fugerDetBeam.Attachment1=rAtt
-R.fugerDetBeam.Enabled=true
-end
-local dist=(_0xfcclk-_0xf7tyq).Magnitude
-local _0xffgqy=R.fugerDetRed:FindFirstChild(_D({226,214,180,129,187,133,145,109},166))
-if _0xffgqy and _0xffgqy:IsA(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))then
-local tl=_0xffgqy:FindFirstChildOfClass(_D({242,214,184,185,150,134,150,100,98},166))
-if tl then
-tl.Text=string.format(_D({245,246,146,155,159,181,254,36,32,41,78,21,47},166),dist)
-end
-end
-else
-R.fugerDetRed.Transparency=1
-R.fugerDetBeam.Enabled=false
-end
-local _0x100xkd=R.fugerDetGreen:FindFirstChild(_D({226,214,180,129,187,133,145,109},166))
-if _0x100xkd and _0x100xkd:IsA(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))then
-local tl=_0x100xkd:FindFirstChildOfClass(_D({242,214,184,185,150,134,150,100,98},166))
-if tl then
-if _0xfbkrn then
-tl.Text=string.format(_D({229,255,137,136,148,179,254,36,32,41,78,21,47},166),_0xf8mlh)
-elseif _0x7jvd.FugerAR_Freeze then
-tl.Text=_D({229,255,137,136,148,179,212,78,69},166)
-else
-tl.Text=_D({229,255,137,136,148,179,212,78,69},166)
-end
-end
-end
-end
-local function _0x101pkf()
-if _G.HubFarmFlyActive then
-return
-end
-if not R.fugerAREnabled and not _0xe3jix()then
-return
-end
-local _0x102zsb=R.fugerFreezePosition
-if not _0x102zsb then
-_0x102zsb=_0xeedft()
-end
-if not _0x102zsb then
-return
-end
-_0xe0jjm(_0x102zsb)
-end
-R.updateFugerAntiRubberband=function()
-_0xebnhn()
-if not R.fugerAREnabled and not _0xe3jix()then
-return
-end
-_0xecxff()
-R.fugerARConnection=RunService.Heartbeat:Connect(function()
-if _G.HubFarmFlyActive then
-return
-end
-if not R.fugerAREnabled and not _0xe3jix()then
-return
-end
-local _0x102zsb=R.fugerFreezePosition
-if _0x7jvd.FugerAR_Freeze or _0xe3jix()then
-if not _0x102zsb then
-local h2=_0xdfnbl()
-if h2 then
-_0xe9aah(h2)
-end
-_0x102zsb=R.fugerFreezePosition
-end
-if _0x102zsb then
-if not R.fugerFreezePosition then
-_0xdeoaf(_0x102zsb)
-end
-_0xe0jjm(_0x102zsb)
-R.fugerLastPosition=_0x102zsb
-return
-end
-end
-if not R.fugerAREnabled then
-return
-end
-local ch=LocalPlayer.Character
-if not ch or not ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))then
-R.fugerLastPosition=nil
-R.fugerTargetPosition=nil
-R.fugerLastValidPosition=nil
-return
-end
-local hrp=ch.HumanoidRootPart
-local _0x103uli=hrp.Position
-_0x102zsb=_0xeedft()
-_0xf0uwl(_0x103uli,_0x102zsb)
-pcall(function()
-if hrp.CanSetNetworkOwnership and hrp:CanSetNetworkOwnership()then
-hrp:SetNetworkOwner(LocalPlayer)
-end
-end)
-if _0x7jvd.FugerAR_Freeze then
-if not R.fugerFreezePosition then
-local h2=_0xdfnbl()
-if h2 then
-_0xe9aah(h2)
-end
-end
-if R.fugerFreezePosition then
-_0xe0jjm(R.fugerFreezePosition)
-R.fugerLastPosition=R.fugerFreezePosition
-end
-return
-end
-if not R.fugerLastPosition then
-R.fugerLastPosition=_0x103uli
-R.fugerTargetPosition=_0x103uli
-R.fugerLastValidPosition=_0x103uli
-end
-local _0x104ggp=(_0x103uli-R.fugerLastPosition).Magnitude
-if _0x104ggp>0.01 then
-R.fugerTargetPosition=_0x103uli
-R.fugerLastValidPosition=_0x103uli
-end
-if R.fugerTargetPosition and R.fugerLastValidPosition then
-local _0x105uxq=(_0x103uli-R.fugerTargetPosition).Magnitude
-local _0x106ikm=(_0x103uli-R.fugerLastValidPosition).Magnitude
-if _0x105uxq>2 or _0x106ikm>2 then
-_0xe5uth(hrp,R.fugerTargetPosition)
-end
-end
-R.fugerLastPosition=_0x103uli
-end)
-R.fugerARRenderConnection=RunService.RenderStepped:Connect(_0x101pkf)
-R.fugerARSteppedConnection=RunService.Stepped:Connect(_0x101pkf)
-end
-RunService.PreSimulation:Connect(function()
-if not _0x7jvd.FugerAR_Detector or not R.fugerAREnabled then
-return
-end
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not hrp then
-return
-end
-_0xf0uwl(hrp.Position,_0xeedft())
-end)
-local _0x107iuy=true
-RunService.RenderStepped:Connect(function()
-if not _0x7jvd.FugerAR_Detector or not R.fugerAREnabled then
-if not _0x107iuy then
-_0xf2dru()
-_0x107iuy=true
-end
-return
-end
-_0x107iuy=false
-_0xf6wfv()
-end)
-LocalPlayer.CharacterAdded:Connect(function(char4)
-task.wait(0.1)
-if R.fugerAREnabled then
-R.updateFugerAntiRubberband()
-if char4 and char4:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))then
-local hrp=char4.HumanoidRootPart
-R.fugerLastPosition=hrp.Position
-R.fugerTargetPosition=hrp.Position
-R.fugerLastValidPosition=hrp.Position
-pcall(function()
-hrp:SetNetworkOwner(LocalPlayer)
-end)
-end
-end
-end)
-_0xa9rfp:CreateSection(_D({224,198,167,168,168},166))
-R.UIElements.FugerAR_Enabled=_0xa9rfp:CreateToggle({
-Name=_D({231,221,180,164,247,181,129,99,108,126,90,87,35,33,56,73,94,197,229,250,207,197,237},166),
-CurrentValue=_0x7jvd.FugerAR_Enabled,
-Flag=_D({224,198,167,168,168,166,166,94,75,117,73,87,46,42,56},166),
-Callback=function(v)
-_0x7jvd.FugerAR_Enabled=v
-R.fugerAREnabled=v
-R.updateFugerAntiRubberband()
-if _G.HubConfigLoading then
-return
-end
-if v and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))then
-local hrp=LocalPlayer.Character.HumanoidRootPart
-R.fugerLastPosition=hrp.Position
-R.fugerTargetPosition=hrp.Position
-R.fugerLastValidPosition=hrp.Position
-pcall(function()
-hrp:SetNetworkOwner(LocalPlayer)
-end)
-end
-end,
-})
-R.UIElements.FugerAR_Freeze=_0xa9rfp:CreateToggle({
-Name=_D({224,198,167,168,168,199,178,115,107,126,82,80,98,103,141,237,166,59,64,39,123,54,234,241,15,105,40,187,195,152,252,131,150,227,73},166),
-CurrentValue=_0x7jvd.FugerAR_Freeze==true,
-Flag=_D({224,198,167,168,168,166,166,94,72,105,77,80,56,42},166),
-Callback=function(v)
-_0x7jvd.FugerAR_Freeze=v
-if _G.HubConfigLoading then
-return
-end
-if v then
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if hrp then
-_0xe9aah(hrp)
-end
-else
-R.fugerFreezePosition=nil
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if hrp then
-R.fugerLastPosition=hrp.Position
-R.fugerTargetPosition=hrp.Position
-R.fugerLastValidPosition=hrp.Position
-end
-end
-end,
-})
-_0xa9rfp:CreateButton({
-Name=_D({224,198,167,168,168,221,212,209,176,203,153,229,255,159,226,185,196,83,40,76,40,102,72,241,15,105,40,187,195,152,252,131,151,208,64,189,205,87,36,113,18,107,118,4,98,63,66,217,161,243,138,237,242},166),
-Callback=function()
-if not _0x7jvd.FugerAR_Freeze then
-_0x5ufy:Notify({
-Title=_D({224,198,167,168,168},166),
-Content=_D({118,18,16,112,10,87,37,134,222,171,248,142,146,255,124,185,196,83,42,77,17,102,74,0,89,59,64,37,84,106,75,92,52,115,38,31,31,226,238,196},166),
-Duration=3,
-})
-return
-end
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if hrp then
-_0xe9aah(hrp)
-_0x5ufy:Notify({
-Title=_D({224,198,167,168,168},166),
-Content=_D({118,17,16,115,11,96,36,187,222,171,8,229,245,159,236,185,202,83,46,76,42,103,122,1,105,59,66,213,170,63,252,135,150,226,176,208,170,57,68,19,126,0,24,96,50,82,44,185},166),
-Duration=2,
-})
-end
-end,
-})
-_0xa9rfp:CreateButton({
-Name=_D({118,18,16,124,11,103,36,191,223,154,248,141,147,205,141,229,86,197,226,248,207,205,161},166),
-Callback=function()
-if R._0xe4nik then
-R._0xe4nik()
-end
-_0x5ufy:Notify({Title=_D({224,198,167,168,168},166),Content=_D({224,193,165,168,160,130,212,208,143,203,153,228,194,159,226,184,254,83,37,77,23},166),Duration=2})
-end,
-})
-R.UIElements.FugerAR_Detector=_0xa9rfp:CreateToggle({
-Name=_D({224,198,167,168,168,199,164,110,125,114,92,92,45,33,124,45,19,247,245,254,222,216,182},166),
-CurrentValue=_0x7jvd.FugerAR_Detector==true,
-Flag=_D({224,198,167,168,168,166,166,94,74,126,92,80,33,59,51,27},166),
-Callback=function(v)
-_0x7jvd.FugerAR_Detector=v
-if not v then
-R.fugerDetServerPos=nil
-R.fugerDetShowUntil=0
-_0xf2dru()
-end
-end,
-})
-_G._0x6aerw(_D({235,252,150,146,159,137,149,99,98,126,76},166),_D({235,220,182,168,183,130,154,117},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not _0x7jvd.MOV_Enabled
-_0x7jvd.MOV_Enabled=v
-R.Move.Enabled=v
-if not v then
-local h=_0xaagez()
-if h then
-h.WalkSpeed=16
-if h.UseJumpPower then
-h.JumpPower=50
-else
-h.JumpHeight=7.2
-end
-end
-else
-R.applyMovement()
-end
-_G.hubSyncToggle(_D({235,252,150,146,159,137,149,99,98,126,76},166),v)
-end)
-_G._0x6aerw(_D({235,252,150,146,156,139,141},166),_D({224,223,185},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not _0x7jvd.MOV_Fly
-_0x7jvd.MOV_Fly=v
-R.Move.Fly=v
-if not v then
-R.stopFly()
-else
-R.applyFly()
-end
-_G.hubSyncToggle(_D({235,252,150,146,156,139,141},166),v)
-end)
-_G._0x6aerw(_D({235,252,150,146,156,136,152,109,97,108,119,102,41,38,44,47,4,234,245,243,206,196},166),_D({224,220,172,161,181,144,206,33,125,112,65,69,98,41,46,0,19,237,244,238},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not(_0x7jvd.MOV_Follow_SkipFriends~=false)
-_0x7jvd.MOV_Follow_SkipFriends=v
-_G.hubSyncToggle(_D({235,252,150,146,156,136,152,109,97,108,119,102,41,38,44,47,4,234,245,243,206,196},166),v)
-end)
-_G._0x6aerw(_D({235,252,150,146,148,136,151,109,103,107},166),_D({232,220,163,161,179,151},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not _0x7jvd.MOV_Noclip
-_0x7jvd.MOV_Noclip=v
-R.noclipEnabled=v
-R.updateNoclip()
-_G.hubSyncToggle(_D({235,252,150,146,148,136,151,109,103,107},166),v)
-end)
-_G._0x6aerw(_D({224,198,167,168,168,166,166,94,75,117,73,87,46,42,56},166),_D({224,198,167,168,168,199,181,83},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not _0x7jvd.FugerAR_Enabled
-_0x7jvd.FugerAR_Enabled=v
-R.fugerAREnabled=v
-R.updateFugerAntiRubberband()
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,75,117,73,87,46,42,56},166),v)
-end)
-_G._0x6aerw(_D({224,198,167,168,168,166,166,94,72,105,77,80,56,42},166),_D({224,198,167,168,168,199,178,115,107,126,82,80},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not _0x7jvd.FugerAR_Freeze
-_0x7jvd.FugerAR_Freeze=v
-if v then
-local ch=LocalPlayer.Character
-local hrp=ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if hrp then
-_0xe9aah(hrp)
-end
-else
-R.fugerFreezePosition=nil
-end
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,72,105,77,80,56,42},166),v)
-end)
-_G._0x6aerw(_D({224,198,167,168,168,166,166,94,74,126,92,80,33,59,51,27},166),_D({224,198,167,168,168,199,176,100,122,126,75,65,45,61},166),_D({235,220,182,168,183,130,154,117},166),function()
-local v=not _0x7jvd.FugerAR_Detector
-_0x7jvd.FugerAR_Detector=v
-if not v then
-R.fugerDetServerPos=nil
-R.fugerDetShowUntil=0
-_0xf2dru()
-end
-_G.hubSyncToggle(_D({224,198,167,168,168,166,166,94,74,126,92,80,33,59,51,27},166),v)
-end)
-end
-do
-R.rs=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-R.plr=LocalPlayer
-local function _0x108uqg()
-local plr=R.plr or LocalPlayer
-R.plr=plr
-local ch=plr and plr.Character
-if not ch then
-R.char,R.root,R.hum=nil,nil,nil
-return nil
-end
-local hrp=ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or ch.PrimaryPart
-local hum=ch:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-R.char=ch
-R.root=(hrp and hrp.Parent)and hrp or nil
-R.hum=(hum and hum.Parent)and hum or nil
-return R.root
-end
-R._0x108uqg=_0x108uqg
-_G._0x108uqg=_0x108uqg
-_0x108uqg()
-R.plr.CharacterAdded:Connect(function(newChar)
-R.char=newChar
-task.defer(_0x108uqg)
-task.delay(0.15,_0x108uqg)
-end)
-R.plr.CharacterRemoving:Connect(function()
-R.char,R.root,R.hum=nil,nil,nil
-end)
-end
-do
-local _0x10aqao=_0x6nun:CreateTab(_D({238,214,161,161},166),4483362458)
-R.healEnabled=_0x7jvd.Heal_Enabled
-R.healItem=_0x7jvd.Heal_Item
-R.healMin=_0x7jvd.Heal_Min
-R.healMax=_0x7jvd.Heal_Max
-R.healHB=_0x7jvd.Heal_HB
-R.healCD=_0x7jvd.Heal_CD
-R.healTick=_0x7jvd.Heal_Tick
-R.healCyclePause=_0x7jvd.Heal_CyclePause
-R.healOverdrive=_0x7jvd.Heal_Overdrive
-R.healBurst=_0x7jvd.Heal_Burst
-R.healYieldN=_0x7jvd.Heal_YieldN
-R.healDebug=_0x7jvd.Heal_Debug
-local function _0x10bzgz()
-if not R.hum or R.hum.MaxHealth==0 then return 100 end
-return math.clamp((R.hum.Health/R.hum.MaxHealth)*100,0,100)
-end
-local function _0x10clxm()
-return(typeof(time)==_D({192,198,174,174,174,142,155,111},166)and time())or os.clock()
-end
-local function _0x10ddls(it)
-local slot=_0x2ewlh(it)
-return(slot and _0x30vmm(slot))or _0x39mls(_0x31wvp(it))
-end
-local _0x10fihx=0
-local _0x110dlo=false
-local function _0x111jpt()
-if R.healMin>=R.healMax then
-R.healMin=math.min(R.healMax-1,99)
-end
-end
-local function _0x112ybs()
-_0x110dlo=true
-local it=R.healItem or_D({228,223,175,162,190,129,134,116,103,111},166)
-local _0x113daf=math.clamp(R.healMax,R.healMin+1,100)
-local _0x114uhm=120
-local _0x115wre=0
-if R.healDebug then
-print(string.format(_D({253,242,181,185,181,175,145,96,98,70,8,86,59,44,48,12,86,240,228,252,216,195,228,185,174,214,221,43,35,121,12,20,120,115,69,67,75,225},166),_0x10bzgz(),_0x113daf))
-end
-while _0x10bzgz()<_0x113daf and _0x114uhm>0 do
-local burst=R.healOverdrive and math.max(1,math.floor(R.healBurst))or 1
-for _=1,burst do
-if _0x10bzgz()>=_0x113daf or _0x114uhm<=0 then break end
-_0x10ddls(it)
-_0x115wre+=1
-_0x114uhm-=1
-if R.healOverdrive and(_0x115wre%math.max(1,math.floor(R.healYieldN)))==0 then
-task.wait()
-end
-end
-local d=R.healCD
-if d>0 then task.wait(d)else task.wait()end
-end
-_0x10fihx=_0x10clxm()
-_0x110dlo=false
-if R.healDebug then
-print(_D({253,242,181,185,181,175,145,96,98,70,8,86,59,44,48,12,86,231,255,243,207,155,228,179,183,159,157,118,47},166).._0x115wre)
-end
-end
-local _0x117imt
-local function _0x118idy()
-if _0x117imt then _0x117imt:Disconnect()_0x117imt=nil end
-end
-local function _0x119jrt()
-if _G.HubConfigLoading then
-return
-end
-_0x118idy()
-_0x117imt=RunService.Heartbeat:Connect(function()
-if not R.healEnabled or not R.hum or not R.hum.Parent then return end
-if _0x10bzgz()<R.healMin and not _0x110dlo and(_0x10clxm()-_0x10fihx)>=R.healCyclePause then
-task.spawn(_0x112ybs)
-end
-end)
-end
-hubSchedRegister(
-_D({206,214,161,161,142,142,153,100,124},166),
-function()
-return math.max(tonumber(R.healTick)or 0.05,0.01)
-end,
-function()
-if _0x10bzgz()<R.healMin and not _0x110dlo and(_0x10clxm()-_0x10fihx)>=R.healCyclePause then
-_0x112ybs()
-end
-end,
-function()
-return R.healEnabled and R.hum and R.hum.Parent and not R.healHB
-end
-)
-R.UIElements.Heal_Enabled=_0x10aqao:CreateToggle({Name=_D({231,198,180,162,250,175,145,96,98},166),CurrentValue=_0x7jvd.Heal_Enabled,Flag=_D({238,214,161,161,133,162,154,96,108,119,77,81},166),Callback=function(v)
-_0x7jvd.Heal_Enabled=v
-R.healEnabled=v
-if v and R.healHB then _0x119jrt()else _0x118idy()end
-end})
-R.UIElements.Heal_Item=_0x10aqao:CreateDropdown({
-Name=_D({239,199,165,160,250,147,155,33,123,104,77},166),
-Options={_D({228,223,175,162,190,129,134,116,103,111},166),_D({228,223,181,168,188,149,129,104,122},166),_D({228,214,178,191,163},166),_D({245,199,178,172,173,133,145,115,124,98},166),_D({229,220,163,162,180,146,128},166),_D({231,195,176,161,191},166),_D({234,214,173,162,180},166),_D({233,193,161,163,189,130},166),_D({228,210,174,172,180,134},166)},
-CurrentOption=_0x7jvd.Heal_Item,
-Flag=_D({238,214,161,161,133,174,128,100,99},166),
-Callback=function(v)
-R.healItem=type(v)==_D({213,199,178,164,180,128},166)and v or_D({228,223,175,162,190,129,134,116,103,111},166)
-_0x7jvd.Heal_Item=R.healItem
-end,
-})
-R.UIElements.Heal_Min=_0x10aqao:CreateSlider({Name=_D({238,214,161,161,250,144,156,100,96,59,96,101,98,45,57,5,25,244,176,181,143,158},166),Range={1,99},Increment=1,CurrentValue=_0x7jvd.Heal_Min,Flag=_D({238,214,161,161,133,170,157,111},166),Callback=function(v)_0x7jvd.Heal_Min=v;R.healMin=v;_0x111jpt()end})
-R.UIElements.Heal_Max=_0x10aqao:CreateSlider({Name=_D({245,199,175,189,250,144,156,100,96,59,96,101,98,61,57,8,21,235,245,238,138,159,225,248},166),Range={2,100},Increment=1,CurrentValue=_0x7jvd.Heal_Max,Flag=_D({238,214,161,161,133,170,149,121},166),Callback=function(v)_0x7jvd.Heal_Max=v;R.healMax=v;_0x111jpt()end})
-R.UIElements.Heal_HB=_0x10aqao:CreateToggle({Name=_D({243,192,165,237,146,130,149,115,122,121,77,84,54,111,44,8,21,234,254,250},166),CurrentValue=_0x7jvd.Heal_HB,Flag=_D({238,214,161,161,133,175,182},166),Callback=function(v)
-_0x7jvd.Heal_HB=v
-R.healHB=v
-if R.healEnabled then if v then _0x119jrt()else _0x118idy()end end
-end})
-R.UIElements.Heal_CD=_0x10aqao:CreateSlider({Name=_D({246,214,178,224,184,142,128,100,46,127,77,89,35,54,124,65,5,170},166),Range={0,0.3},Increment=0.01,CurrentValue=_0x7jvd.Heal_CD,Flag=_D({238,214,161,161,133,164,176},166),Callback=function(v)_0x7jvd.Heal_CD=v;R.healCD=v end})
-R.UIElements.Heal_Tick=_0x10aqao:CreateSlider({Name=_D({229,219,165,174,177,199,157,111,122,126,90,67,35,35,124,65,2,234,253,248,216,151,169,190,186,142,209},166),Range={0,0.2},Increment=0.01,CurrentValue=_0x7jvd.Heal_Tick,Flag=_D({238,214,161,161,133,179,157,98,101},166),Callback=function(v)_0x7jvd.Heal_Tick=v;R.healTick=v end})
-R.UIElements.Heal_CyclePause=_0x10aqao:CreateSlider({Name=_D({246,210,181,190,191,199,149,103,122,126,90,21,36,58,48,5,86,235,245,252,198,151,236,162,247},166),Range={0.5,10},Increment=0.1,CurrentValue=_0x7jvd.Heal_CyclePause,Flag=_D({238,214,161,161,133,164,141,98,98,126,120,84,55,60,57},166),Callback=function(v)_0x7jvd.Heal_CyclePause=v;R.healCyclePause=v end})
-R.UIElements.Heal_Overdrive=_0x10aqao:CreateToggle({Name=_D({233,197,165,191,190,149,157,119,107,59,0,87,55,61,47,29,95},166),CurrentValue=_0x7jvd.Heal_Overdrive,Flag=_D({238,214,161,161,133,168,130,100,124,127,90,92,52,42},166),Callback=function(v)_0x7jvd.Heal_Overdrive=v;R.healOverdrive=v end})
-R.UIElements.Heal_Burst=_0x10aqao:CreateSlider({Name=_D({228,218,180,168,169,199,132,100,124,59,74,64,48,60,40},166),Range={1,8},Increment=1,CurrentValue=_0x7jvd.Heal_Burst,Flag=_D({238,214,161,161,133,165,129,115,125,111},166),Callback=function(v)_0x7jvd.Heal_Burst=v;R.healBurst=v end})
-R.UIElements.Heal_YieldN=_0x10aqao:CreateSlider({Name=_D({255,218,165,161,190,199,145,119,107,105,81,21,12,111,62,0,2,230,227},166),Range={1,20},Increment=1,CurrentValue=_0x7jvd.Heal_YieldN,Flag=_D({238,214,161,161,133,190,157,100,98,127,102},166),Callback=function(v)_0x7jvd.Heal_YieldN=v;R.healYieldN=v end})
-R.UIElements.Heal_Debug=_0x10aqao:CreateToggle({Name=_D({226,214,162,184,189,199,220,71,55,50},166),CurrentValue=_0x7jvd.Heal_Debug,Flag=_D({238,214,161,161,133,163,145,99,123,124},166),Callback=function(v)_0x7jvd.Heal_Debug=v;R.healDebug=v end})
-if R.healEnabled and R.healHB then _0x119jrt()end
-_G.hubStartHealHB=_0x119jrt
-_G.hubStopHealHB=_0x118idy
-end
-do
-local _0x11amir=_0x6nun:CreateTab(_D({229,220,173,175,187,147},166),4483362458)
-local _0x11bkez=R.plr and R.plr:FindFirstChild(_D({246,223,161,180,191,149,179,116,103},166))and R.plr.PlayerGui:FindFirstChild(_D({237,218,172,161,155,146,134,96,73,110,65},166))
-if _0x11bkez then _0x11bkez:Destroy()end
-local function _0x11cmig()
-local rs=R.rs or game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-R.rs=rs
-return rs:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166))or rs:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166),true)
-end
-local _0x11dhhq=_0x11cmig()or(R.rs and R.rs:WaitForChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166),5))
-local function _0x11eqhw(inst)
-if not inst then
-return nil
-end
-if inst.GetAttribute then
-local attrs={_D({227,221,180,164,174,158,189,69},166),_D({195,221,180,164,174,158,189,101},166),_D({227,221,180,164,174,158,189,101},166),_D({239,215},166),_D({227,221,180,164,174,158},166),_D({245,214,178,187,191,149,189,101},166),_D({239,247},166)}
-for i=1,#attrs do
-local n=_0x21rpd(inst:GetAttribute(attrs[i]))
-if n then
-return n
-end
-end
-end
-return nil
-end
-local function _0x120eay(_0x201uoh)
-local _0x121aqo=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-local pf=_0x121aqo and _0x121aqo:FindFirstChild(_0x201uoh.Name)
-if pf then
-local eid=_0x11eqhw(pf)
-local hrp=pf:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or pf.PrimaryPart or pf:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if not eid then
-for _,d in ipairs(pf:GetDescendants())do
-eid=_0x11eqhw(d)
-if eid then
-break
-end
-end
-end
-if eid then
-return eid,hrp
-end
-end
-local c=_0x201uoh.Character
-if not c then
-return nil,nil
-end
-local hrp=c:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or c.PrimaryPart
-local eid=_0x11eqhw(c)or _0x11eqhw(hrp)
-if not eid then
-for _,d in ipairs(c:GetDescendants())do
-eid=_0x11eqhw(d)
-if eid then
-break
-end
-end
-end
-return eid,hrp
-end
-_0x52dck()
-if _0x11dhhq and hookfunction then
-local _0x122hps
-_0x122hps=hookfunction(_0x11dhhq.FireServer,function(self,buf,...)
-if not _G.__kaSending and typeof(buf)==_D({196,198,166,171,191,149},166)and buffer.len(buf)==KA_BUF_LEN then
-if buffer.readu8(buf,1)==0x13 then
-_0x53dga(buf)
-print(_D({253,248,169,161,182,166,129,115,111,70,8,97,39,34,44,5,23,247,245,189,153,130,166,241,171,155,156,100,102,122,72,25,32,33,15,0,90,254,251,212,220,155,187,162,139,129,155},166))
-end
-end
-return _0x122hps(self,buf,...)
-end)
-end
-local _0x123scu={}
-hubSchedRegister(
-_D({205,218,172,161,155,146,134,96},166),
-function()
-local cd=tonumber(R.kaCooldown)
-if not cd or cd<=0 then
-cd=0.05
-end
-return math.max(cd,0.02)
-end,
-function()
-if not R.kaEnabled then
-return
-end
-local root=(R._0x108uqg and R._0x108uqg())or R.root
-if not root then
-return
-end
-_0x51wpu()
-local tool=R.char and R.char:FindFirstChildOfClass(_D({242,220,175,161},166))
-if tool then
-pcall(function()
-tool:Activate()
-end)
-end
-local bn=_0x11dhhq or _0x11cmig()
-if bn then
-_0x11dhhq=bn
-end
-table.clear(_0x123scu)
-local range=tonumber(R.kaRange)or 8
-_0x49fyd()
-for _,p in ipairs(Players:GetPlayers())do
-if p~=R.plr then
-local _0x125hnq=false
-if R.kaSkipFriends then
-local okFr,_0xc3yrq=pcall(_0x1bowv,p)
-_0x125hnq=okFr and _0xc3yrq==true
-end
-if not _0x125hnq then
-local eid,hrp=_0x120eay(p)
-if eid and hrp and hrp.Parent then
-local dist=(hrp.Position-root.Position).Magnitude
-if dist<=range then
-_0x123scu[#_0x123scu+1]={eid=eid,dist=dist}
-end
-end
-end
-end
-end
-if#_0x123scu==0 then
-return
-end
-table.sort(_0x123scu,function(a,b)
-return a.dist<b.dist
-end)
-local cap=math.max(1,math.floor(tonumber(R.kaMaxTargets)or 1))
-local eids={}
-for i=1,math.min(cap,#_0x123scu)do
-eids[#eids+1]=_0x123scu[i].eid
-end
-if not _0x58epb(eids)and bn then
-for i=1,#eids do
-_0x56kzp(bn,eids[i])
-end
-end
-end,
-function()
-if not R.kaEnabled then
-return false
-end
-local root=(R._0x108uqg and R._0x108uqg())or R.root
-return root~=nil
-end
-)
-_0x11amir:CreateSection(_D({237,218,172,161,250,166,129,115,111},166))
-_0x11amir:CreateParagraph({
-Title=_D({118,41,16,125,10,93,212,209,191,203,144,228,192,158,208},166),
-Content=_D({118,33,16,119,10,92,37,143,223,156,248,141,98,4,53,5,26,163,209,232,216,214,228,0,94,58,119,213,166,207,146,233,250,115,177,236,90,86,18,113,27,107,115,4,110,62,114,39,54,243,164,237,255,134,228,161,200,91,32,133,98,1,29,89,55,112,208,187,202,159,228,244,96,123,32,28,246,237,243,209,150,134,168,173,139,153,96,49,207,168,232,247,130,234,188,194,86,43,113,42,106,127,4,83,62,75,216,160,243,173,28,153,225,179,206,173,55,70,39,145,111,72,8,81,34,79,221,153,246,131,110},166),
-})
-R.UIElements.KA_Enabled=_0x11amir:CreateToggle({
-Name=_D({237,218,172,161,250,166,129,115,111},166),
-CurrentValue=_0x7jvd.KA_Enabled,
-Flag=_D({237,242,159,136,180,134,150,109,107,127},166),
-Callback=function(v)
-_0x7jvd.KA_Enabled=v
-R.kaEnabled=v
-if v then
-_0x51wpu()
-_0x49fyd()
-_0x5ufy:Notify({
-Title=_D({237,218,172,161,250,166,129,115,111},166),
-Content=_0x41mja()and_D({118,32,16,115,11,101,36,191,222,169,248,139,98,173,220,253,86,83,33,77,31,103,125,241,15,107,41,138,194,171,252,135,150,239},166)or_D({118,16,16,121,10,87,37,129,46,203,149,229,247,111,140,209,166,62,64,37,123,49,20,105,14,91,40,190,194,167,252,142,150,235,177,237,170,57,68,19,126,11,24,104},166),
-Duration=3,
-})
-end
-end,
-})
-R.UIElements.KA_HitboxExpand=_0x11amir:CreateToggle({
-Name=_D({238,218,180,175,181,159,212,68,118,107,73,91,38,111,116,46,19,247,192,252,216,195,134,190,171,133,156,118,91,113,110,86,62,122},166),
-CurrentValue=_0x7jvd.KA_HitboxExpand~=false,
-Flag=_D({237,242,159,133,179,147,150,110,118,94,80,69,35,33,56},166),
-Callback=function(v)
-_0x7jvd.KA_HitboxExpand=v~=false
-if v then
-_0x4dyku()
-_0x49fyd()
-end
-end,
-})
-R.UIElements.KA_HitboxFollow=_0x11amir:CreateToggle({
-Name=_D({238,218,180,175,181,159,212,209,176,202,170,21,10,29,12,73,94,224,248,252,196,208,161,178,184,194},166),
-CurrentValue=_0x7jvd.KA_HitboxFollow~=false,
-Flag=_D({237,242,159,133,179,147,150,110,118,93,71,89,46,32,43},166),
-Callback=function(v)
-_0x7jvd.KA_HitboxFollow=v==true
-_0x49fyd()
-end,
-})
-R.UIElements.KA_Range=_0x11amir:CreateSlider({
-Name=_D({244,210,174,170,191},166),
-Range={1,40},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.KA_Range,
-Flag=_D({237,242,159,159,187,137,147,100},166),
-Callback=function(v)
-_0x7jvd.KA_Range=v
-R.kaRange=v
-_0x49fyd()
-end,
-})
-R.UIElements.KA_MaxTargets=_0x11amir:CreateSlider({
-Name=_D({235,210,184,237,174,134,134,102,107,111,91,21,109,111,63,16,21,239,245},166),
-Range={1,8},
-Increment=1,
-CurrentValue=_0x7jvd.KA_MaxTargets or 1,
-Flag=_D({237,242,159,128,187,159,160,96,124,124,77,65,49},166),
-Callback=function(v)
-_0x7jvd.KA_MaxTargets=v
-R.kaMaxTargets=v
-end,
-})
-R.UIElements.KA_SkipFriends=_0x11amir:CreateToggle({
-Name=_D({237,242,250,237,137,140,157,113,46,73,71,87,46,32,36,73,16,241,249,248,196,211,183},166),
-CurrentValue=_0x7jvd.KA_SkipFriends==true,
-Flag=_D({237,242,159,158,177,142,132,71,124,114,77,91,38,60},166),
-Callback=function(v)
-_0x7jvd.KA_SkipFriends=v
-R.kaSkipFriends=v
-end,
-})
-R.UIElements.KA_CustomCooldown=_0x11amir:CreateSlider({
-Name=_D({237,242,224,142,181,136,152,101,97,108,70,21,106,158,221,185,195,83,42,180},166),
-Range={0,0.5},
-Increment=0.01,
-Suffix=_D({134,192,165,174},166),
-CurrentValue=_0x7jvd.KA_Cooldown or 0,
-Flag=_D({237,242,159,142,181,136,152,101,97,108,70},166),
-Callback=function(v)
-_0x7jvd.KA_Cooldown=v
-R.kaCooldown=v
-end,
-})
-_0x11amir:CreateButton({
-Name=_D({118,44,16,120,11,103,36,180,223,152,249,180,147,205,140,217,166,62,64,35,122,5,20,105,15,105,41,137,50,124,67,84,36,50,20},166),
-Callback=function()
-_0x3erdm=false
-_0x3febc=false
-local a=_0x42yvc()
-local b=_0x4dyku()
-_0x49fyd()
-_0x5ufy:Notify({
-Title=_D({229,220,173,175,187,147},166),
-Content=_0x41mja()and_D({233,248},166)or_D({118,45,17,69,10,95,36,176,222,161,248,133},166),
-Duration=3,
-})
-end,
-})
-_0x11amir:CreateSection(_D({242,210,178,170,191,147,212,73,91,95},166))
-R.UIElements.THUD_Active=_0x11amir:CreateToggle({
-Name=_D({242,210,178,170,191,147,212,73,91,95},166),
-CurrentValue=_0x7jvd.THUD_Active==true,
-Flag=_D({242,251,149,137,133,166,151,117,103,109,77},166),
-Callback=function(v)
-_0x7jvd.THUD_Active=v==true
-if not v and _G.HubTHUD and _G.HubTHUD.clearTarget then
-pcall(_G.HubTHUD.clearTarget)
-end
-end,
-})
-R.UIElements.THUD_Range=_0x11amir:CreateSlider({
-Name=_D({242,210,178,170,191,147,212,73,91,95,18,21,146,241,140,216,167,10,64,37,122,14,228,0,94,59,72,213,166,207,148,232,197,130,225},166),
-Range={10,200},
-Increment=10,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.THUD_TargetRange or 120,
-Flag=_D({242,251,149,137,133,179,149,115,105,126,92,103,35,33,59,12},166),
-Callback=function(v)
-_0x7jvd.THUD_TargetRange=v
-end,
-})
-R.UIElements.THUD_NearRange=_0x11amir:CreateSlider({
-Name=_D({242,210,178,170,191,147,212,73,91,95,18,21,146,253,141,233,166,51,64,46,138,102,68,0,81,59,76,213,172,207,144,25,110,131,209,189,207,87,35,129,127,56,24,97,50,95,45,137,198,147,25},166),
-Range={8,80},
-Increment=2,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.THUD_NearRange or 35,
-Flag=_D({242,251,149,137,133,169,145,96,124,73,73,91,37,42},166),
-Callback=function(v)
-_0x7jvd.THUD_NearRange=v
-end,
-})
-local _0x126rwo=workspace.CurrentCamera
-local _0x127mcw=R.plr:GetMouse()
-local RANGED_KEYWORDS={
-_D({196,220,183},166),_D({197,193,175,190,169,133,155,118},166),_D({199,193,162,172,182,130,135,117},166),_D({202,220,174,170,184,136,131},166),_D({213,219,175,191,174,133,155,118},166),_D({213,223,169,163,189,148,156,110,122},166),_D({196,223,175,186,189,146,154},166),
-_D({222,209,175,186},166),_D({118,8,17,78,10,93},166),_D({118,3,17,77,10,86,36,177,222,160,248,128,147,205},166),_D({199,193,162,172,182,130,128},166),_D({213,199,178,168,182},166),_D({196,220,172,185},166),
-}
-local MELEE_KEYWORDS={
-_D({199,203,165},166),_D({214,218,163,166,187,159,145},166),_D({213,196,175,191,190},166),_D({213,195,165,172,168},166),_D({206,210,173,160,191,149},166),_D({205,221,169,171,191},166),_D({197,223,181,175},166),_D({203,210,163,168},166),_D({194,210,167,170,191,149},166),
-_D({119,49,16,115,10,88,36,191,223,155},166),_D({118,9,16,117,11,103,36,187,222,171},166),_D({118,15,16,120,11,96},166),_D({118,9,16,115,10,88,37,141},166),_D({118,14,16,115,10,81},166),
-}
-local DRAW_ATTRS={
-_D({229,219,161,191,189,130},166),_D({226,193,161,186},166),_D({246,198,172,161},166),_D({234,220,161,169,191,131},166),_D({244,214,161,169,163},166),_D({226,193,161,186,180},166),_D({229,219,161,191,189,130,144},166),_D({246,220,183,168,168},166),_D({242,214,174,190,179,136,154},166),
-_D({226,193,161,186,155,138,155,116,96,111},166),_D({246,198,172,161,184,134,151,106},166),_D({246,198,172,161,184,134,151,106,79,118,71,64,44,59},166),_D({228,220,183,142,178,134,134,102,107},166),_D({229,219,161,191,189,130,181,108,97,110,70,65},166),
-}
-local DRAW_STATE_ATTRS={_D({224,198,172,161,163,163,134,96,121,117},166),_D({224,198,172,161,158,149,149,118},166),_D({229,210,174,139,179,149,145},166),_D({244,214,161,169,163,179,155,71,103,105,77},166),_D({235,210,184,142,178,134,134,102,107},166)}
-local DEFAULT_DRAW_TIME={bow=2.2,crossbow=2.6}
-local _0x128wty=0
-local _0x129ptg={}
-local _0x12alvm=false
-local _0x12bhcz,_0x12cxfn=nil,nil
-local _0x12duxq=false
-local _0x12eard=nil
-local _0x12fdrg=nil
-local _0x130xkq=0
-local _0x131tjs=0
-local _0x132jpq=true
-local _0x133sip=false
-local _0x134veb=nil
-local AB_SHOT_CD=0.45
-local _0x135ift=false
-local _0x136myb=false
-local _0x137eao=0
-local function _0x138nht(fn)
-if newcclosure then
-return newcclosure(fn)
-end
-return fn
-end
-local function _0x139vac(inst)
-if not inst then
-return nil
-end
-if inst.GetAttribute then
-local id=inst:GetAttribute(_D({227,221,180,164,174,158,189,69},166))or inst:GetAttribute(_D({195,221,180,164,174,158,189,69},166))or inst:GetAttribute(_D({227,221,180,164,174,158,189,101},166))
-if id then
-return _0x21rpd(id)
-end
-end
-local m=inst
-if not m:IsA(_D({235,220,164,168,182},166))then
-m=inst:FindFirstAncestorOfClass(_D({235,220,164,168,182},166))or inst.Parent
-end
-for _=1,8 do
-if not m then
-break
-end
-if m:IsA(_D({235,220,164,168,182},166))and m.GetAttribute then
-local id=m:GetAttribute(_D({227,221,180,164,174,158,189,69},166))or m:GetAttribute(_D({195,221,180,164,174,158,189,69},166))or m:GetAttribute(_D({227,221,180,164,174,158,189,101},166))
-if id then
-return _0x21rpd(id)
-end
-end
-m=m.Parent
-end
-return nil
-end
-local function _0x13amac(name)
-local lower=string.lower(tostring(name or""))
-for _,kw in ipairs(MELEE_KEYWORDS)do
-if lower:find(kw,1,true)then
-return false
-end
-end
-for _,kw in ipairs(RANGED_KEYWORDS)do
-if lower:find(kw,1,true)then
-return true
-end
-end
-return false
-end
-local function _0x13clfp(tool)
-if not tool or(not tool:IsA(_D({242,220,175,161},166))and not tool:IsA(_D({235,220,164,168,182},166)))then
-return false
-end
-if _0x13amac(tool.Name)then
-return true
-end
-local _0x13dwik,_0x13elgw=pcall(function()
-return tool:GetAttribute(_D({239,199,165,160,142,158,132,100},166))
-end)
-if _0x13dwik and type(_0x13elgw)==_D({213,199,178,164,180,128},166)then
-local t=string.lower(_0x13elgw)
-if t:find(_D({196,220,183},166))or t:find(_D({197,193,175,190,169,133,155,118},166))or t:find(_D({212,210,174,170,191,131},166))or t:find(_D({214,193,175,167,191,132,128,104,98,126},166))then
-return true
-end
-end
-for _,desc in ipairs(tool:GetDescendants())do
-local n=string.lower(desc.Name)
-if n:find(_D({196,220,183,190,174,149,157,111,105},166))or n:find(_D({196,220,183,237,169,147,134,104,96,124},166))or n:find(_D({197,193,175,190,169,133,155,118},166))or n:find(_D({199,193,178,162,173,134,128,117,111,120,64},166))then
-return true
-end
-end
-return false
-end
-local function _0x13ffjp()
-if not R.char then
-return nil
-end
-for _,child in ipairs(R.char:GetChildren())do
-if child:IsA(_D({242,220,175,161},166))and _0x13clfp(child)then
-return child
-end
-end
-for _,child in ipairs(R.char:GetChildren())do
-if child:IsA(_D({235,220,164,168,182},166))and not child:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))and _0x13clfp(child)then
-return child
-end
-end
-for _,desc in ipairs(R.char:GetDescendants())do
-if(desc:IsA(_D({242,220,175,161},166))or desc:IsA(_D({235,220,164,168,182},166)))and _0x13clfp(desc)then
-if not desc:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))or desc:IsA(_D({242,220,175,161},166))then
-return desc
-end
-end
-end
-return nil
-end
-local function _0x140hkr(tool)
-local n=string.lower(tool.Name)
-if n:find(_D({197,193,175,190,169,133,155,118},166),1,true)or n:find(_D({199,193,162,172,182,130,128},166),1,true)then
-return DEFAULT_DRAW_TIME.crossbow
-end
-return DEFAULT_DRAW_TIME.bow
-end
-local function _0x141fmb(tool)
-local best=0
-local function _0x142vtu(v)
-if type(v)~=_D({200,198,173,175,191,149},166)then
-return
-end
-if v>1 and v<=100 then
-v=v/100
-elseif v>100 and v<=1000 then
-v=v/1000
-end
-best=math.max(best,math.clamp(v,0,1))
-end
-local function scan(inst)
-for _,attrName in ipairs(DRAW_ATTRS)do
-local ok,val=pcall(function()
-return inst:GetAttribute(attrName)
-end)
-if ok then
-_0x142vtu(val)
-end
-end
-for _,attrName in ipairs(DRAW_STATE_ATTRS)do
-local ok,val=pcall(function()
-return inst:GetAttribute(attrName)
-end)
-if ok and val==true then
-best=1
-end
-end
-end
-scan(tool)
-if R.char then
-scan(R.char)
-local hum=R.char:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum then
-for _,track in ipairs(hum:GetPlayingAnimationTracks())do
-local tn=string.lower(track.Name)
-if tn:find(_D({194,193,161,186},166))or tn:find(_D({197,219,161,191,189,130},166))or tn:find(_D({214,198,172,161},166))or tn:find(_D({196,220,183},166))then
-if track.Length>0 then
-best=math.max(best,math.clamp(track.TimePosition/track.Length,0,1))
-end
-end
-end
-end
-end
-return best
-end
-local function _0x145ajg(tool)
-local attr=_0x141fmb(tool)
-if attr>0 then
-return attr
-end
-if _0x128wty>0 and _0x132jpq and tick()>=_0x137eao then
-local _0x147ukg=_0x129ptg[tool.Name]or _0x140hkr(tool)
-return math.clamp((tick()-_0x128wty)/_0x147ukg,0,1)
-end
-return 0
-end
-local function _0x148klq(tool)
-if not tool or tick()-_0x131tjs<AB_SHOT_CD then
-return false
-end
-if tick()<_0x137eao then
-return false
-end
-if not _0x132jpq or _0x12duxq then
-return false
-end
-if _0x136myb then
-if _0x141fmb(tool)<0.15 then
-_0x136myb=false
-_0x128wty=tick()
-else
-return false
-end
-end
-if _0x128wty<=0 then
-return false
-end
-local _0x147ukg=math.max(0.5,_0x129ptg[tool.Name]or _0x140hkr(tool))
-local held=tick()-_0x128wty
-if held<_0x147ukg*0.9 then
-return false
-end
-local attrP=_0x141fmb(tool)
-if attrP>0 and attrP<R.abMinDraw then
-return false
-end
-local timeP=math.clamp(held/_0x147ukg,0,1)
-return timeP>=R.abMinDraw
-end
-local function _0x14clon(character)
-if R.abAimBone==_D({238,214,161,169},166)then
-return character:FindFirstChild(_D({238,214,161,169},166))
-or character:FindFirstChild(_D({243,195,176,168,168,179,155,115,125,116},166))
-or character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-end
-if R.abAimBone==_D({238,225,144},166)then
-return character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-end
-return character:FindFirstChild(_D({243,195,176,168,168,179,155,115,125,116},166))
-or character:FindFirstChild(_D({242,220,178,190,181},166))
-or character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-end
-local function _0x14dapt()
-if not R.char then
-return nil
-end
-local tool=_0x13ffjp()
-if tool then
-local _0x14eyrm=tool:FindFirstChild(_D({238,210,174,169,182,130},166))or tool.PrimaryPart
-if _0x14eyrm and _0x14eyrm:IsA(_D({228,210,179,168,138,134,134,117},166))then
-return _0x14eyrm.Position
-end
-end
-local head=R.char:FindFirstChild(_D({238,214,161,169},166))
-if head then
-return head.Position
-end
-if R.root then
-return R.root.Position+Vector3.new(0,1.5,0)
-end
-return nil
-end
-local function _0x150woj(_0x113daf)
-if not _0x113daf or not _0x113daf.character then
-return nil,nil
-end
-local bone=_0x14clon(_0x113daf.character)or _0x113daf.part
-if not bone then
-return nil,nil
-end
-local _0xbacge=_0x14dapt()or(R.root and R.root.Position)
-if not _0xbacge then
-return nil,nil
-end
-local _0x152pbc=bone.Position
-if bone.Name==_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166)then
-_0x152pbc=_0x152pbc+Vector3.new(0,1.1,0)
-elseif bone.Name==_D({238,214,161,169},166)then
-_0x152pbc=_0x152pbc+Vector3.new(0,-0.15,0)
-end
-local hrp=_0x113daf.character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local hum=_0x113daf.character:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local vel=Vector3.zero
-if bone and bone.AssemblyLinearVelocity then
-vel=bone.AssemblyLinearVelocity
-end
-if hrp and hrp.AssemblyLinearVelocity and hrp.AssemblyLinearVelocity.Magnitude>vel.Magnitude then
-vel=hrp.AssemblyLinearVelocity
-end
-if hum and hum.MoveDirection and hum.MoveDirection.Magnitude>0.08 then
-local walk=hum.MoveDirection*(hum.WalkSpeed or 16)
-vel=vel:Lerp(walk,0.5)
-end
-local dist=(_0x152pbc-_0xbacge).Magnitude
-local speed=math.max(90,R.abProjSpeed)
-local _0x155gip=(dist/speed)*R.abLeadMult+0.06*R.abLeadMult
-local lead=vel*_0x155gip
-local _0x156rcn=Vector3.new(_0x152pbc.X-_0xbacge.X,0,_0x152pbc.Z-_0xbacge.Z)
-if _0x156rcn.Magnitude>1 then
-_0x156rcn=_0x156rcn.Unit
-local _0x157shl=Vector3.new(vel.X,0,vel.Z)
-local along=_0x157shl:Dot(_0x156rcn)
-if math.abs(along)>1.5 then
-lead=lead+_0x156rcn*along*_0x155gip*0.55
-end
-local _0x159iai=_0x157shl-_0x156rcn*along
-if _0x159iai.Magnitude>2 then
-lead=lead+_0x159iai.Unit*_0x159iai.Magnitude*_0x155gip*0.35
-end
-end
-local grav=workspace.Gravity
-local drop=math.clamp(0.5*grav*_0x155gip*_0x155gip*0.26,0,math.max(2.5,dist*0.2))
-local lift=math.clamp(dist*0.024,0,6)
-local _0x15dhmq=_0x152pbc+lead+Vector3.new(0,drop+lift,0)
-return _0x15dhmq,bone
-end
-local function _0x15ejyt(_0x201uoh)
-if R.abSkipFriends then
-local okFr,_0xc3yrq=pcall(_0x1bowv,_0x201uoh)
-if okFr and _0xc3yrq then
-return true
-end
-end
-return false
-end
-local function _0x15ffrd(character,_0x201uoh)
-local hum=character:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local hrp=character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or character.PrimaryPart
-if not hum or not hrp or hum.Health<=0 then
-return nil
-end
-local eid=_0x139vac(character)or(_0x201uoh and select(1,_0x120eay(_0x201uoh)))
-if not eid then
-return nil
-end
-local torso=_0x14clon(character)or hrp
-return{
-_0x201uoh=_0x201uoh,
-character=character,
-part=torso,
-entityId=eid,
-distance=(hrp.Position-(R.root and R.root.Position or hrp.Position)).Magnitude,
-}
-end
-local function _0x161ahn(character,_0x201uoh)
-if not R.root or not character then
-return nil
-end
-local hrp=character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local hum=character:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if not hrp or not hum or hum.Health<=0 then
-return nil
-end
-local _0xbacge=R.root.Position
-local _0x162esj=hrp.Position-_0xbacge
-local dist=_0x162esj.Magnitude
-if dist>R.abRadius then
-return nil
-end
-local cam=_0x126rwo or workspace.CurrentCamera
-local look=(cam and cam.CFrame.LookVector)or(_0x162esj.Magnitude>0.05 and _0x162esj.Unit or Vector3.new(0,0,-1))
-local dir=_0x162esj.Magnitude>0.05 and _0x162esj.Unit or look
-local dot=math.clamp(look:Dot(dir),-1,1)
-local _0x164ihw=math.deg(math.acos(dot))
-if _0x164ihw>R.abFov*0.5 then
-return nil
-end
-local score=dist-dot*65
-if R.abPreferThud and _G.HubTHUD and _G.HubTHUD.currentTarget==character then
-score-=100
-end
-return score
-end
-local function _0x166nnm()
-if not R.root then
-return nil
-end
-local _0x167pdr,_0x168dep=nil,math.huge
-if R.abPreferThud and _G.HubTHUD and _G.HubTHUD.currentTarget then
-local _0x169gaw=_G.HubTHUD.currentTarget
-local _0x16avvi=Players:FindFirstChild(_0x169gaw.Name)
-if _0x16avvi and not _0x15ejyt(_0x16avvi)then
-local t=_0x15ffrd(_0x169gaw,_0x16avvi)
-if t then
-local sc=_0x161ahn(_0x169gaw,_0x16avvi)
-if sc and sc<_0x168dep then
-_0x168dep=sc
-_0x167pdr=t
-end
-end
-end
-end
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if wp then
-for _,model in ipairs(wp:GetChildren())do
-if model:IsA(_D({235,220,164,168,182},166))and model.Name~=R.plr.Name then
-local p=Players:FindFirstChild(model.Name)
-if p and not _0x15ejyt(p)then
-local sc=_0x161ahn(model,p)
-if sc and sc<_0x168dep then
-local t=_0x15ffrd(model,p)
-if t then
-_0x168dep=sc
-_0x167pdr=t
-end
-end
-end
-end
-end
-end
-for _,p in ipairs(Players:GetPlayers())do
-if p~=R.plr and not _0x15ejyt(p)then
-local c=p.Character
-if c then
-local sc=_0x161ahn(c,p)
-if sc and sc<_0x168dep then
-local t=_0x15ffrd(c,p)
-if t then
-_0x168dep=sc
-_0x167pdr=t
-end
-end
-end
-end
-end
-return _0x167pdr
-end
-local function _0x16byck(_0xbacge,destination,fallbackDir,useBowOrigin)
-if useBowOrigin~=false then
-local _0x16cvny=_0x14dapt()
-if _0x16cvny then
-_0xbacge=_0x16cvny
-end
-end
-if typeof(_0xbacge)~=_D({240,214,163,185,181,149,199},166)or typeof(destination)~=_D({240,214,163,185,181,149,199},166)then
-return typeof(fallbackDir)==_D({240,214,163,185,181,149,199},166)and fallbackDir or Vector3.new(0,0,-1)
-end
-local delta=destination-_0xbacge
-if delta.Magnitude<0.05 then
-return typeof(fallbackDir)==_D({240,214,163,185,181,149,199},166)and fallbackDir or Vector3.new(0,0,-1)
-end
-local mag=(typeof(fallbackDir)==_D({240,214,163,185,181,149,199},166)and fallbackDir.Magnitude)or 1000
-return delta.Unit*mag
-end
-local function _0x16ekgd()
-return R.abEnabled and _0x12alvm and typeof(_0x12cxfn)==_D({240,214,163,185,181,149,199},166)
-end
-local function _0x16fgdy(_0xbacge)
-if typeof(_0xbacge)~=_D({240,214,163,185,181,149,199},166)or not R.root then
-return false
-end
-local _0x170hsl=_0x14dapt()
-if _0x170hsl and(_0xbacge-_0x170hsl).Magnitude<14 then
-return true
-end
-if R.char and(_0xbacge-R.root.Position).Magnitude<16 then
-return true
-end
-return false
-end
-local function _0x171llo(src)
-local dst={}
-for k,v in pairs(src)do
-dst[k]=v
-end
-return dst
-end
-local function _0x173aix(_0x113daf,_0x24arne)
-if not _0x113daf or not _0x113daf.entityId then
-return nil
-end
-local _0x15dhmq,_0x174cbn=_0x150woj(_0x113daf)
-if not _0x15dhmq then
-_0x15dhmq=_0x12cxfn
-end
-if not _0x15dhmq then
-return nil
-end
-local torso=_0x14clon(_0x113daf.character)or _0x174cbn
-local _0x175tuz=torso and torso.Position or _0x15dhmq
-local _0xbacge=_0x14dapt()or R.root.Position
-local dir=(_0x15dhmq-_0xbacge).Unit
-local _0x176sau=_0x24arne and _0x171llo(_0x24arne)or{}
-_0x176sau.entityID=_0x113daf.entityId
-_0x176sau._0x320zeb=_0x175tuz
-_0x176sau.direction=dir
-_0x176sau.normal=-dir
-_0x176sau.timeStamp=tick()
-if type(_0x176sau.id)~=_D({213,199,178,164,180,128},166)or _0x176sau.id==""then
-_0x176sau.id=HttpService:GenerateGUID(false)
-end
-return _0x176sau
-end
-local function _0x177hzr()
-if not R.abEnabled or not _0x12bhcz or not _0x12cxfn then
-return false
-end
-if _0x12alvm or tick()<=_0x130xkq then
-return true
-end
-return _0x13ffjp()~=nil
-end
-local function _0x178gyw()
-if _0x133sip or not R.abEnabled or not _0x12eard or not _0x12eard.entityId then
-return false
-end
-if tick()<=_0x130xkq then
-return true
-end
-if not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)then
-return false
-end
-return _0x13ffjp()~=nil
-end
-local function _0x179wgs()
-_0x130xkq=tick()+4
-if mouse1release then
-pcall(mouse1release)
-return true
-end
-if mouse1click then
-pcall(mouse1click)
-return true
-end
-return false
-end
-local function _0x17avzf(_0x113daf)
-_0x131tjs=tick()
-_0x137eao=tick()+R.abPostDraw
-_0x136myb=true
-_0x132jpq=false
-_0x12duxq=true
-_0x130xkq=tick()+1.5
-return _0x179wgs()
-end
-local function _0x17bbux()
-if not R.abEnabled then
-_0x12alvm=false
-_0x12bhcz,_0x12cxfn=nil,nil
-_0x12eard=nil
-return
-end
-local _0x17cnzc=UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
-local tool=_0x17cnzc and _0x13ffjp()or nil
-if not _0x17cnzc or not tool then
-_0x12alvm=false
-_0x12bhcz,_0x12cxfn=nil,nil
-_0x12eard=nil
-_0x128wty=0
-_0x12duxq=false
-_0x132jpq=true
-return
-end
-_0x12eard=_0x166nnm()
-if _0x12eard then
-local _0x15dhmq,_0x174cbn=_0x150woj(_0x12eard)
-if _0x15dhmq and _0x174cbn then
-_0x12alvm=true
-_0x12bhcz=_0x174cbn
-_0x12cxfn=_0x15dhmq
-local _0x16cvny=_0x14dapt()or R.root.Position
-_0x12eard.distance=(_0x15dhmq-_0x16cvny).Magnitude
-else
-_0x12alvm=false
-_0x12bhcz,_0x12cxfn=nil,nil
-end
-else
-_0x12alvm=false
-_0x12bhcz,_0x12cxfn=nil,nil
-end
-if tick()-_0x131tjs<AB_SHOT_CD then
-return
-end
-local _0x17djao=_0x145ajg(tool)
-if _0x136myb then
-if _0x17djao<0.15 then
-_0x136myb=false
-_0x128wty=tick()
-_0x132jpq=true
-_0x12duxq=false
-end
-elseif not _0x132jpq then
-if _0x17djao<0.1 then
-_0x132jpq=true
-_0x12duxq=false
-_0x128wty=tick()
-end
-elseif _0x128wty==0 and tick()>=_0x137eao then
-_0x128wty=tick()
-_0x12duxq=false
-end
-end
-local function _0x17eevy()
-if _0x134veb or not _0x2bmmo.ProjectileImpact or type(_0x2bmmo.ProjectileImpact.send)~=_D({192,198,174,174,174,142,155,111},166)then
-return
-end
-_0x134veb=_0x2bmmo.ProjectileImpact.send
-_0x2bmmo.ProjectileImpact.send=_0x138nht(function(_0x176sau)
-if _0x133sip then
-return _0x134veb(_0x176sau)
-end
-if type(_0x176sau)==_D({210,210,162,161,191},166)then
-_0x12fdrg=_0x171llo(_0x176sau)
-end
-if _0x178gyw()and type(_0x176sau)==_D({210,210,162,161,191},166)and _0x12eard then
-local _0x17flnu=_0x173aix(_0x12eard,_0x176sau)
-if _0x17flnu then
-return _0x134veb(_0x17flnu)
-end
-end
-return _0x134veb(_0x176sau)
-end)
-end
-local function _0x180xyq()
-if _0x135ift or type(hookmetamethod)~=_D({192,198,174,174,174,142,155,111},166)then
-return
-end
-_0x135ift=true
-local _0x181uhx
-_0x181uhx=hookmetamethod(game,_D({249,236,174,172,183,130,151,96,98,119},166),_0x138nht(function(self,...)
-local _0x4fzfd=getnamecallmethod()
-local args={...}
-if _0x16ekgd()and(not checkcaller or not checkcaller())then
-local _0x15dhmq=_0x12cxfn
-if _0x4fzfd==_D({244,210,185,174,187,148,128},166)and typeof(args[1])==_D({240,214,163,185,181,149,199},166)and typeof(args[2])==_D({240,214,163,185,181,149,199},166)then
-if _0x16fgdy(args[1])then
-local dir=_0x16byck(args[1],_0x15dhmq,args[2],true)
-if typeof(dir)==_D({240,214,163,185,181,149,199},166)then
-args[2]=dir
-end
-return _0x181uhx(self,table.unpack(args))
-end
-elseif(_0x4fzfd==_D({224,218,174,169,138,134,134,117,65,117,122,84,59},166)or _0x4fzfd==_D({192,218,174,169,138,134,134,117,65,117,122,84,59},166))and typeof(args[1])==_D({244,210,185},166)then
-local ray=args[1]
-if _0x16fgdy(ray.Origin)then
-local dir=_0x16byck(ray.Origin,_0x15dhmq,ray.Direction,true)
-if typeof(dir)==_D({240,214,163,185,181,149,199},166)then
-args[1]=Ray.new(ray.Origin,dir)
-end
-return _0x181uhx(self,table.unpack(args))
-end
-elseif _0x4fzfd==_D({224,218,174,169,138,134,134,117,65,117,122,84,59,24,53,29,30,202,247,243,197,197,161,157,183,152,140},166)and typeof(args[1])==_D({244,210,185},166)then
-local ray=args[1]
-if _0x16fgdy(ray.Origin)then
-local dir=_0x16byck(ray.Origin,_0x15dhmq,ray.Direction,true)
-if typeof(dir)==_D({240,214,163,185,181,149,199},166)then
-args[1]=Ray.new(ray.Origin,dir)
-end
-return _0x181uhx(self,table.unpack(args))
-end
-elseif _0x4fzfd==_D({224,218,174,169,138,134,134,117,65,117,122,84,59,24,53,29,30,212,248,244,222,210,168,184,173,159},166)and typeof(args[1])==_D({244,210,185},166)then
-local ray=args[1]
-if _0x16fgdy(ray.Origin)then
-local dir=_0x16byck(ray.Origin,_0x15dhmq,ray.Direction,true)
-if typeof(dir)==_D({240,214,163,185,181,149,199},166)then
-args[1]=Ray.new(ray.Origin,dir)
-end
-return _0x181uhx(self,table.unpack(args))
-end
-else
-local cam=_0x126rwo or workspace.CurrentCamera
-if cam and(_0x4fzfd==_D({245,208,178,168,191,137,164,110,103,117,92,97,45,29,61,16},166)or _0x4fzfd==_D({240,218,165,186,170,136,134,117,94,116,65,91,54,27,51,59,23,250},166))and self==cam then
-local ok,ray=pcall(function()
-return _0x181uhx(self,table.unpack(args))
-end)
-if ok and typeof(ray)==_D({244,210,185},166)then
-local dir=_0x16byck(ray.Origin,_0x15dhmq,ray.Direction,false)
-if typeof(dir)==_D({240,214,163,185,181,149,199},166)then
-return Ray.new(ray.Origin,dir)
-end
-return ray
-end
-end
-end
-end
-return _0x181uhx(self,...)
-end))
-local _0x183jps
-_0x183jps=hookmetamethod(game,_D({249,236,169,163,190,130,140},166),_0x138nht(function(self,key)
-if _0x16ekgd()and self==_0x127mcw and(not checkcaller or not checkcaller())then
-local k=string.lower(tostring(key))
-if k==_D({206,218,180},166)and typeof(_0x12cxfn)==_D({240,214,163,185,181,149,199},166)then
-local _0xbacge=_0x14dapt()or(_0x126rwo and _0x126rwo.CFrame.Position)
-if typeof(_0xbacge)==_D({240,214,163,185,181,149,199},166)then
-return CFrame.lookAt(_0xbacge,_0x12cxfn)
-end
-elseif k==_D({210,210,178,170,191,147},166)then
-return _0x12bhcz
-elseif k==_D({211,221,169,185,168,134,141},166)and typeof(_0x12cxfn)==_D({240,214,163,185,181,149,199},166)then
-local _0xbacge=_0x14dapt()or(_0x126rwo and _0x126rwo.CFrame.Position)
-if typeof(_0xbacge)==_D({240,214,163,185,181,149,199},166)then
-local d=_0x12cxfn-_0xbacge
-if d.Magnitude>0.05 then
-return Ray.new(_0xbacge,d.Unit)
-end
-end
-end
-end
-return _0x183jps(self,key)
-end))
-end
-_0x17eevy()
-_0x180xyq()
-local _0x184syt=0
-RunService.Heartbeat:Connect(function(dt)
-if not R.abEnabled then
-_0x184syt=0
-return
-end
-_0x184syt+=dt
-if _0x184syt<0.04 then
-return
-end
-_0x184syt=0
-_0x17bbux()
-end)
-RunService.RenderStepped:Connect(function()
-if not R.abEnabled then
-return
-end
-if not _0x12alvm or not _0x12eard then
-return
-end
-if not UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)then
-return
-end
-local tool=_0x13ffjp()
-if not tool or tick()-_0x131tjs<AB_SHOT_CD or not _0x132jpq or _0x12duxq then
-return
-end
-if _0x148klq(tool)then
-_0x17avzf(_0x12eard)
-end
-end)
-UIS.InputBegan:Connect(function(inp)
-if inp.UserInputType~=Enum.UserInputType.MouseButton1 then
-return
-end
-if not R.abEnabled then
-return
-end
-local tool=_0x13ffjp()
-if tool then
-_0x136myb=false
-_0x128wty=tick()
-_0x132jpq=true
-_0x12duxq=false
-end
-end)
-UIS.InputEnded:Connect(function(inp)
-if inp.UserInputType~=Enum.UserInputType.MouseButton1 then
-return
-end
-local tool=_0x13ffjp()
-if R.abEnabled and tool then
-_0x130xkq=tick()+3
-end
-if tool and _0x128wty>0 then
-local held=tick()-_0x128wty
-if held>=0.3 and held<=8 then
-_0x129ptg[tool.Name]=held
-end
-end
-_0x128wty=0
-_0x12duxq=false
-_0x132jpq=true
-_0x136myb=false
-end)
-_0x11amir:CreateSection(_D({231,198,180,162,250,165,155,118},166))
-R.UIElements.AB_Enabled=_0x11amir:CreateToggle({
-Name=_D({231,198,180,162,250,165,155,118,46,51,248,136,146,255,140,219,166,61,64,41,122,13,20,97,254,192,216,213,162,207,158,232,196,131,222,64,170,53,69,42,127,58,25,87,51,111,44,188,198,152,25},166),
-CurrentValue=_0x7jvd.AB_Enabled==true,
-Flag=_D({231,241,159,136,180,134,150,109,107,127},166),
-Callback=function(v)
-_0x7jvd.AB_Enabled=v
-R.abEnabled=v
-end,
-})
-R.UIElements.AB_Radius=_0x11amir:CreateSlider({
-Name=_D({118,19,16,125,10,83,36,185,223,152,249,180,98,158,218,185,195,83,43,77,18},166),
-Range={20,500},
-Increment=5,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.AB_Radius or 200,
-Flag=_D({231,241,159,159,187,131,157,116,125},166),
-Callback=function(v)
-_0x7jvd.AB_Radius=v
-R.abRadius=v
-end,
-})
-R.UIElements.AB_FOV=_0x11amir:CreateSlider({
-Name=_D({118,41,16,115,10,90,37,130,223,154,8,229,255,159,236,185,196,83,46,77,30,103,126,1,102,203,208,67,93,73,5},166),
-Range={30,180},
-Increment=5,
-Suffix="°",
-CurrentValue=_0x7jvd.AB_FOV or 110,
-Flag=_D({231,241,159,139,149,177},166),
-Callback=function(v)
-_0x7jvd.AB_FOV=v
-R.abFov=v
-end,
-})
-R.UIElements.AB_ProjSpeed=_0x11amir:CreateSlider({
-Name=_D({118,18,16,119,10,89,37,129,222,165,249,180,147,205,141,229,86,82,17,77,23,103,116,0,94,58,119,213,166,207,156,25,110,130,227,189,197,86,20,113,27,107,126,5,86,63,73,217,171,243,136,237,255,126},166),
-Range={80,400},
-Increment=10,
-CurrentValue=_0x7jvd.AB_ProjSpeed or 240,
-Flag=_D({231,241,159,157,168,136,158,82,126,126,77,81},166),
-Callback=function(v)
-_0x7jvd.AB_ProjSpeed=v
-R.abProjSpeed=v
-end,
-})
-R.UIElements.AB_Lead=_0x11amir:CreateSlider({
-Name=_D({118,47,16,112,10,89,36,183,222,163,249,183,146,250,140,210,167,15,176,76,41,103,123,0,94,59,77,213,164,207,152,233,243,131,221,189,194,86,27,129,134,107,122,5,93,63,73,216,150,242,161,237,254,126},166),
-Range={0.5,2.5},
-Increment=0.05,
-CurrentValue=_0x7jvd.AB_Lead or 1.35,
-Flag=_D({231,241,159,129,191,134,144},166),
-Callback=function(v)
-_0x7jvd.AB_Lead=v
-R.abLeadMult=v
-end,
-})
-R.UIElements.AB_PostDraw=_0x11amir:CreateSlider({
-Name=_D({118,44,16,125,11,100,36,182,222,171,8,229,253,159,233,184,246,83,37,77,30,151,246,252,14,87,216,213,160,206,167,232,199,130,226,188,250,87,33,113,21,107,118,5,94,207,212,216,151,10},166),
-Range={0.2,1},
-Increment=0.05,
-CurrentValue=_0x7jvd.AB_PostDraw or 0.45,
-Flag=_D({231,241,159,157,181,148,128,69,124,122,95},166),
-Callback=function(v)
-_0x7jvd.AB_PostDraw=v
-R.abPostDraw=v
-end,
-})
-R.UIElements.AB_MinDraw=_0x11amir:CreateSlider({
-Name=_D({118,47,16,117,10,90,218,33,222,166,248,133,147,205,141,230,166,53,64,40,122,10,20,105,14,94,216,213,166,207,151,232,201,115,176,223,171,12,69,32,127,57,25,85,50,90,44,178,198,147},166),
-Range={0.7,1},
-Increment=0.01,
-CurrentValue=_0x7jvd.AB_MinDraw or 0.92,
-Flag=_D({231,241,159,128,179,137,176,115,111,108},166),
-Callback=function(v)
-_0x7jvd.AB_MinDraw=v
-R.abMinDraw=v
-end,
-})
-R.UIElements.AB_AimPart=_0x11amir:CreateDropdown({
-Name=_D({118,17,16,115,11,96,36,187,222,171,8,229,253,158,220,185,206,82,22,77,31,103,127,1,102,59,74,213,162,207,145,233,254,130,239},166),
-Options={_D({242,220,178,190,181},166),_D({238,214,161,169},166),_D({238,225,144},166)},
-CurrentOption=_0x7jvd.AB_AimPart or_D({242,220,178,190,181},166),
-Flag=_D({231,241,159,140,179,138,164,96,124,111},166),
-Callback=function(v)
-local _0x185lxq=type(v)==_D({213,199,178,164,180,128},166)and v or(type(v)==_D({210,210,162,161,191},166)and v[1])or_D({242,220,178,190,181},166)
-_0x7jvd.AB_AimPart=_0x185lxq
-R.abAimBone=_0x185lxq
-end,
-})
-R.UIElements.AB_PreferTHUD=_0x11amir:CreateToggle({
-Name=_D({118,44,17,77,10,95,36,191,223,155,248,141,147,205,140,220,167,1,176,76,44,103,113,1,101,59,64,37,70,126,94,94,35,39,64,37,47,195},166),
-CurrentValue=_0x7jvd.AB_PreferTHUD~=false,
-Flag=_D({231,241,159,157,168,130,146,100,124,79,96,96,6},166),
-Callback=function(v)
-_0x7jvd.AB_PreferTHUD=v
-R.abPreferThud=v
-end,
-})
-R.UIElements.AB_SkipFriends=_0x11amir:CreateToggle({
-Name=_D({118,46,16,120,250,54,114,209,187,203,147,229,250,158,222,184,250,82,17,76,37,151,20,99,254,59,76,212,146,206,175,233,241,131,213,189,195,167,198,206,204,215,167,173},166),
-CurrentValue=_0x7jvd.AB_SkipFriends~=false,
-Flag=_D({231,241,159,158,177,142,132,71,124,114,77,91,38,60},166),
-Callback=function(v)
-_0x7jvd.AB_SkipFriends=v
-R.abSkipFriends=v
-end,
-})
-local _0x186ahr=_0x6nun:CreateTab(_D({231,221,180,142,181,138,150,96,122},166),4483362458)
-local AN_NAME_OPTIONS={
-_D({247,198,165,168,180,199,181,111,122,60,91,21,17,42,46,31,23,237,228},166),
-_D({213,214,178,187,187,137,128},166),
-_D({247,198,165,168,180,199,181,111,122,59,123,80,48,57,61,7,2},166),
-_D({231,221,180,237,137,130,134,119,111,117,92},166),
-_D({247,198,165,168,180,199,181,111,122},166),
-_D({241,220,178,166,191,149,212,64,96,111},166),
-_D({245,220,172,169,179,130,134,33,79,117,92},166),
-_D({224,218,178,168,250,166,154,117},166),
-_D({231,221,180},166),
-}
-local function _0x187lsg()
-local _0x16kgz={}
-local src=_0x7jvd.AN_Names
-if type(src)==_D({210,210,162,161,191},166)then
-for k,v in pairs(src)do
-if type(k)==_D({200,198,173,175,191,149},166)and type(v)==_D({213,199,178,164,180,128},166)and v~=""then
-_0x16kgz[string.lower(v)]=true
-elseif v and type(k)==_D({213,199,178,164,180,128},166)and k~=""then
-_0x16kgz[string.lower(k)]=true
-end
-end
-end
-if not next(_0x16kgz)then
-_0x16kgz.servant=true
-_0x16kgz[_D({215,198,165,168,180,199,149,111,122,60,91,21,49,42,46,31,23,237,228},166)]=true
-end
-R.anNameSet=_0x16kgz
-end
-R._0x187lsg=_0x187lsg
-_0x187lsg()
-local _0x189uwf={}
-local _0x18avwi=OverlapParams.new()
-_0x18avwi.FilterType=Enum.RaycastFilterType.Exclude
-local _0x18blrk=RaycastParams.new()
-_0x18blrk.FilterType=Enum.RaycastFilterType.Exclude
-local function _0x18ceqc()
-return(R._0x108uqg and R._0x108uqg())or R.root
-end
-local function _0x18dtzn()
-local rs=R.rs or game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-return rs:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166))or rs:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166),true)
-end
-local function _0x18eull(m)
-if not m then
-return""
-end
-if m.GetAttribute then
-local dn=m:GetAttribute(_D({226,218,179,189,182,134,141,79,111,118,77},166))or m:GetAttribute(_D({232,210,173,168},166))or m:GetAttribute(_D({232,227,131,153,163,151,145},166))
-if dn and dn~=""then
-return tostring(dn)
-end
-end
-return tostring(m.Name or"")
-end
-local function _0x18fkgc(str)
-local s=string.lower(tostring(str or""))
-if s==""then
-return false
-end
-if R.anExact then
-for k,on in pairs(R.anNameSet)do
-if on and s==k then
-return true
-end
-end
-else
-for k,on in pairs(R.anNameSet)do
-if on and k~=""and s:find(k,1,true)then
-return true
-end
-end
-end
-return false
-end
-local function _0x190lax(m)
-local depth=0
-local cur=m
-while cur and depth<8 do
-if cur:IsA(_D({235,220,164,168,182},166))then
-local dn=_0x18eull(cur)
-if _0x18fkgc(dn)or _0x18fkgc(cur.Name)then
-return cur,(dn~=""and dn or cur.Name)
-end
-end
-cur=cur.Parent
-depth+=1
-end
-return nil,nil
-end
-local function _0x192kji(m)
-if not m then
-return nil
-end
-return m:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-or m.PrimaryPart
-or m:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-or(function()
-for _,d in ipairs(m:GetDescendants())do
-if d:IsA(_D({228,210,179,168,138,134,134,117},166))then
-return d
-end
-end
-end)()
-end
-local function _0x193qnr(m)
-if not m then
-return nil
-end
-local _0x194bka={_D({227,221,180,164,174,158,189,69},166),_D({195,221,180,164,174,158,189,69},166),_D({195,221,180,164,174,158,189,101},166),_D({227,221,180,164,174,158,189,101},166),_D({239,215},166),_D({227,221,180,164,174,158},166),_D({245,214,178,187,191,149,189,101},166),_D({239,247},166)}
-if m.GetAttribute then
-for i=1,#_0x194bka do
-local n=_0x21rpd(m:GetAttribute(_0x194bka[i]))
-if n then
-return n
-end
-end
-end
-for _,d in ipairs(m:GetDescendants())do
-if d.GetAttribute then
-for i=1,#_0x194bka do
-local n=_0x21rpd(d:GetAttribute(_0x194bka[i]))
-if n then
-return n
-end
-end
-end
-end
-return nil
-end
-local function _0x195vrf(mePos,partPos)
-if not R.anLOS then
-return true
-end
-_0x18blrk.FilterDescendantsInstances={R.char}
-return workspace:Raycast(mePos,partPos-mePos,_0x18blrk)==nil
-end
-local function _0x196kxh(radius)
-local me=_0x18ceqc()
-if not me then
-return{}
-end
-_0x18avwi.FilterDescendantsInstances={R.char}
-local hits=workspace:GetPartBoundsInRadius(me.Position,radius,_0x18avwi)
-local out,seen={},{}
-local eye=me.Position+Vector3.new(0,2.6,0)
-local function _0x19bfyh(mdl)
-if not mdl or seen[mdl]then
-return
-end
-local named,label=_0x190lax(mdl)
-if not named or seen[named]then
-return
-end
-local part=_0x192kji(named)
-if not part then
-return
-end
-local dist=(part.Position-me.Position).Magnitude
-if dist>radius then
-return
-end
-if not _0x195vrf(eye,part.Position+Vector3.new(0,1.6,0))then
-return
-end
-seen[named]=true
-out[#out+1]={
-model=named,
-root=part,
-dist=dist,
-name=label or _0x18eull(named)or named.Name,
-eid=_0x193qnr(named),
-}
-end
-if hits then
-for _,p in ipairs(hits)do
-if p:IsA(_D({228,210,179,168,138,134,134,117},166))and p.Parent then
-_0x19bfyh(p:FindFirstAncestorOfClass(_D({235,220,164,168,182},166))or p.Parent)
-end
-end
-end
-local _0x19egwn={
-workspace:FindFirstChild(_D({232,227,131},166)),
-workspace:FindFirstChild(_D({232,227,131,190},166)),
-workspace:FindFirstChild(_D({235,220,162,190},166)),
-workspace:FindFirstChild(_D({227,221,180,164,174,142,145,114},166)),
-workspace:FindFirstChild(_D({229,219,161,191,187,132,128,100,124,104},166)),
-workspace:FindFirstChild(_D({231,223,169,187,191},166)),
-workspace:FindFirstChild(_D({229,193,165,172,174,146,134,100,125},166)),
-workspace:FindFirstChild(_D({231,221,169,160,187,139,135},166)),
-workspace:FindFirstChild(_D({241,218,172,169,182,142,146,100},166)),
-workspace:FindFirstChild(_D({243,221,169,185,169},166)),
-workspace:FindFirstChild(_D({227,221,165,160,179,130,135},166)),
-workspace:FindFirstChild(_D({231,218},166)),
-workspace:FindFirstChild(_D({231,250},166)),
-}
-for _,_0x121aqo in ipairs(_0x19egwn)do
-if _0x121aqo then
-for _,child in ipairs(_0x121aqo:GetChildren())do
-if child:IsA(_D({235,220,164,168,182},166))then
-_0x19bfyh(child)
-elseif child:IsA(_D({224,220,172,169,191,149},166))then
-for _,nested in ipairs(child:GetChildren())do
-if nested:IsA(_D({235,220,164,168,182},166))then
-_0x19bfyh(nested)
-end
-end
-end
-end
-end
-end
-for _,child in ipairs(workspace:GetChildren())do
-if child:IsA(_D({235,220,164,168,182},166))and(_0x18fkgc(child.Name)or _0x18fkgc(_0x18eull(child)))then
-_0x19bfyh(child)
-end
-end
-table.sort(out,function(a,b)
-return a.dist<b.dist
-end)
-return out
-end
-local function _0x19fnmt(list,cap)
-local now=tick()
-local gap=(R.anPerTargetCD or 95)/1000
-local out={}
-for i=1,#list do
-local key=list[i].model
-if(now-(_0x189uwf[key]or 0))>=gap then
-out[#out+1]=list[i]
-if#out>=cap then
-break
-end
-end
-end
-if#out==0 then
-for i=1,math.min(cap,#list)do
-out[#out+1]=list[i]
-end
-end
-return out
-end
-local function _0x1a1rin(targets)
-if#targets==0 then
-return
-end
-local tool=R.char and R.char:FindFirstChildOfClass(_D({242,220,175,161},166))
-if tool then
-pcall(function()
-tool:Activate()
-end)
-end
-_0x51wpu()
-_0x49fyd()
-local t=tick()
-local eids={}
-for i=1,#targets do
-local tgt=targets[i]
-_0x189uwf[tgt.model]=t
-local eid=tgt.eid or _0x193qnr(tgt.model)
-if eid then
-eids[#eids+1]=eid
-elseif R.anDebug then
-print(_D({253,242,174,185,153,136,153,99,111,111,117,21,44,32,124,12,31,231,176,251,197,197},166),tostring(tgt.name))
-end
-end
-if#eids>0 then
-if not _0x58epb(eids)then
-local bn=_0x11dhhq or _0x18dtzn()
-if bn then
-_0x11dhhq=bn
-for i=1,#eids do
-_0x56kzp(bn,eids[i])
-end
-end
-end
-end
-end
-hubSchedRegister(
-_D({199,221,180,142,181,138,150,96,122},166),
-function()
-return math.max(0.014,(R.anCycleCD or 24)/1000)
-end,
-function()
-if not R.anEnabled then
-return
-end
-local me=_0x18ceqc()
-if not me then
-return
-end
-_0x51wpu()
-_0x49fyd()
-local near=_0x196kxh(R.anRange or 38)
-if#near>0 then
-local cap=math.max(1,math.floor(R.anMaxTargets or 6))
-local _0x1a4ycg=_0x19fnmt(near,cap)
-if R.anDebug and _0x1a4ycg[1]then
-local a=_0x1a4ycg[1]
-print(
-string.format(
-_D({253,242,174,185,153,136,153,99,111,111,117,21,101,106,47,78,86,231,173,184,132,134,162,241,187,130,156,56,55,108},166),
-tostring(a.name),
-a.dist,
-tostring(a.eid or _0x193qnr(a.model))
-)
-)
-end
-_0x1a1rin(_0x1a4ycg)
-elseif R.anDebug then
-print(_D({253,242,174,185,153,136,153,99,111,111,117,21,44,32,124,29,23,241,247,248,222,196},166))
-end
-end,
-function()
-if not R.anEnabled then
-return false
-end
-return _0x18ceqc()~=nil
-end
-)
-_0x186ahr:CreateSection(_D({231,221,180,237,145,142,152,109,46,90,93,71,35,111,116,11,15,163,254,252,199,210,237},166))
-_0x186ahr:CreateParagraph({
-Title=_D({118,41,16,125,10,93,212,209,191,203,144,228,192,158,208,73,166,63,65,30,123,55,20,97,14,89,41,137,195,142,252,139},166),
-Content=_D({118,17,16,115,11,101,212,209,184,203,157,21,147,204,140,221,166,51,65,29,134,151,21,86,15,105,40,187,50,206,175,25,13,58,12,1,90,198,225,211,207,149,232,157,139,155,158,102,110,3,224,140,154,226,181,241,175,26,73,39,146,237,173,183,129,150,32,221,164,246,182,97,15,53,28,54,237,226,254,200,194,237,240,152,146,150,103,101,62,251,131,148,209,142,235,168,14,67,21,141,106,117,5,106,62,65,216,174,12,15,236,221,134,214,161,253,90,33,116,9,158,27,102,52,114,46,143,201,144,227,248,157,239,73},166),
-})
-R.UIElements.AN_Enabled=_0x186ahr:CreateToggle({
-Name=_D({231,221,180,237,145,142,152,109,46,90,93,71,35},166),
-CurrentValue=_0x7jvd.AN_Enabled==true,
-Flag=_D({231,253,159,136,180,134,150,109,107,127},166),
-Callback=function(v)
-_0x7jvd.AN_Enabled=v
-R.anEnabled=v
-if v then
-_0x7jvd.AN_Exact=false
-R.anExact=false
-_0x7jvd.AN_LOS=false
-R.anLOS=false
-if type(_0x7jvd.AN_Names)~=_D({210,210,162,161,191},166)or not next(_0x38chd(_0x7jvd.AN_Names))then
-_0x7jvd.AN_Names={
-servant=true,
-[_D({247,198,165,168,180,199,181,111,122,60,91,21,17,42,46,31,23,237,228},166)]=true,
-Ant=true,
-[_D({247,198,165,168,180,199,181,111,122},166)]=true,
-}
-_0x187lsg()
-end
-_0x51wpu()
-_0x49fyd()
-pcall(function()
-_G.hubSyncToggle(_D({231,253,159,136,162,134,151,117},166),false)
-_G.hubSyncToggle(_D({231,253,159,129,149,180},166),false)
-if R.UIElements.AN_Names and R.UIElements.AN_Names.Set then
-R.UIElements.AN_Names:Set(_0x36qqc(_0x7jvd.AN_Names))
-end
-end)
-_0x5ufy:Notify({
-Title=_D({231,221,180,142,181,138,150,96,122},166),
-Content=_0x41mja()and_D({118,32,16,115,11,101,36,191,222,169,248,139,98,173,220,253,86,83,33,77,31,103,125,241,14,87,41,134,195,159,252,137,150,225,177,225,171,22,68,19},166)or_D({118,16,16,121,10,87,37,129,46,203,149,229,247,111,140,209,166,62,64,37,123,49,20,105,14,91,40,190,194,167,252,142,150,235,177,237,170,57,68,19,126,11,24,104},166),
-Duration=3,
-})
-else
-_0x49fyd()
-end
-end,
-})
-R.UIElements.AN_Range=_0x186ahr:CreateSlider({
-Name=_D({244,210,174,170,191,199,220,114,122,110,76,70,107},166),
-Range={6,160},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.AN_Range or 38,
-Flag=_D({231,253,159,159,187,137,147,100},166),
-Callback=function(v)
-_0x7jvd.AN_Range=v
-R.anRange=v
-if R.anEnabled then
-_0x49fyd()
-end
-end,
-})
-R.UIElements.AN_MaxTargets=_0x186ahr:CreateSlider({
-Name=_D({235,210,184,237,174,134,134,102,107,111,91,21,109,111,63,16,21,239,245},166),
-Range={1,10},
-Increment=1,
-CurrentValue=_0x7jvd.AN_MaxTargets or 6,
-Flag=_D({231,253,159,128,187,159,160,96,124,124,77,65,49},166),
-Callback=function(v)
-_0x7jvd.AN_MaxTargets=v
-R.anMaxTargets=v
-end,
-})
-R.UIElements.AN_PerTargetCD=_0x186ahr:CreateSlider({
-Name=_D({246,214,178,224,174,134,134,102,107,111,8,86,45,32,48,13,25,244,254,189,130,218,183,248},166),
-Range={60,220},
-Increment=5,
-Suffix=_D({134,222,179},166),
-CurrentValue=_0x7jvd.AN_PerTargetCD or 95,
-Flag=_D({231,253,159,157,191,149,160,96,124,124,77,65,1,11},166),
-Callback=function(v)
-_0x7jvd.AN_PerTargetCD=v
-R.anPerTargetCD=v
-end,
-})
-R.UIElements.AN_CycleCD=_0x186ahr:CreateSlider({
-Name=_D({229,202,163,161,191,199,151,110,97,119,76,90,53,33,124,65,27,240,185},166),
-Range={14,80},
-Increment=1,
-Suffix=_D({134,222,179},166),
-CurrentValue=_0x7jvd.AN_CycleCD or 24,
-Flag=_D({231,253,159,142,163,132,152,100,77,95},166),
-Callback=function(v)
-_0x7jvd.AN_CycleCD=v
-R.anCycleCD=v
-end,
-})
-R.UIElements.AN_LOS=_0x186ahr:CreateToggle({
-Name=_D({234,218,174,168,247,136,146,44,125,114,79,93,54,111,63,1,19,224,251},166),
-CurrentValue=_0x7jvd.AN_LOS==true,
-Flag=_D({231,253,159,129,149,180},166),
-Callback=function(v)
-_0x7jvd.AN_LOS=v
-R.anLOS=v
-end,
-})
-R.UIElements.AN_Exact=_0x186ahr:CreateToggle({
-Name=_D({227,203,161,174,174,199,153,96,122,120,64,21,106,32,58,15,86,190,176,254,197,217,176,176,183,133,139,44},166),
-CurrentValue=_0x7jvd.AN_Exact==true,
-Flag=_D({231,253,159,136,162,134,151,117},166),
-Callback=function(v)
-_0x7jvd.AN_Exact=v
-R.anExact=v
-end,
-})
-R.UIElements.AN_Debug=_0x186ahr:CreateToggle({
-Name=_D({226,214,162,184,189,199,220,71,55,50},166),
-CurrentValue=_0x7jvd.AN_Debug==true,
-Flag=_D({231,253,159,137,191,133,129,102},166),
-Callback=function(v)
-_0x7jvd.AN_Debug=v
-R.anDebug=v
-end,
-})
-R.UIElements.AN_Names=_0x186ahr:CreateDropdown({
-Name=_D({241,219,169,185,191,139,157,114,122,59,0,88,55,35,40,0,90,163,242,228,138,217,165,188,187,194},166),
-Options=AN_NAME_OPTIONS,
-CurrentOption=_0x36qqc(_0x7jvd.AN_Names),
-MultipleOptions=true,
-Flag=_D({231,253,159,131,187,138,145,114},166),
-Callback=function(Value)
-_0x7jvd.AN_Names=_0x38chd(Value)
-_0x187lsg()
-end,
-})
-_0x186ahr:CreateInput({
-Name=_D({118,39,16,115,10,86,36,177,222,169,248,141,147,205,141,229,86,83,40,77,22,102,75,241,246,58,127,213,162,206,173,232,196,130,236,77,170,63,68,26,126,3,232,4,100,63,73,217,173,243,136,237,240,135,218,161,194,162},166),
-PlaceholderText=_D({213,214,178,187,187,137,128},166),
-RemoveTextAfterFocusLost=false,
-Flag=_D({231,253,159,140,190,131,186,96,99,126},166),
-Callback=function(text)
-R.anAddNameDraft=tostring(text or"")
-end,
-})
-_0x186ahr:CreateButton({
-Name=_D({118,39,16,115,10,86,36,177,222,169,248,141,147,205,141,229,86,83,34,189,221,223,173,165,187,135,145,118,102},166),
-Callback=function()
-local s=tostring(R.anAddNameDraft or""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-if s==""then
-return
-end
-if type(_0x7jvd.AN_Names)~=_D({210,210,162,161,191},166)then
-_0x7jvd.AN_Names={}
-end
-_0x7jvd.AN_Names[s]=true
-_0x187lsg()
-pcall(function()
-if R.UIElements.AN_Names and R.UIElements.AN_Names.Set then
-R.UIElements.AN_Names:Set(_0x36qqc(_0x7jvd.AN_Names))
-end
-end)
-_0x5ufy:Notify({Title=_D({231,221,180,142,181,138,150,96,122},166),Content=_D({118,39,16,115,10,86,36,177,222,169,248,142,146,250,140,212,166,61,170,189},166)..s,Duration=2})
-end,
-})
-_0x186ahr:CreateButton({
-Name=_D({246,193,165,190,191,147,206,33,93,126,90,67,35,33,40,26,86,171,227,248,216,193,165,191,170,194},166),
-Callback=function()
-_0x7jvd.AN_Enabled=true
-R.anEnabled=true
-_0x7jvd.AN_Exact=false
-R.anExact=false
-_0x7jvd.AN_Range=40
-R.anRange=40
-_0x7jvd.AN_MaxTargets=6
-R.anMaxTargets=6
-_0x7jvd.AN_PerTargetCD=90
-R.anPerTargetCD=90
-_0x7jvd.AN_CycleCD=22
-R.anCycleCD=22
-_0x7jvd.AN_LOS=false
-R.anLOS=false
-_0x7jvd.AN_Names={servant=true,Ant=true,[_D({247,198,165,168,180,199,181,111,122,60,91,21,17,42,46,31,23,237,228},166)]=true}
-_0x187lsg()
-_0x51wpu()
-_0x49fyd()
-pcall(function()
-_G.hubSyncToggle(_D({231,253,159,136,180,134,150,109,107,127},166),true)
-_G.hubSyncToggle(_D({231,253,159,136,162,134,151,117},166),false)
-_G.hubSyncToggle(_D({231,253,159,129,149,180},166),false)
-if R.UIElements.AN_Names and R.UIElements.AN_Names.Set then
-R.UIElements.AN_Names:Set(_0x36qqc(_0x7jvd.AN_Names))
-end
-end)
-_0x5ufy:Notify({Title=_D({231,221,180,142,181,138,150,96,122},166),Content=_D({246,193,165,190,191,147,212,82,107,105,94,84,44,59,47,73,93,163,242,228,218,214,183,162},166),Duration=2})
-end,
-})
-_0x186ahr:CreateButton({
-Name=_D({246,193,165,190,191,147,206,33,79,119,68,21,35,33,40,26,86,171,243,242,196,195,165,184,176,152,209},166),
-Callback=function()
-_0x7jvd.AN_Enabled=true
-R.anEnabled=true
-_0x7jvd.AN_Exact=false
-R.anExact=false
-_0x7jvd.AN_LOS=false
-R.anLOS=false
-_0x7jvd.AN_Range=50
-R.anRange=50
-_0x7jvd.AN_MaxTargets=8
-R.anMaxTargets=8
-_0x7jvd.AN_Names={
-servant=true,
-[_D({247,198,165,168,180,199,181,111,122,60,91,21,17,42,46,31,23,237,228},166)]=true,
-[_D({247,198,165,168,180,199,181,111,122},166)]=true,
-Ant=true,
-[_D({241,220,178,166,191,149,212,64,96,111},166)]=true,
-[_D({245,220,172,169,179,130,134,33,79,117,92},166)]=true,
-[_D({224,218,178,168,250,166,154,117},166)]=true,
-}
-_0x187lsg()
-_0x51wpu()
-_0x49fyd()
-pcall(function()
-_G.hubSyncToggle(_D({231,253,159,136,180,134,150,109,107,127},166),true)
-_G.hubSyncToggle(_D({231,253,159,136,162,134,151,117},166),false)
-_G.hubSyncToggle(_D({231,253,159,129,149,180},166),false)
-if R.UIElements.AN_Names and R.UIElements.AN_Names.Set then
-R.UIElements.AN_Names:Set(_0x36qqc(_0x7jvd.AN_Names))
-end
-end)
-_0x5ufy:Notify({Title=_D({231,221,180,142,181,138,150,96,122},166),Content=_D({231,223,172,237,187,137,128,114,46,107,90,80,49,42,40,73,93,163,242,228,218,214,183,162},166),Duration=2})
-end,
-})
-_0x186ahr:CreateButton({
-Name=_D({246,193,165,190,191,147,206,33,95,110,77,80,44,111,29,7,2,164,227,189,249,210,182,167,191,133,140,37,58,122,84,88,37,39,73},166),
-Callback=function()
-_0x7jvd.AN_Enabled=true
-R.anEnabled=true
-_0x7jvd.AN_Exact=true
-R.anExact=true
-_0x7jvd.AN_Range=38
-R.anRange=38
-_0x7jvd.AN_Names={[_D({247,198,165,168,180,199,181,111,122,60,91,21,17,42,46,31,23,237,228},166)]=true,servant=true}
-_0x187lsg()
-_0x51wpu()
-_0x49fyd()
-pcall(function()
-_G.hubSyncToggle(_D({231,253,159,136,180,134,150,109,107,127},166),true)
-_G.hubSyncToggle(_D({231,253,159,136,162,134,151,117},166),true)
-if R.UIElements.AN_Names and R.UIElements.AN_Names.Set then
-R.UIElements.AN_Names:Set(_0x36qqc(_0x7jvd.AN_Names))
-end
-end)
-end,
-})
-_G._0x6aerw(_D({231,253,159,136,180,134,150,109,107,127},166),_D({231,221,180,237,145,142,152,109,46,90,93,71,35},166),_D({231,221,180,142,181,138,150,96,122},166),function()
-local v=not(_0x7jvd.AN_Enabled==true)
-_0x7jvd.AN_Enabled=v
-R.anEnabled=v
-if v then
-_0x51wpu()
-_0x49fyd()
-end
-_G.hubSyncToggle(_D({231,253,159,136,180,134,150,109,107,127},166),v)
-end)
-print(_D({253,248,169,161,182,166,129,115,111,70,8,101,35,44,55,12,2,240,190,206,221,222,170,182,138,132,151,105,50,109,73,88,34,42,78},166))
-print(_D({253,242,181,185,181,165,155,118,83,59,248,174,146,213,140,245,86,168,176,77,17,102,71,1,100,209,216,213,175,207,156,233,244,131,222,189,206,87,46,113,30,155,24,106,51,111,44,177,54,243,141,237,250,134,230,160,241,91,46,117,7,111,113,9,94,35,184,33,58,247,134,144,197,138,233,164,0,94,28,121,3,19,107,253,58,74,212,161,62,251,135,149,236,143,215,169,59,67,30,125,6,231,4,92,62,75,217,151,243,160,236,255,134,214,160,192,90,47,116,9,144},166))
-print(_D({253,242,174,185,153,136,153,99,111,111,117,21,146,237,140,215,167,1,176,77,28,103,113,241,15,104,40,177,194,175,253,185,106,115,177,235,170,50,68,26,126,3,232,5,93,63,66,41,198,155,224,129,154,226,180,204,174,51,183,210,218,214,184,188,138,154,115,121,52},166))
-_G._0x6aerw(_D({237,242,159,136,180,134,150,109,107,127},166),_D({237,218,172,161,250,166,129,115,111},166),_D({229,220,173,175,187,147},166),function()
-local v=not _0x7jvd.KA_Enabled
-_0x7jvd.KA_Enabled=v
-R.kaEnabled=v
-_G.hubSyncToggle(_D({237,242,159,136,180,134,150,109,107,127},166),v)
-end)
-_G._0x6aerw(_D({237,242,159,158,177,142,132,71,124,114,77,91,38,60},166),_D({237,242,224,158,177,142,132,33,72,105,65,80,44,43,47},166),_D({229,220,173,175,187,147},166),function()
-local v=not(_0x7jvd.KA_SkipFriends~=false)
-_0x7jvd.KA_SkipFriends=v
-R.kaSkipFriends=v
-_G.hubSyncToggle(_D({237,242,159,158,177,142,132,71,124,114,77,91,38,60},166),v)
-end)
-_G._0x6aerw(_D({242,251,149,137,133,166,151,117,103,109,77},166),_D({242,210,178,170,191,147,212,73,91,95},166),_D({229,220,173,175,187,147},166),function()
-local v=not(_0x7jvd.THUD_Active==true)
-_0x7jvd.THUD_Active=v
-if not v and _G.HubTHUD and _G.HubTHUD.clearTarget then
-pcall(_G.HubTHUD.clearTarget)
-end
-_G.hubSyncToggle(_D({242,251,149,137,133,166,151,117,103,109,77},166),v)
-end)
-_G._0x6aerw(_D({231,241,159,136,180,134,150,109,107,127},166),_D({231,198,180,162,250,165,155,118},166),_D({229,220,173,175,187,147},166),function()
-local v=not(_0x7jvd.AB_Enabled==true)
-_0x7jvd.AB_Enabled=v
-R.abEnabled=v
-_G.hubSyncToggle(_D({231,241,159,136,180,134,150,109,107,127},166),v)
-end)
-end
-do
-local _0x1a5sdp=game:GetService(_D({244,198,174,158,191,149,130,104,109,126},166))
-local _0x1a6edu={}
-local PICKUP_DEBOUNCE=0.02
-local _0x1a7dkq=nil
-local function _0x1a8ojo(eid)
-if _0x2bmmo.Pickup and _0x2bmmo.Pickup.send then
-_0x2bmmo.Pickup.send(eid)
-return true
-end
-if not _0x1a7dkq then
-local rep=game:GetService(_D({244,214,176,161,179,132,149,117,107,127,123,65,45,61,61,14,19},166))
-_0x1a7dkq=rep:FindFirstChild(_D({228,202,180,168,148,130,128,83,107,119,65,84,32,35,57},166))
-end
-if _0x1a7dkq then
-local b=buffer.create(5)
-buffer.writeu8(b,0,231)
-buffer.writeu32(b,1,eid)
-_0x1a7dkq:FireServer(b)
-return true
-end
-return false
-end
-R.pickup=function(_0x1actkq)
-local eid=_0x21rpd(_0x1actkq)
-if not eid or not _0x23nnr(_D({246,218,163,166,175,151,206},166)..eid)then return end
-local now=tick()
-if _0x1a6edu[eid]and(now-_0x1a6edu[eid])<PICKUP_DEBOUNCE then return end
-_0x1a6edu[eid]=now
-pcall(_0x1a8ojo,eid)
-end
-function R.hubGetBushes(range,fruitname)
-local _0x1a9aam={}
-local root=R.root
-if not root or not root.Parent then
-return _0x1a9aam
-end
-local key=tostring(_0x32dug(fruitname)or"")
-local _0x1aaede=root.Position
-range=tonumber(range)or 30
-for _,model in ipairs(workspace:GetChildren())do
-if model:IsA(_D({235,220,164,168,182},166))and model.Name:find(key,1,true)then
-local ppart=model.PrimaryPart or model:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if ppart then
-local dist=(ppart.Position-_0x1aaede).Magnitude
-if dist<=range then
-local _0x1actkq=model:GetAttribute(_D({227,221,180,164,174,158,189,69},166))
-if _0x1actkq then
-_0x1a9aam[#_0x1a9aam+1]={
-_0x1actkq=_0x1actkq,
-model=model,
-dist=dist,
-pos=ppart.Position,
-}
-end
-end
-end
-end
-end
-if#_0x1a9aam>1 then
-table.sort(_0x1a9aam,function(a,b)
-return a.dist<b.dist
-end)
-end
-return _0x1a9aam
-end
-local _0x1admfx={}
-local FORCE_INTERACT_DEBOUNCE=0.04
-R.forceInteract=function(_0x1actkq)
-local eid=_0x21rpd(_0x1actkq)
-if not eid or not _0x23nnr(_D({224,220,178,174,191,174,154,117,107,105,73,86,54,117},166)..eid)then
-return false
-end
-local now=tick()
-if _0x1admfx[eid]and(now-_0x1admfx[eid])<FORCE_INTERACT_DEBOUNCE then
-return false
-end
-_0x1admfx[eid]=now
-if not _0x2bmmo or not next(_0x2bmmo)then
-_0x2bmmo=_0x27vbu()
-end
-local pkt=_0x2bmmo and(_0x2bmmo.ForceInteract or _0x2bmmo.forceInteract)
-if not pkt or not pkt.send then
-return false
-end
-local ok=pcall(function()
-pkt.send(eid)
-end)
-if ok then
-return true
-end
-return pcall(function()
-pkt.send({entityID=eid})
-end)
-end
-R.interactStructure=function(entityId,itemId)
-local eid=_0x21rpd(entityId)
-local iid=tonumber(itemId)
-if not eid or not iid then
-return false
-end
-if _0x2bmmo.InteractStructure and _0x2bmmo.InteractStructure.send then
-local ok=pcall(function()
-_0x2bmmo.InteractStructure.send({entityID=eid,_0x36aebw=iid})
-end)
-return ok
-end
-if not _0x23nnr(_D({239,221,180,168,168,134,151,117,93,111,90,64,33,59,41,27,19},166))then
-return false
-end
-_0x5akcn(eid,_D({207,221,180,168,168,134,151,117,125,111,90,64,33,59,41,27,19},166),iid)
-return true
-end
-local function drop(itemname)
-local _0x1afziz=game:GetService(_D({246,223,161,180,191,149,135},166)).LocalPlayer.PlayerGui.MainGui.RightPanel.Inventory:FindFirstChild(_D({234,218,179,185},166))
-if not _0x1afziz then
-return
-end
-for _,child in ipairs(_0x1afziz:GetChildren())do
-if child:IsA(_D({239,222,161,170,191,171,149,99,107,119},166))and child.Name==itemname then
-if _0x2bmmo and _0x2bmmo.DropBagItem and _0x2bmmo.DropBagItem.send then
-pcall(function()
-_0x2bmmo.DropBagItem.send(child.LayoutOrder)
-end)
-end
-end
-end
-end
-R.lootOn=_0x7jvd.Loot_Enabled
-R.lootRange=_0x7jvd.Loot_Range
-R.lootBatch=_0x7jvd.Loot_Batch
-R.lootCd=_0x7jvd.Loot_CD
-R.lootChests=_0x7jvd.Loot_Chests
-R.lootBlacklist=_0x7jvd.Loot_Blacklist
-R.lootDebug=_0x7jvd.Loot_Debug
-R.lootItemSel=_0x35khb(_0x7jvd.Loot_Items or _0x7jvd.ItemsDropdown)
-_0x7jvd.Loot_Items=R.lootItemSel
-R.itemTpItemSel=_0x35khb(_0x7jvd.ItemTp_Items)
-_0x7jvd.ItemTp_Items=R.itemTpItemSel
-R.itemTp2ItemSel=_0x35khb(_0x7jvd.ItemTp2_Items)
-_0x7jvd.ItemTp2_Items=R.itemTp2ItemSel
-R.autoPickupEnabled=R.lootOn
-R.autoDropEnabled=false
-R.autoDropCustomEnabled=false
-R.dropItem=_0x32dug(_0x7jvd.DropItemDropdown)
-_0x7jvd.DropItemDropdown=R.dropItem
-R.customDropItem=tostring(_0x7jvd.CustomDropItem or_D({228,223,175,162,190,129,134,116,103,111},166))
-R.dropDebounce,R.dropCooldown=0,tonumber(_0x7jvd.AutoDrop_Cooldown)or 0.02
-local function _0x1b0uik()
-return workspace:FindFirstChild(_D({239,199,165,160,169},166))
-end
-local function _0x1b1fui()
-return workspace:FindFirstChild(_D({226,214,176,161,181,158,149,99,98,126,91},166))
-end
-local _0x1b2sko,_0x1b3cyf,_0x1b4qgx={},{},{}
-local _0x1b5xcu=nil
-local _0x1b6lku,_0x1b7uuz={},true
-local _0x1b8fmw=0
-local _0x1b9nhi=0
-local function _0x1bahvi(inst)
-local a
-if inst.GetAttribute then
-a=inst:GetAttribute(_D({239,199,165,160,148,134,153,100},166))or inst:GetAttribute(_D({232,210,173,168},166))or inst:GetAttribute(_D({226,218,179,189,182,134,141,79,111,118,77},166))
-end
-if typeof(a)==_D({213,199,178,164,180,128},166)and a~=""then
-return a
-end
-return inst.Name
-end
-local function _0x1bbvne(inst)
-local p=inst.Parent
-while p and p~=workspace do
-if p.Name==_D({229,220,174,185,191,137,128,114},166)then
-return true
-end
-p=p.Parent
-end
-return false
-end
-local function _0x1bcazu(inst)
-if not inst or not inst.Parent then
-return nil
-end
-local _0x1bdasi=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if _0x1bdasi and inst:IsDescendantOf(_0x1bdasi)then
-return nil
-end
-local root,eid=inst,nil
-if inst.GetAttribute then
-eid=inst:GetAttribute(_D({227,221,180,164,174,158,189,69},166))
-end
-if not eid and(inst:IsA(_D({228,210,179,168,138,134,134,117},166))or inst:IsA(_D({235,214,179,165,138,134,134,117},166)))then
-local _0x1beeoo=inst.Parent
-if _0x1beeoo and _0x1beeoo:IsA(_D({235,220,164,168,182},166))then
-root=_0x1beeoo
-eid=_0x1beeoo:GetAttribute(_D({227,221,180,164,174,158,189,69},166))
-end
-end
-if not eid and inst:IsA(_D({235,220,164,168,182},166))then
-eid=inst:GetAttribute(_D({227,221,180,164,174,158,189,69},166))
-root=inst
-end
-if not eid then
-return nil
-end
-local part
-if root:IsA(_D({235,220,164,168,182},166))then
-part=root.PrimaryPart or root:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-elseif root:IsA(_D({228,210,179,168,138,134,134,117},166))or root:IsA(_D({235,214,179,165,138,134,134,117},166))then
-part=root
-end
-if not part then
-return nil
-end
-local name=_0x1bahvi(root)
-return root,eid,part,name
-end
-local function _0x1bffvt(inst,inChest)
-local root,eid,part,name=_0x1bcazu(inst)
-if not root then
-return
-end
-if _0x1b2sko[root]then
-return
-end
-local _0x1c0qsi=inChest==true or _0x1bbvne(root)
-if _0x1c0qsi then
-if not R.lootChests then
-return
-end
-if part and R.root and R.root.Parent then
-local _0x1c1cql=(tonumber(R.lootRange)or 40)*3
-local d=part.Position-R.root.Position
-if d.X*d.X+d.Y*d.Y+d.Z*d.Z>_0x1c1cql*_0x1c1cql then
-return
-end
-end
-end
-_0x1b2sko[root]={
-eid=eid,
-name=name,
-nameLower=string.lower(name),
-part=part,
-inChest=_0x1c0qsi,
-}
-end
-local function _0x1c2alj(inst)
-_0x1b2sko[inst]=nil
-end
-local function _0x1c3bhx(_0x121aqo,inChest)
-if not _0x121aqo or _0x1b3cyf[_0x121aqo]then
-return
-end
-_0x1b3cyf[_0x121aqo]=true
-for _,ch in ipairs(_0x121aqo:GetChildren())do
-_0x1bffvt(ch,inChest)
-end
-_0x1b4qgx[#_0x1b4qgx+1]=_0x121aqo.ChildAdded:Connect(function(ch)
-_0x1bffvt(ch,inChest)
-end)
-_0x1b4qgx[#_0x1b4qgx+1]=_0x121aqo.ChildRemoved:Connect(_0x1c2alj)
-end
-local function _0x1c4wdl()
-local _0x121aqo=_0x1b0uik()
-if _0x121aqo then
-_0x1c3bhx(_0x121aqo,false)
-end
-end
-local function _0x1c5qwr()
-if _0x1b5xcu then
-return
-end
-_0x1b5xcu=workspace.ChildAdded:Connect(function(ch)
-if ch.Name==_D({239,199,165,160,169},166)then
-_0x1c3bhx(ch,false)
-end
-end)
-end
-local _0x1c6tmo=false
-local function _0x1c7nuf(mdl)
-if not mdl or not mdl:IsA(_D({235,220,164,168,182},166))then
-return nil
-end
-local pp=mdl.PrimaryPart or mdl:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166),true)
-return pp and pp.Position
-end
-local function _0x1c8hzo(pos,mult)
-if not pos or not R.root or not R.root.Parent then
-return false
-end
-local range=(tonumber(R.lootRange)or 40)*(mult or 3)
-local d=pos-R.root.Position
-return d.X*d.X+d.Y*d.Y+d.Z*d.Z<=range*range
-end
-local function _0x1c9cdk()
-if not R.root or not R.root.Parent then
-return
-end
-local _0x1aaede=R.root.Position
-local _0x1caqhx=((tonumber(R.lootRange)or 40)*3)^2
-for inst,info in pairs(_0x1b2sko)do
-if info.inChest then
-local part=info.part
-if not inst.Parent or not part or not part.Parent then
-_0x1b2sko[inst]=nil
-else
-local d=part.Position-_0x1aaede
-if d.X*d.X+d.Y*d.Y+d.Z*d.Z>_0x1caqhx then
-_0x1b2sko[inst]=nil
-end
-end
-end
-end
-end
-local function _0x1cbbvl()
-for inst,info in pairs(_0x1b2sko)do
-if info.inChest then
-_0x1b2sko[inst]=nil
-end
-end
-end
-local function _0x1ccwqo(_0x1d1huj)
-if not _0x1d1huj or _0x1b3cyf[_0x1d1huj]then
-return
-end
-local mdl=_0x1d1huj.Parent
-if mdl and mdl:IsA(_D({235,220,164,168,182},166))then
-local pos=_0x1c7nuf(mdl)
-if pos and not _0x1c8hzo(pos,3)then
-return
-end
-end
-_0x1c3bhx(_0x1d1huj,true)
-end
-local function _0x1cfyhf()
-local dep=_0x1b1fui()
-if not dep then
-return
-end
-if not _0x1c6tmo then
-_0x1c6tmo=true
-_0x1b4qgx[#_0x1b4qgx+1]=dep.ChildAdded:Connect(function(mdl)
-task.defer(function()
-if mdl:IsA(_D({235,220,164,168,182},166))and R.lootChests then
-local _0x1d1huj=mdl:FindFirstChild(_D({229,220,174,185,191,137,128,114},166))
-if _0x1d1huj then
-_0x1ccwqo(_0x1d1huj)
-end
-end
-end)
-end)
-end
-if not R.lootChests then
-return
-end
-for _,mdl in ipairs(dep:GetChildren())do
-if mdl:IsA(_D({235,220,164,168,182},166))then
-local _0x1d1huj=mdl:FindFirstChild(_D({229,220,174,185,191,137,128,114},166))
-if _0x1d1huj then
-_0x1ccwqo(_0x1d1huj)
-end
-end
-end
-end
-local function _0x1d2jbb()
-if not R.lootChests or not R.root or not R.root.Parent then
-return
-end
-local dep=_0x1b1fui()
-if not dep then
-return
-end
-local _0x1d3xif=((tonumber(R.lootRange)or 40)*3)^2
-local _0x1aaede=R.root.Position
-for _,mdl in ipairs(dep:GetChildren())do
-if mdl:IsA(_D({235,220,164,168,182},166))then
-local pos=_0x1c7nuf(mdl)
-if pos then
-local d=pos-_0x1aaede
-if d.X*d.X+d.Y*d.Y+d.Z*d.Z<=_0x1d3xif then
-local _0x1d1huj=mdl:FindFirstChild(_D({229,220,174,185,191,137,128,114},166))
-if _0x1d1huj then
-_0x1ccwqo(_0x1d1huj)
-for _,ch in ipairs(_0x1d1huj:GetChildren())do
-_0x1bffvt(ch,true)
-end
-end
-end
-end
-end
-end
-end
-local function _0x1d4zxr()
-local _0x1d5ejb=_0x1b0uik()
-if _0x1d5ejb then
-for _,ch in ipairs(_0x1d5ejb:GetChildren())do
-_0x1bffvt(ch,false)
-end
-end
-end
-local function _0x1d6zbz()
-for inst in pairs(_0x1b2sko)do
-if not inst.Parent then
-_0x1b2sko[inst]=nil
-end
-end
-end
-local function _0x1d7jhr()
-if not R.root or not R.root.Parent then
-return
-end
-local _0x1aaede=R.root.Position
-local _0x1caqhx=((tonumber(R.lootRange)or 40)*2.5)^2
-for inst,info in pairs(_0x1b2sko)do
-local part=info.part
-if part and part.Parent then
-local d=part.Position-_0x1aaede
-if d.X*d.X+d.Y*d.Y+d.Z*d.Z>_0x1caqhx then
-_0x1b2sko[inst]=nil
-end
-end
-end
-end
-local function _0x1d8zty()
-local n=0
-for _ in pairs(_0x1b2sko)do
-n+=1
-end
-return n
-end
-local function _0x1d9etr()
-_0x1b6lku={}
-local val=R.lootItemSel
-if typeof(val)==_D({210,210,162,161,191},166)then
-for k,v in pairs(val)do
-if v then
-_0x1b6lku[string.lower(k)]=true
-end
-end
-end
-_0x1b7uuz=false
-end
-local function _0x1daczo(info,_0x16kgz,_0x1e0ptg)
-if not next(_0x16kgz)then
-return false
-end
-local inSel=_0x16kgz[info.nameLower]==true
-if _0x1e0ptg then
-return not inSel
-end
-return inSel
-end
-local function _0x1dcyvz(best,count,_0x1e3bij,entry)
-if count<_0x1e3bij then
-count+=1
-best[count]=entry
-return count
-end
-local _0x1ddgwm,_0x1desfh=1,best[1]._0x1e5wts
-for i=2,count do
-if best[i]._0x1e5wts>_0x1desfh then
-_0x1desfh=best[i]._0x1e5wts
-_0x1ddgwm=i
-end
-end
-if entry._0x1e5wts<_0x1desfh then
-best[_0x1ddgwm]=entry
-end
-return count
-end
-local function _0x1dfwkm()
-if not R.lootOn or not R.root or not R.root.Parent then
-return
-end
-local _0x1aaede=R.root.Position
-local now=tick()
-if now-_0x1b9nhi>=2.5 then
-_0x1b9nhi=now
-_0x1d6zbz()
-if R.lootChests then
-_0x1c9cdk()
-end
-if _0x1d8zty()>400 then
-_0x1d7jhr()
-end
-end
-if _0x1b7uuz then
-_0x1d9etr()
-end
-local _0x16kgz=_0x1b6lku
-local _0x1e0ptg=R.lootBlacklist
-if not _0x1e0ptg and not next(_0x16kgz)then
-return
-end
-local _0x1e1ynt=R.lootChests
-local range=tonumber(R.lootRange)or 40
-local _0x1e2gaq=range*range
-local _0x1e3bij=math.max(1,math.floor(R.lootBatch))
-local best=table.create(_0x1e3bij)
-local _0x1e4ejh=0
-for inst,info in pairs(_0x1b2sko)do
-if not inst.Parent then
-continue
-end
-if not _0x1e1ynt and info.inChest then
-continue
-end
-local part=info.part
-if not part or not part.Parent then
-continue
-end
-local delta=part.Position-_0x1aaede
-local _0x1e5wts=delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z
-if _0x1e5wts>_0x1e2gaq then
-continue
-end
-if not _0x1daczo(info,_0x16kgz,_0x1e0ptg)then
-continue
-end
-_0x1e4ejh=_0x1dcyvz(best,_0x1e4ejh,_0x1e3bij,{
-eid=info.eid,
-_0x1e5wts=_0x1e5wts,
-name=info.name,
-})
-end
-if _0x1e4ejh<1 then
-return
-end
-if _0x1e4ejh>1 then
-table.sort(best,function(a,b)
-return a._0x1e5wts<b._0x1e5wts
-end)
-end
-for i=1,_0x1e4ejh do
-local c=best[i]
-R.pickup(c.eid)
-if R.lootDebug then
-print((_D({253,242,181,185,181,171,155,110,122,70,8,22,103,43,124,76,5,163,203,184,132,134,162,140},166)):format(i,c.name,math.sqrt(c._0x1e5wts)))
-end
-end
-end
-_0x1c4wdl()
-_0x1c5qwr()
-_0x1cfyhf()
-_0x1d4zxr()
-if R.lootChests then
-_0x1d2jbb()
-end
-_0x1d9etr()
-R.markLootSelDirty=function()
-_0x1b7uuz=true
-end
-task.spawn(function()
-while true do
-_0x1c4wdl()
-_0x1d4zxr()
-if R.lootChests then
-_0x1cfyhf()
-_0x1d2jbb()
-_0x1c9cdk()
-end
-task.wait(R.lootChests and 4 or 3)
-end
-end)
-_0x1a5sdp.Heartbeat:Connect(function(dt)
-if not R.lootOn then
-_0x1b8fmw=0
-return
-end
-_0x1b8fmw+=dt
-local cd=math.max(0.02,tonumber(R.lootCd)or 0.03)
-if _0x1b8fmw<cd then
-return
-end
-_0x1b8fmw=0
-_0x1dfwkm()
-end)
-local _0x1e6xuw={}
-R.itemTpChestLabelToKey={}
-R.itemTpChestList={}
-local _0x1e7lyw=0
-local _0x1e8wgo=0
-local _0x1e9mkf={}
-local _0x1eavzs=Vector3.new()
-local _0x1ebfzk=0
-local _0x1ecuru={}
-local _0x1edwck=0
-local _0x1eeash={}
-local _0x1efoot=0
-function R.resetItemTpCache()
-_0x1ebfzk=0
-_0x1edwck=0
-if type(_0x1e9mkf)==_D({210,210,162,161,191},166)then
-table.clear(_0x1e9mkf)
-end
-if type(_0x1ecuru)==_D({210,210,162,161,191},166)then
-table.clear(_0x1ecuru)
-end
-end
-local ITEM_TP_CHEST_CACHE_IV=0.55
-local ITEM_TP_ITEM_CACHE_IV=0.4
-local ITEM_TP_ESP_SEL_FILL=Color3.fromRGB(80,255,120)
-local ITEM_TP_ESP_SEL_OUT=Color3.fromRGB(40,200,80)
-local ITEM_TP_ESP_OTHER_FILL=Color3.fromRGB(255,220,80)
-local ITEM_TP_ESP_OTHER_OUT=Color3.fromRGB(200,160,40)
-local function _0x1f0evt()
-local char=LocalPlayer.Character
-return char and char:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-end
-local function _0x1f2gdi(model)
-local pp=model and model.PrimaryPart
-if not pp then
-return""
-end
-local p=pp.Position
-return string.format(_D({131,215,159,232,190,184,209,101},166),math.floor(p.X+0.5),math.floor(p.Y+0.5),math.floor(p.Z+0.5))
-end
-local function _0x1f3gpy(_0x21asku,out)
-out=out or{}
-table.clear(out)
-local _0x1c1cql=math.clamp(tonumber(_0x7jvd.ItemTp_ChestRange)or 500,20,2500)
-local dep=_0x1b1fui()
-if not dep then
-return out
-end
-for _,v in pairs(dep:GetChildren())do
-if v.Name==_D({229,219,165,190,174},166)and v.PrimaryPart then
-local dist=(_0x21asku-v.PrimaryPart.Position).Magnitude
-if dist<_0x1c1cql then
-out[#out+1]={
-model=v,
-dist=dist,
-key=_0x1f2gdi(v),
-}
-end
-end
-end
-table.sort(out,function(a,b)
-return a.dist<b.dist
-end)
-return out
-end
-local function _0x1f4cbr(_0x21asku)
-local now=tick()
-if _0x1ecuru and(now-_0x1edwck)<ITEM_TP_CHEST_CACHE_IV then
-return _0x1ecuru
-end
-_0x1f3gpy(_0x21asku,_0x1ecuru)
-_0x1edwck=now
-return _0x1ecuru
-end
-local function _0x1f5pzl()
-return math.clamp(tonumber(_0x7jvd.ItemTp_ItemRange)or 25,8,80)
-end
-local function _0x1f6mla(_0x21asku)
-local list=_0x1f4cbr(_0x21asku)
-if#list==0 then
-return nil
-end
-local _0x1f7tft=list[1]
-if _0x1f7tft.dist<=_0x1f5pzl()then
-return _0x1f7tft.model
-end
-local want=_0x7jvd.ItemTp_ChestManualKey
-if want and want~=""then
-for _,e in ipairs(list)do
-if e.key==want then
-return e.model
-end
-end
-end
-return _0x1f7tft.model
-end
-local function _0x1f9qrv(_0x201uoh)
-if not _0x201uoh then
-return nil
-end
-local _0x1fannn=_G.HubESP
-if _0x1fannn and _0x1fannn.getCustomCharacter then
-local c=_0x1fannn.getCustomCharacter(_0x201uoh)
-if c and c.Parent then
-return c
-end
-end
-local pf=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if pf then
-local m=pf:FindFirstChild(_0x201uoh.Name)
-if m and m:IsA(_D({235,220,164,168,182},166))then
-return m
-end
-end
-return _0x201uoh.Character
-end
-local function _0x1fbmva(_0x21asku,out)
-out=out or{}
-table.clear(out)
-local _0x1fcaqp=math.clamp(tonumber(_0x7jvd.ItemTp_ChestRange)or 500,20,2500)
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh~=LocalPlayer then
-local char=_0x1f9qrv(_0x201uoh)
-local root=char and(char:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or char.PrimaryPart)
-if root then
-local dist=(_0x21asku-root.Position).Magnitude
-if dist<_0x1fcaqp then
-local _0x1fdgig=_0x201uoh.DisplayName~=""and _0x201uoh.DisplayName or _0x201uoh.Name
-out[#out+1]={
-_0x201uoh=_0x201uoh,
-dist=dist,
-name=_0x201uoh.Name,
-_0x1fdgig=_0x1fdgig,
-}
-end
-end
-end
-end
-table.sort(out,function(a,b)
-return a.dist<b.dist
-end)
-return out
-end
-local function _0x1fegnl(_0x21asku)
-local list=_0x1eeash
-if not list or#list==0 then
-_0x1fbmva(_0x21asku,_0x1eeash)
-list=_0x1eeash
-end
-if#list==0 then
-return nil
-end
-local want=_0x7jvd.ItemTp_PlayerName
-if want and want~=""then
-for _,e in ipairs(list)do
-if e.name==want or e._0x1fdgig==want then
-return e._0x201uoh
-end
-end
-end
-return list[1]._0x201uoh
-end
-local function _0x1ffpry()
-return _0x7jvd.ItemTp_Target==_D({246,223,161,180,191,149},166)
-end
-local function _0x200nuz(_0x21asku)
-if _0x1ffpry()then
-local _0x201uoh=_0x1fegnl(_0x21asku)
-if not _0x201uoh then
-return nil
-end
-local char=_0x1f9qrv(_0x201uoh)
-local root=char and(char:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or char.PrimaryPart)
-if not root then
-return nil
-end
-return root.CFrame+Vector3.new(0,3,0)
-end
-local chest=_0x1f6mla(_0x21asku)
-local pp=chest and chest.PrimaryPart
-if not pp then
-return nil
-end
-return pp.CFrame+Vector3.new(0,3,0)
-end
-local function _0x203kio()
-for model,vis in pairs(_0x1e6xuw)do
-if vis.hl then
-pcall(function()
-vis.hl:Destroy()
-end)
-end
-if vis.bb then
-pcall(function()
-vis.bb:Destroy()
-end)
-end
-_0x1e6xuw[model]=nil
-end
-end
-local function _0x204uoa(chest,isSelected,dist)
-local vis=_0x1e6xuw[chest]
-if not vis then
-vis={}
-_0x1e6xuw[chest]=vis
-end
-local pp=chest.PrimaryPart
-if not pp then
-return
-end
-if not vis.hl or not vis.hl.Parent then
-local hl=Instance.new(_D({238,218,167,165,182,142,147,105,122},166))
-hl.Name=_D({238,198,162,142,178,130,135,117,75,104,88,125,14},166)
-hl.Adornee=chest
-hl.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
-hl.FillTransparency=0.65
-hl.OutlineTransparency=0
-hl.Parent=chest
-vis.hl=hl
-end
-vis.hl.Enabled=true
-if isSelected then
-vis.hl.FillColor=ITEM_TP_ESP_SEL_FILL
-vis.hl.OutlineColor=ITEM_TP_ESP_SEL_OUT
-else
-vis.hl.FillColor=ITEM_TP_ESP_OTHER_FILL
-vis.hl.OutlineColor=ITEM_TP_ESP_OTHER_OUT
-end
-if not vis.bb or not vis.bb.Parent then
-local bb=Instance.new(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))
-bb.Name=_D({238,198,162,142,178,130,135,117,75,104,88,119,0},166)
-bb.AlwaysOnTop=true
-bb.Size=UDim2.fromOffset(110,32)
-bb.StudsOffset=Vector3.new(0,2.5,0)
-bb.Adornee=pp
-bb.Parent=pp
-local tl=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-tl.Name=_D({238,198,162,142,178,130,135,117,75,104,88,121,35,45,57,5},166)
-tl.BackgroundTransparency=1
-tl.Size=UDim2.fromScale(1,1)
-tl.Font=Enum.Font.GothamBold
-tl.TextScaled=true
-tl.TextStrokeTransparency=0.25
-tl.Parent=bb
-vis.bb=bb
-vis.tl=tl
-end
-vis.bb.Enabled=true
-vis.tl.Text=(isSelected and_D({68,43,69,237,142,183,212,208,143,202,166,229,246,159,236,99},166)or_D({229,219,165,190,174,237},166))..string.format(_D({131,157,240,171,183},166),dist or 0)
-vis.tl.TextColor3=isSelected and ITEM_TP_ESP_SEL_FILL or ITEM_TP_ESP_OTHER_FILL
-end
-local function _0x205ftw(_0x21asku,selectedChest)
-if _0x7jvd.ItemTp_Esp~=true then
-_0x203kio()
-return
-end
-local list=_0x1f4cbr(_0x21asku)
-local seen={}
-for _,e in ipairs(list)do
-seen[e.model]=true
-_0x204uoa(e.model,e.model==selectedChest,e.dist)
-end
-for model,vis in pairs(_0x1e6xuw)do
-if not seen[model]or not model.Parent then
-if vis.hl then
-pcall(function()
-vis.hl:Destroy()
-end)
-end
-if vis.bb then
-pcall(function()
-vis.bb:Destroy()
-end)
-end
-_0x1e6xuw[model]=nil
-end
-end
-end
-local function _0x206fdd(_0x21asku)
-local list=_0x1f4cbr(_0x21asku)
-local _0x207zvv={}
-local _0x208zze={}
-for i,e in ipairs(list)do
-local label=string.format(_D({133,150,164,237,247,199,209,47,62,125,69},166),i,e.dist)
-_0x207zvv[#_0x207zvv+1]=label
-_0x208zze[label]=e.key
-end
-R.itemTpChestLabelToKey=_0x208zze
-R.itemTpChestList=list
-local dd=R.UIElements.ItemTp_ChestManual
-if not dd then
-return
-end
-local _0x209spa
-if#_0x207zvv>0 then
-local _0x20adaj=_0x1f6mla(_0x21asku)
-_0x209spa=_0x207zvv[1]
-for i,e in ipairs(list)do
-if e.model==_0x20adaj then
-_0x209spa=_0x207zvv[i]
-break
-end
-end
-if list[1].dist<=_0x1f5pzl()then
-_0x7jvd.ItemTp_ChestManualKey=list[1].key
-elseif not _0x7jvd.ItemTp_ChestManualKey or _0x7jvd.ItemTp_ChestManualKey==""then
-_0x7jvd.ItemTp_ChestManualKey=list[1].key
-end
-else
-_0x207zvv={_D({118,46,16,120,11,101,212,208,143,202,171,229,255,159,232,184,245,83,42,77,20,103,118,241,14,89,216,212,146,207,156,233,242,131,216,188,249,86,21,113,27},166)}
-_0x209spa=_0x207zvv[1]
-_0x7jvd.ItemTp_ChestManualKey=""
-end
-pcall(function()
-if dd.Refresh then
-dd:Refresh(_0x207zvv)
-elseif dd.SetOptions then
-dd:SetOptions(_0x207zvv)
-end
-end)
-pcall(function()
-if dd.Set and _0x209spa then
-dd:Set({_0x209spa})
-end
-end)
-end
-R._0x206fdd=_0x206fdd
-local function _0x20bgye(_0x21asku)
-local list=_0x1fbmva(_0x21asku,_0x1eeash)
-local _0x207zvv={}
-local _0x20crwp={}
-for i,e in ipairs(list)do
-local label=string.format(_D({133,150,164,237,255,148,212,44,46,62,6,5,36,34},166),i,e._0x1fdgig,e.dist)
-_0x207zvv[#_0x207zvv+1]=label
-_0x20crwp[label]=e.name
-end
-R.itemTpPlayerLabelToName=_0x20crwp
-R.itemTpPlayerList=list
-local dd=R.UIElements.ItemTp_PlayerManual
-if not dd then
-return
-end
-local _0x209spa
-if#_0x207zvv>0 then
-_0x209spa=_0x207zvv[1]
-local want=_0x7jvd.ItemTp_PlayerName
-if want and want~=""then
-for label,name in pairs(_0x20crwp)do
-if name==want then
-_0x209spa=label
-break
-end
-end
-else
-_0x7jvd.ItemTp_PlayerName=list[1].name
-end
-else
-_0x207zvv={_D({118,46,16,120,11,101,212,209,182,203,155,228,194,159,226,185,204,83,46,77,24,151,20,99,254,58,120,213,162,207,152,233,254,130,227,188,251,87,33},166)}
-_0x209spa=_0x207zvv[1]
-_0x7jvd.ItemTp_PlayerName=""
-end
-pcall(function()
-if dd.Refresh then
-dd:Refresh(_0x207zvv)
-elseif dd.SetOptions then
-dd:SetOptions(_0x207zvv)
-end
-end)
-pcall(function()
-if dd.Set and _0x209spa then
-dd:Set({_0x209spa})
-end
-end)
-end
-R._0x20bgye=_0x20bgye
-local function _0x20dqix(name)
-local sel=R.itemTpItemSel
-if not sel or not next(sel)then
-return false
-end
-local key=string.lower(tostring(name or""))
-for k,on in pairs(sel)do
-if on and string.lower(tostring(k))==key then
-return true
-end
-end
-return false
-end
-local function _0x20fztj(root)
-if _0x7jvd.ItemTp_SmartScan==false then
-return true
-end
-local sel=R.itemTpItemSel
-if not sel or not next(sel)then
-return false
-end
-local n=string.lower(tostring(root and root.Name or""))
-for k,on in pairs(sel)do
-if on and string.lower(tostring(k))==n then
-return true
-end
-end
-return _0x20dqix(_0x1bahvi(root))
-end
-local function _0x210qru(v)
-local part,root=nil,v
-if v:IsA(_D({228,210,179,168,138,134,134,117},166))or v:IsA(_D({235,214,179,165,138,134,134,117},166))then
-part=v
-if v.Parent and v.Parent:IsA(_D({235,220,164,168,182},166))then
-root=v.Parent
-end
-elseif v:IsA(_D({235,220,164,168,182},166))then
-part=v.PrimaryPart or v:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166),true)
-end
-if not part or not part.Parent or not root then
-return nil
-end
-return root,part
-end
-local function _0x211jas(_0x21asku)
-table.clear(_0x1e9mkf)
-local _0x1d5ejb=_0x1b0uik()
-if not _0x1d5ejb then
-return
-end
-if not R.itemTpItemSel or not next(R.itemTpItemSel)then
-return
-end
-local _0x212ugl=math.clamp(tonumber(_0x7jvd.ItemTp_ItemRange)or 25,5,500)
-local _0x213fdz=_0x7jvd.ItemTp_SmartScan~=false and 1.6 or 2.2
-local _0x214itb=(_0x212ugl*_0x213fdz)^2
-local _0x215ssp=_0x1d5ejb:GetChildren()
-local n=0
-for i=1,#_0x215ssp do
-local v=_0x215ssp[i]
-local root,part=_0x210qru(v)
-if not root then
-continue
-end
-if _0x7jvd.ItemTp_SmartScan~=false and not _0x20fztj(root)then
-continue
-end
-if not _0x20dqix(_0x1bahvi(root))then
-continue
-end
-local delta=part.Position-_0x21asku
-local _0x1e5wts=delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z
-if _0x1e5wts>_0x214itb then
-continue
-end
-local eid=_0x21rpd(
-(v.GetAttribute and v:GetAttribute(_D({227,221,180,164,174,158,189,69},166)))or(part.GetAttribute and part:GetAttribute(_D({227,221,180,164,174,158,189,69},166)))
-or(root.GetAttribute and root:GetAttribute(_D({227,221,180,164,174,158,189,69},166)))
-)
-if not eid then
-continue
-end
-n+=1
-_0x1e9mkf[n]={v=v,part=part,eid=eid,_0x1e5wts=_0x1e5wts}
-end
-end
-local function _0x216zmy(_0x21asku)
-local iv=math.max(0.15,tonumber(_0x7jvd.ItemTp_ScanInterval)or ITEM_TP_ITEM_CACHE_IV)
-if tick()-_0x1ebfzk<iv and(_0x21asku-_0x1eavzs).Magnitude<10 then
-return
-end
-_0x1eavzs=_0x21asku
-_0x1ebfzk=tick()
-_0x211jas(_0x21asku)
-end
-local function _0x217khd(eid)
-if not eid then
-return
-end
-if R.forceInteract then
-R.forceInteract(eid)
-elseif _0x2bmmo.ForceInteract and _0x2bmmo.ForceInteract.send then
-pcall(function()
-_0x2bmmo.ForceInteract.send(eid)
-end)
-end
-end
-local function _0x218yrr(plr,v,part,_0x21bhsv,eid)
-_0x217khd(eid)
-pcall(function()
-if part.Anchored then
-part.Anchored=false
-end
-if part.CanSetNetworkOwnership and part:CanSetNetworkOwnership()then
-part:SetNetworkOwner(plr)
-end
-end)
-pcall(function()
-if v:IsA(_D({235,220,164,168,182},166))and v.PrimaryPart then
-v:SetPrimaryPartCFrame(_0x21bhsv)
-else
-part.CFrame=_0x21bhsv
-end
-end)
-pcall(function()
-part.AssemblyLinearVelocity=Vector3.zero
-part.AssemblyAngularVelocity=Vector3.zero
-end)
-end
-local function _0x219alw()
-local plr=LocalPlayer
-local hrp=plr.Character and plr.Character:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not hrp then
-return
-end
-local _0x21asku=hrp.Position
-local _0x212ugl=math.clamp(tonumber(_0x7jvd.ItemTp_ItemRange)or 25,5,500)
-local _0x21bhsv=_0x200nuz(_0x21asku)
-if not _0x21bhsv then
-return
-end
-_0x216zmy(_0x21asku)
-local _0x1e2gaq=_0x212ugl*_0x212ugl
-local _0x1e3bij=math.max(1,math.floor(tonumber(_0x7jvd.ItemTp_Batch)or 12))
-local _0x21cvpt=table.create(_0x1e3bij)
-local count=0
-for i=1,#_0x1e9mkf do
-local entry=_0x1e9mkf[i]
-if entry._0x1e5wts>_0x1e2gaq then
-continue
-end
-if count<_0x1e3bij then
-count+=1
-_0x21cvpt[count]=entry
-else
-local _0x1ddgwm,_0x1desfh=1,_0x21cvpt[1]._0x1e5wts
-for j=2,count do
-if _0x21cvpt[j]._0x1e5wts>_0x1desfh then
-_0x1desfh=_0x21cvpt[j]._0x1e5wts
-_0x1ddgwm=j
-end
-end
-if entry._0x1e5wts<_0x1desfh then
-_0x21cvpt[_0x1ddgwm]=entry
-end
-end
-end
-if count<1 then
-return
-end
-if count>1 then
-table.sort(_0x21cvpt,function(a,b)
-return a._0x1e5wts<b._0x1e5wts
-end)
-end
-for i=1,count do
-local c=_0x21cvpt[i]
-_0x218yrr(plr,c.v,c.part,_0x21bhsv,c.eid)
-end
-end
-local _0x21euhq=0
-local function _0x21fngv(name)
-local sel=R.itemTp2ItemSel
-if not sel or not next(sel)then
-return false
-end
-local key=string.lower(tostring(name or""))
-for k,on in pairs(sel)do
-if on and string.lower(tostring(k))==key then
-return true
-end
-end
-return false
-end
-local function _0x220qjo(_0x21asku)
-local chest=nil
-local _0x1c1cql=math.clamp(tonumber(_0x7jvd.ItemTp2_ChestRange)or 20,5,200)
-local dep=_0x1b1fui()
-if not dep then
-return nil
-end
-for _,v in pairs(dep:GetChildren())do
-if v.Name==_D({229,219,165,190,174},166)and v.PrimaryPart then
-local mag=(_0x21asku-v.PrimaryPart.Position).Magnitude
-if mag<_0x1c1cql then
-chest=v
-end
-end
-end
-return chest
-end
-local function _0x221nde(part,_0x21bhsv)
-pcall(function()
-if part.Anchored then
-part.Anchored=false
-end
-end)
-pcall(function()
-part.CFrame=_0x21bhsv
-end)
-pcall(function()
-part.AssemblyLinearVelocity=Vector3.zero
-part.AssemblyAngularVelocity=Vector3.zero
-if part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-part.Velocity=Vector3.zero
-part.RotVelocity=Vector3.zero
-end
-end)
-if _0x7jvd.ItemTp2_Anchored~=false then
-pcall(function()
-part.Anchored=true
-end)
-end
-end
-local function _0x222yhn()
-local hrp=_0x1f0evt()
-if not hrp then
-return
-end
-local _0x21asku=hrp.Position
-local chest=_0x220qjo(_0x21asku)
-local pp=chest and chest.PrimaryPart
-if not pp then
-return
-end
-local _0x21bhsv=pp.CFrame+Vector3.new(0,3,0)
-local _0x1d5ejb=_0x1b0uik()
-if not _0x1d5ejb then
-return
-end
-local _0x212ugl=math.clamp(tonumber(_0x7jvd.ItemTp2_ItemRange)or 25,5,500)
-local _0x1e2gaq=_0x212ugl*_0x212ugl
-for _,v in pairs(_0x1d5ejb:GetChildren())do
-local part=nil
-local root=v
-if v:IsA(_D({228,210,179,168,138,134,134,117},166))or v:IsA(_D({235,214,179,165,138,134,134,117},166))then
-part=v
-if v.Parent and v.Parent:IsA(_D({235,220,164,168,182},166))then
-root=v.Parent
-end
-end
-if not part then
-continue
-end
-if not _0x21fngv(_0x1bahvi(root))then
-continue
-end
-local delta=part.Position-_0x21asku
-if delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z>_0x1e2gaq then
-continue
-end
-_0x221nde(part,_0x21bhsv)
-end
-end
-local _0x223kza=_0x6nun:CreateTab(_D({246,218,163,166,175,151},166),4483362458)
-local LOOT_ITEM_NAMES={
-_D({228,214,178,191,163},166),_D({228,223,175,162,190,129,134,116,103,111},166),_D({228,223,181,168,188,149,129,104,122},166),_D({234,214,173,162,180},166),_D({245,199,178,172,173,133,145,115,124,98},166),_D({225,220,172,169},166),_D({244,210,183,237,157,136,152,101},166),_D({229,193,185,190,174,134,152,33,77,115,93,91,41},166),
-_D({229,220,169,163},166),_D({229,220,169,163,169},166),_D({229,220,169,163,250,180,128,96,109,112},166),_D({227,192,179,168,180,132,145},166),_D({227,222,165,191,187,139,144},166),_D({244,210,183,237,159,138,145,115,111,119,76},166),_D({246,218,174,166,250,163,157,96,99,116,70,81},166),
-_D({244,210,183,237,138,142,154,106,46,95,65,84,47,32,50,13},166),_D({240,220,169,169,250,180,156,96,124,127},166),_D({236,214,172,161,163},166),_D({235,210,167,163,191,147,157,117,107},166),_D({244,210,183,237,151,134,147,111,107,111,65,65,39},166),_D({231,215,181,191,179,147,145},166),_D({244,210,183,237,155,131,129,115,103,111,77},166),
-_D({239,208,165,237,153,146,150,100},166),_D({245,199,175,163,191},166),_D({239,193,175,163},166),_D({244,210,183,237,147,149,155,111},166),_D({245,199,165,168,182},166),_D({238,218,164,168},166),_D({234,214,161,187,191,148},166),_D({234,220,167},166),_D({241,220,175,169},166),_D({246,218,165},166),
-}
-R.hubLootItemNames=LOOT_ITEM_NAMES
-R.dropItemSel=_0x38chd(_0x7jvd.Drop_Items)
-_0x7jvd.Drop_Items=R.dropItemSel
-R.itemTpItemSel=_0x38chd(_0x7jvd.ItemTp_Items)
-_0x7jvd.ItemTp_Items=R.itemTpItemSel
-R.itemTp2ItemSel=_0x38chd(_0x7jvd.ItemTp2_Items)
-_0x7jvd.ItemTp2_Items=R.itemTp2ItemSel
-local function _0x224rwt()
-local sel={}
-for k,v in pairs(R.dropItemSel)do
-if v then
-sel[string.lower(k)]=true
-end
-end
-return sel
-end
-local function _0x225brv()
-local _0x16kgz=_0x224rwt()
-for _,itemName in ipairs(LOOT_ITEM_NAMES)do
-if _0x16kgz[string.lower(itemName)]then
-drop(itemName)
-end
-end
-end
-_0x223kza:CreateSection(_D({231,198,180,162,250,171,155,110,122,59,0,115,55,40,57,27,95},166))
-_0x223kza:CreateParagraph({
-Title=_D({118,44,17,78,11,101,36,185},166),
-Content=_D({118,36,16,120,10,91,36,186,223,148,18,21,53,32,46,2,5,243,241,254,207,153,141,165,187,134,139,43,50,207,141,232,197,131,221,189,206,86,23,113,20,107,112,245,202,174,144,122,121,3,92,82,37,35,68,18,22,238,235,209,193,150,246,249,145,156,114,102,105,87,85,34,43,117,44,16,242,227,243,208,215,161,188,184,153,215,230,151,140,11,123,42,60,43,9,23,242,224,142},166),
-})
-R.UIElements.Loot_Enabled=_0x223kza:CreateToggle({Name=_D({231,198,180,162,250,171,155,110,122},166),CurrentValue=_0x7jvd.Loot_Enabled,Flag=_D({234,220,175,185,133,162,154,96,108,119,77,81},166),Callback=function(v)
-_0x7jvd.Loot_Enabled=v
-_0x7jvd.AutoPickupToggle=v
-R.lootOn=v
-R.autoPickupEnabled=v
-end})
-R.UIElements.AutoPickupToggle=R.UIElements.Loot_Enabled
-R.UIElements.Loot_Range=_0x223kza:CreateSlider({Name=_D({244,210,174,170,191,199,220,114,122,110,76,70,107},166),Range={5,150},Increment=1,CurrentValue=_0x7jvd.Loot_Range,Flag=_D({234,220,175,185,133,181,149,111,105,126},166),Callback=function(v)
-_0x7jvd.Loot_Range=v
-_0x7jvd.PickupRange=v
-R.lootRange=v
-R.pickupRange=v
-end})
-R.UIElements.PickupRange=R.UIElements.Loot_Range
-R.UIElements.Loot_Batch=_0x223kza:CreateSlider({
-Name=_D({235,210,184,237,170,142,151,106,123,107,91,21,109,111,40,0,21,232},166),
-Range={1,120},
-Increment=1,
-CurrentValue=_0x7jvd.Loot_Batch or 48,
-Flag=_D({234,220,175,185,133,165,149,117,109,115},166),
-Callback=function(v)
-_0x7jvd.Loot_Batch=v
-R.lootBatch=v
-end,
-})
-R.UIElements.Loot_CD=_0x223kza:CreateSlider({
-Name=_D({242,218,163,166,250,132,155,110,98,127,71,66,44,111,116,26,95},166),
-Range={0.005,0.15},
-Increment=0.005,
-CurrentValue=_0x7jvd.Loot_CD or 0.01,
-Flag=_D({234,220,175,185,133,164,176},166),
-Callback=function(v)
-_0x7jvd.Loot_CD=v
-R.lootCd=v
-end,
-})
-R.UIElements.Loot_Chests=_0x223kza:CreateToggle({Name=_D({231,223,179,162,250,139,155,110,122,59,75,93,39,60,40,26},166),CurrentValue=_0x7jvd.Loot_Chests,Flag=_D({234,220,175,185,133,164,156,100,125,111,91},166),Callback=function(v)
-_0x7jvd.Loot_Chests=v
-_0x7jvd.ChestPickupToggle=v
-R.lootChests=v
-R.chestPickupEnabled=v
-if v then
-task.defer(function()
-_0x1cfyhf()
-_0x1d2jbb()
-end)
-else
-_0x1cbbvl()
-end
-end})
-R.UIElements.ChestPickupToggle=R.UIElements.Loot_Chests
-R.UIElements.Loot_Blacklist=_0x223kza:CreateToggle({Name=_D({245,214,172,168,185,147,157,110,96,59,21,21,0,35,61,10,29,239,249,238,222},166),CurrentValue=_0x7jvd.Loot_Blacklist,Flag=_D({234,220,175,185,133,165,152,96,109,112,68,92,49,59},166),Callback=function(v)_0x7jvd.Loot_Blacklist=v;R.lootBlacklist=v;_0x1b7uuz=true end})
-R.UIElements.Loot_Debug=_0x223kza:CreateToggle({Name=_D({226,214,162,184,189,199,220,71,55,50},166),CurrentValue=_0x7jvd.Loot_Debug,Flag=_D({234,220,175,185,133,163,145,99,123,124},166),Callback=function(v)_0x7jvd.Loot_Debug=v;R.lootDebug=v end})
-R.UIElements.Loot_Items=_0x223kza:CreateDropdown({
-Name=_D({118,44,17,77,10,82,36,181,222,167,248,128,147,205,141,226,86,171,64,32,122,2,21,80,14,81,40,187,194,164,253,181,150,233,176,211,90,86,21,112,46,107,120,5,85,62,127,32},166),
-Options=LOOT_ITEM_NAMES,
-CurrentOption=_0x36qqc(_0x7jvd.Loot_Items or _0x7jvd.ItemsDropdown),
-MultipleOptions=true,
-Flag=_D({234,220,175,185,133,174,128,100,99,104},166),
-Callback=function(Value)
-R.lootItemSel=_0x38chd(Value)
-_0x7jvd.Loot_Items=R.lootItemSel
-_0x7jvd.ItemsDropdown=_0x36qqc(R.lootItemSel)
-_0x1b7uuz=true
-end,
-})
-R.UIElements.ItemsDropdown=R.UIElements.Loot_Items
-_0x223kza:CreateSection(_D({231,198,180,162,250,163,134,110,126},166))
-R.UIElements.AutoDrop_Cooldown=_0x223kza:CreateSlider({
-Name=_D({118,18,16,119,10,89,37,129,222,165,249,180,147,205,141,229,86,194,229,233,197,151,128,163,177,155,216,45,194,163,252,140,150,238,177,225,171,15,68,20,142,134,232,5,83,62,119,216,151,242,178,236,202,135,209,161,203,162},166),
-Range={0.01,0.15},
-Increment=0.01,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.AutoDrop_Cooldown or 0.02,
-Flag=_D({231,198,180,162,158,149,155,113,81,88,71,90,46,43,51,30,24},166),
-Callback=function(v)
-_0x7jvd.AutoDrop_Cooldown=v
-R.dropCooldown=v
-end,
-})
-R.UIElements.AutoDropToggle=_0x223kza:CreateToggle({Name=_D({231,198,180,162,250,163,134,110,126},166),CurrentValue=_0x7jvd.AutoDropToggle,Flag=_D({231,198,180,162,158,149,155,113,90,116,79,82,46,42},166),Callback=function(v)_0x7jvd.AutoDropToggle=v;R.autoDropEnabled=v end})
-R.UIElements.Drop_Items=_0x223kza:CreateDropdown({
-Name=_D({118,44,17,77,10,82,36,181,222,167,248,128,147,205,141,226,86,83,36,77,17,102,75,241,14,89,41,142,194,174,253,185,150,237,177,236,170,55,180,137,126,1,24,101,50,85,220,217,164,3,124,82,37,35,77},166),
-Options=LOOT_ITEM_NAMES,
-CurrentOption=_0x36qqc(_0x7jvd.Drop_Items or R.dropItemSel),
-MultipleOptions=true,
-Flag=_D({226,193,175,189,133,174,128,100,99,104},166),
-Callback=function(Value)
-R.dropItemSel=_0x38chd(Value)
-_0x7jvd.Drop_Items=R.dropItemSel
-for name in pairs(R.dropItemSel)do
-_0x7jvd.DropItemDropdown=name
-R.dropItem=name
-break
-end
-end,
-})
-R.UIElements.DropItemDropdown=R.UIElements.Drop_Items
-R.UIElements.AutoDropCustomToggle=_0x223kza:CreateToggle({Name=_D({231,198,180,162,250,163,134,110,126,59,107,64,49,59,51,4},166),CurrentValue=_0x7jvd.AutoDropCustomToggle,Flag=_D({231,198,180,162,158,149,155,113,77,110,91,65,45,34,8,6,17,228,252,248},166),Callback=function(v)_0x7jvd.AutoDropCustomToggle=v;R.autoDropCustomEnabled=v end})
-R.UIElements.CustomDropItem=_0x223kza:CreateInput({Name=_D({229,198,179,185,181,138,212,104,122,126,69,21,44,46,49,12},166),PlaceholderText=_D({228,223,175,162,190,129,134,116,103,111},166),RemoveTextAfterFocusLost=false,Flag=_D({229,198,179,185,181,138,176,115,97,107,97,65,39,34},166),Callback=function(Text)_0x7jvd.CustomDropItem=Text;R.customDropItem=Text end})
-_0x223kza:CreateSection(_D({239,199,165,160,250,147,132},166))
-_0x223kza:CreateParagraph({
-Title=_D({118,44,17,78,11,101,36,185},166),
-Content=_D({118,34,16,120,11,103,37,144,223,153,8,229,253,158,220,185,195,83,36,77,22,103,113,0,92,58,115,37,194,167,252,142,102,36,15,31,17,244,228,192,205,222,230,156,150,138,145,122,58,3,225,191,154,226,180,202,174,62,72,26,98,1,29,89,55,113,208,181,203,167,229,194,158,238,185,247,162,95,46,137,193,172,162,182,153,135,101,114,123,5,124,32,34,51,3,0,231,241,204,200,201,231,252,162,134,158,123,97,11,1},166),
-})
-R.UIElements.ItemTp_Enabled=_0x223kza:CreateToggle({
-Name=_D({239,199,165,160,250,147,132},166),
-CurrentValue=_0x7jvd.ItemTp_Enabled==true,
-Flag=_D({239,199,165,160,142,151,171,68,96,122,74,89,39,43},166),
-Callback=function(v)
-_0x7jvd.ItemTp_Enabled=v
-R.itemTpEnabled=v
-end,
-})
-R.UIElements.ItemTp_Items=_0x223kza:CreateDropdown({
-Name=_D({118,44,17,77,10,82,36,181,222,167,248,128,147,205,141,226,86,83,36,77,17,102,75,241,15,105,40,176,194,164,252,140,150,236,176,211,171,7,69,35,126,11,232,253,50,82,44,188,199,162,224,135,154,233,180,202,175,7,72,31,98,1,229},166),
-Options=LOOT_ITEM_NAMES,
-CurrentOption=_0x36qqc(_0x7jvd.ItemTp_Items),
-MultipleOptions=true,
-Flag=_D({239,199,165,160,142,151,171,72,122,126,69,70},166),
-Callback=function(Value)
-R.itemTpItemSel=_0x38chd(Value)
-_0x7jvd.ItemTp_Items=R.itemTpItemSel
-_0x1ebfzk=0
-table.clear(_0x1e9mkf)
-end,
-})
-R.UIElements.ItemTp_SmartScan=_0x223kza:CreateToggle({
-Name=_D({118,16,16,113,10,90,37,138,222,162,8,228,195,159,230,185,198,83,45,189,130,102,70,1,96,59,67,212,158,207,150,233,248,115,176,223,171,12,68,16,127,59,24,101,50,82,44,180,199,168,224,136,99},166),
-CurrentValue=_0x7jvd.ItemTp_SmartScan~=false,
-Flag=_D({239,199,165,160,142,151,171,82,99,122,90,65,17,44,61,7},166),
-Callback=function(v)
-_0x7jvd.ItemTp_SmartScan=v~=false
-_0x1ebfzk=0
-table.clear(_0x1e9mkf)
-end,
-})
-R.UIElements.ItemTp_ScanInterval=_0x223kza:CreateSlider({
-Name=_D({118,43,16,112,11,101,36,180,223,155,248,135,146,255,140,210,86,82,17,77,16,103,116,1,99,59,72},166),
-Range={0.15,1.2},
-Increment=0.05,
-Suffix=_D({134,192},166),
-CurrentValue=tonumber(_0x7jvd.ItemTp_ScanInterval)or 0.4,
-Flag=_D({239,199,165,160,142,151,171,82,109,122,70,124,44,59,57,27,0,226,252},166),
-Callback=function(v)
-_0x7jvd.ItemTp_ScanInterval=math.clamp(v,0.15,1.2)
-_0x1ebfzk=0
-end,
-})
-R.UIElements.ItemTp_ChestRange=_0x223kza:CreateSlider({
-Name=_D({118,19,16,125,10,83,36,185,223,152,249,180,98,158,218,185,195,83,43,77,18,151,236,0,95,58,123,213,175,207,152,232,197,131,218,77,85,167,68,25,126,8,25,85,50,81,44,179,63},166),
-Range={20,2500},
-Increment=10,
-Suffix=_D({134,222},166),
-CurrentValue=_0x7jvd.ItemTp_ChestRange or 500,
-Flag=_D({239,199,165,160,142,151,171,66,102,126,91,65,16,46,50,14,19},166),
-Callback=function(v)
-_0x7jvd.ItemTp_ChestRange=v
-local hrp=_0x1f0evt()
-if hrp then
-_0x1e7lyw=0
-_0x1efoot=0
-_0x206fdd(hrp.Position)
-_0x20bgye(hrp.Position)
-end
-end,
-})
-R.UIElements.ItemTp_ChestManual=_0x223kza:CreateDropdown({
-Name=_D({118,18,17,78,10,90,36,181,223,152,248,143},166),
-Options={_D({118,36,16,125,10,84,37,129,223,152,248,130,146,245,140,217,88,173,190},166)},
-CurrentOption=_D({118,36,16,125,10,84,37,129,223,152,248,130,146,245,140,217,88,173,190},166),
-Flag=_D({239,199,165,160,142,151,171,66,102,126,91,65,15,46,50,28,23,239},166),
-Callback=function(v)
-if typeof(v)==_D({210,210,162,161,191},166)then
-v=v[1]
-end
-if not v or v==""or v==_D({118,36,16,125,10,84,37,129,223,152,248,130,146,245,140,217,88,173,190},166)or v==_D({118,46,16,120,11,101,212,208,143,202,171,229,255,159,232,184,245,83,42,77,20,103,118,241,14,89,216,212,146,207,156,233,242,131,216,188,249,86,21,113,27},166)then
-_0x7jvd.ItemTp_ChestManualKey=""
-return
-end
-local key=R.itemTpChestLabelToKey and R.itemTpChestLabelToKey[v]
-if key then
-_0x7jvd.ItemTp_ChestManualKey=key
-return
-end
-local n=tonumber(string.match(tostring(v),_D({248,144,232,232,190,204,221},166)))
-if n and R.itemTpChestList and R.itemTpChestList[n]then
-_0x7jvd.ItemTp_ChestManualKey=R.itemTpChestList[n].key
-end
-end,
-})
-_0x223kza:CreateButton({
-Name=_D({118,45,16,124,10,90,36,191,222,169,248,141,147,205,141,229,86,82,17,77,21,103,124,0,95,59,70,213,168,63,253,184,151,208,176,208,170,51,69,34,126,1,24,107,50,93},166),
-Callback=function()
-local hrp=_0x1f0evt()
-if hrp then
-_0x1e7lyw=0
-_0x206fdd(hrp.Position)
-end
-end,
-})
-R.UIElements.ItemTp_Target=_0x223kza:CreateDropdown({
-Name=_D({118,41,17,78,10,83,36,177,46,202,170,229,247,159,231,185,195,83,47,77,20,102,68,0,92},166),
-Options={_D({118,18,17,78,10,90,36,181,223,152,248,143},166),_D({118,43,16,126,11,103,36,191,222,161},166)},
-CurrentOption=_0x7jvd.ItemTp_Target==_D({246,223,161,180,191,149},166)and_D({118,43,16,126,11,103,36,191,222,161},166)or_D({118,18,17,78,10,90,36,181,223,152,248,143},166),
-Flag=_D({239,199,165,160,142,151,171,85,111,105,79,80,54},166),
-Callback=function(v)
-if typeof(v)==_D({210,210,162,161,191},166)then
-v=v[1]
-end
-_0x7jvd.ItemTp_Target=(v==_D({118,43,16,126,11,103,36,191,222,161},166))and_D({246,223,161,180,191,149},166)or_D({229,219,165,190,174},166)
-end,
-})
-R.UIElements.ItemTp_PlayerManual=_0x223kza:CreateDropdown({
-Name=_D({118,43,16,126,11,103,36,191,222,161,8,29,147,201,140,220,166,56,65,17,131},166),
-Options={_D({118,36,16,125,10,84,37,129,223,152,248,130,146,245,140,217,88,173,190},166)},
-CurrentOption=_D({118,36,16,125,10,84,37,129,223,152,248,130,146,245,140,217,88,173,190},166),
-Flag=_D({239,199,165,160,142,151,171,81,98,122,81,80,48,2,61,7,3,226,252},166),
-Callback=function(v)
-if typeof(v)==_D({210,210,162,161,191},166)then
-v=v[1]
-end
-if not v or v==""or v==_D({118,36,16,125,10,84,37,129,223,152,248,130,146,245,140,217,88,173,190},166)or v==_D({118,46,16,120,11,101,212,209,182,203,155,228,194,159,226,185,204,83,46,77,24,151,20,99,254,58,120,213,162,207,152,233,254,130,227,188,251,87,33},166)then
-_0x7jvd.ItemTp_PlayerName=""
-return
-end
-local name=R.itemTpPlayerLabelToName and R.itemTpPlayerLabelToName[v]
-if name then
-_0x7jvd.ItemTp_PlayerName=name
-return
-end
-local n=tonumber(string.match(tostring(v),_D({248,144,232,232,190,204,221},166)))
-if n and R.itemTpPlayerList and R.itemTpPlayerList[n]then
-_0x7jvd.ItemTp_PlayerName=R.itemTpPlayerList[n].name
-end
-end,
-})
-_0x223kza:CreateButton({
-Name=_D({118,45,16,124,10,90,36,191,222,169,248,141,147,205,141,229,86,82,17,77,21,103,124,0,95,59,70,213,168,63,252,129,150,224,177,237,170,57,68,27,126,5,24,103},166),
-Callback=function()
-local hrp=_0x1f0evt()
-if hrp then
-_0x1efoot=0
-_0x20bgye(hrp.Position)
-end
-end,
-})
-R.UIElements.ItemTp_Esp=_0x223kza:CreateToggle({
-Name=_D({227,224,144,237,11,102,37,130,222,166,248,129,147,204,140,211,166,61,64,47},166),
-CurrentValue=_0x7jvd.ItemTp_Esp==true,
-Flag=_D({239,199,165,160,142,151,171,68,125,107},166),
-Callback=function(v)
-_0x7jvd.ItemTp_Esp=v
-if not v then
-_0x203kio()
-end
-end,
-})
-R.UIElements.ItemTp_ItemRange=_0x223kza:CreateSlider({
-Name=_D({118,19,16,125,10,83,36,185,223,152,249,180,98,158,220,185,195,82,17,76,41,102,68,0,95,59,70,213,160,63,4,233,248,130,226,77,171,5,68,20,126,10,25,90,203},166),
-Range={5,500},
-Increment=5,
-Suffix=_D({134,222},166),
-CurrentValue=_0x7jvd.ItemTp_ItemRange or 25,
-Flag=_D({239,199,165,160,142,151,171,72,122,126,69,103,35,33,59,12},166),
-Callback=function(v)
-_0x7jvd.ItemTp_ItemRange=v
-end,
-})
-R.UIElements.ItemTp_Batch=_0x223kza:CreateSlider({
-Name=_D({235,210,184,237,174,130,152,100,126,116,90,65,98,96,124,29,31,224,251,189,130,103,126,1,110,59,66,37,83,106,88,86,102,31,15,2,14,174},166),
-Range={1,60},
-Increment=1,
-CurrentValue=_0x7jvd.ItemTp_Batch or 12,
-Flag=_D({239,199,165,160,142,151,171,67,111,111,75,93},166),
-Callback=function(v)
-_0x7jvd.ItemTp_Batch=v
-end,
-})
-R.UIElements.ItemTp_CD=_0x223kza:CreateSlider({
-Name=_D({242,218,163,166,250,132,155,110,98,127,71,66,44,111,116,185,204,83,32,77,16,151,133,164,170,132,216,73,125,112,88,16},166),
-Range={0.02,0.3},
-Increment=0.01,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.ItemTp_CD or 0.03,
-Flag=_D({239,199,165,160,142,151,171,66,74},166),
-Callback=function(v)
-_0x7jvd.ItemTp_CD=v
-end,
-})
-_0x223kza:CreateSection(_D({239,199,165,160,250,147,132,33,60,59,0,102,43,34,44,5,19,170},166))
-_0x223kza:CreateParagraph({
-Title=_D({118,19,16,120,11,99,36,180,223,155,248,128,146,242,141,232},166),
-Content=_D({226,218,179,174,181,149,144,59,46,88,64,80,49,59,124,85,86,177,160,240,138,103,118,241,154,142,136,105,125,102,77,91,42,54,19,65,90,206,224,196,195,200,232,151,131,156,153,89,119,81,68,29,118,119,86,68,19,167,184,230,244,205,173,180,131,211,43,45,76,66,87,53,33,41,91,93,178,163,175,133,134,234,252,253,171,153,103,121,113,89,93,33,114,143,211,169,56,66,33,125,1,23,97,193,63,121,216,160,242,148,236,252,134,220,160,195,91,23,117,51,110,123,246},166),
-})
-R.UIElements.ItemTp2_Enabled=_0x223kza:CreateToggle({
-Name=_D({239,199,165,160,250,147,132,33,60,59,0,102,43,34,44,5,19,170},166),
-CurrentValue=_0x7jvd.ItemTp2_Enabled==true,
-Flag=_D({239,199,165,160,142,151,198,94,75,117,73,87,46,42,56},166),
-Callback=function(v)
-_0x7jvd.ItemTp2_Enabled=v
-R.itemTp2Enabled=v
-end,
-})
-R.UIElements.ItemTp2_Items=_0x223kza:CreateDropdown({
-Name=_D({118,44,17,77,10,82,36,181,222,167,248,128,147,205,141,226},166),
-Options=LOOT_ITEM_NAMES,
-CurrentOption=_0x36qqc(_0x7jvd.ItemTp2_Items),
-MultipleOptions=true,
-Flag=_D({239,199,165,160,142,151,198,94,71,111,77,88,49},166),
-Callback=function(Value)
-R.itemTp2ItemSel=_0x38chd(Value)
-_0x7jvd.ItemTp2_Items=R.itemTp2ItemSel
-end,
-})
-R.UIElements.ItemTp2_ChestRange=_0x223kza:CreateSlider({
-Name=_D({118,19,16,125,10,83,36,185,223,152,249,180,98,158,221,184,245,83,45,77,30,102,71,1,100,59,72},166),
-Range={5,200},
-Increment=1,
-Suffix=_D({134,222},166),
-CurrentValue=_0x7jvd.ItemTp2_ChestRange or 20,
-Flag=_D({239,199,165,160,142,151,198,94,77,115,77,70,54,29,61,7,17,230},166),
-Callback=function(v)
-_0x7jvd.ItemTp2_ChestRange=v
-end,
-})
-R.UIElements.ItemTp2_ItemRange=_0x223kza:CreateSlider({
-Name=_D({118,19,16,125,10,83,36,185,223,152,249,180,98,159,227,184,246,83,37,77,30,103,120,1,107,58,122,213,172,207,158},166),
-Range={5,500},
-Increment=5,
-Suffix=_D({134,222},166),
-CurrentValue=_0x7jvd.ItemTp2_ItemRange or 25,
-Flag=_D({239,199,165,160,142,151,198,94,71,111,77,88,16,46,50,14,19},166),
-Callback=function(v)
-_0x7jvd.ItemTp2_ItemRange=v
-end,
-})
-R.UIElements.ItemTp2_Anchored=_0x223kza:CreateToggle({
-Name=_D({231,221,163,165,181,149,145,101,46,203,151,229,252,158,221,185,205,83,37,189,123,53,20,100,14,80,40,176,194,160,252,135,151,211,177,239,170,55},166),
-CurrentValue=_0x7jvd.ItemTp2_Anchored~=false,
-Flag=_D({239,199,165,160,142,151,198,94,79,117,75,93,45,61,57,13},166),
-Callback=function(v)
-_0x7jvd.ItemTp2_Anchored=v~=false
-end,
-})
-R.UIElements.ItemTp2_CD=_0x223kza:CreateSlider({
-Name=_D({242,218,163,166,250,132,155,110,98,127,71,66,44},166),
-Range={0.02,0.3},
-Increment=0.01,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.ItemTp2_CD or 0.03,
-Flag=_D({239,199,165,160,142,151,198,94,77,95},166),
-Callback=function(v)
-_0x7jvd.ItemTp2_CD=v
-end,
-})
-_0x1a5sdp.Heartbeat:Connect(function(dt)
-if not _0x7jvd.ItemTp_Enabled then
-_0x1e8wgo=0
-return
-end
-_0x1e8wgo+=dt
-local cd=math.max(0.02,tonumber(_0x7jvd.ItemTp_CD)or 0.03)
-if _0x1e8wgo<cd then
-return
-end
-_0x1e8wgo=0
-pcall(_0x219alw)
-end)
-_0x1a5sdp.Heartbeat:Connect(function(dt)
-if not _0x7jvd.ItemTp2_Enabled then
-_0x21euhq=0
-return
-end
-_0x21euhq+=dt
-local cd2=math.max(0.02,tonumber(_0x7jvd.ItemTp2_CD)or 0.03)
-if _0x21euhq<cd2 then
-return
-end
-_0x21euhq=0
-pcall(_0x222yhn)
-end)
-hubSchedRegister(
-_D({207,199,165,160,142,151,167,98,111,117},166),
-function()
-local _0x227uzp=_0x7jvd.ItemTp_Esp==true
-local _0x228pkj=_0x7jvd.ItemTp_Enabled==true
-if _0x227uzp or _0x228pkj then
-return math.max(0.15,tonumber(_0x7jvd.ItemTp_ScanInterval)or ITEM_TP_ITEM_CACHE_IV)
-end
-return 0.65
-end,
-function()
-local hrp=_0x1f0evt()
-local _0x227uzp=_0x7jvd.ItemTp_Esp==true
-local _0x228pkj=_0x7jvd.ItemTp_Enabled==true
-if not hrp or not(_0x227uzp or _0x228pkj)then
-table.clear(_0x1e9mkf)
-table.clear(_0x1ecuru)
-_0x203kio()
-return
-end
-local _0x21asku=hrp.Position
-_0x211jas(_0x21asku)
-_0x1eavzs=_0x21asku
-_0x1ebfzk=tick()
-_0x1f3gpy(_0x21asku,_0x1ecuru)
-_0x1edwck=tick()
-_0x1fbmva(_0x21asku,_0x1eeash)
-if _0x227uzp then
-local sel=_0x228pkj and not _0x1ffpry()and _0x1f6mla(_0x21asku)or nil
-_0x205ftw(_0x21asku,sel)
-end
-if tick()-_0x1e7lyw>2.5 then
-_0x1e7lyw=tick()
-_0x206fdd(_0x21asku)
-end
-if tick()-_0x1efoot>2.5 then
-_0x1efoot=tick()
-_0x20bgye(_0x21asku)
-end
-end
-)
-task.defer(function()
-task.wait(0.5)
-local hrp=_0x1f0evt()
-if hrp then
-_0x206fdd(hrp.Position)
-_0x20bgye(hrp.Position)
-end
-end)
-_0x1a5sdp.Heartbeat:Connect(function()
-if not R.autoDropEnabled and not R.autoDropCustomEnabled then
-return
-end
-if tick()-R.dropDebounce<R.dropCooldown then
-return
-end
-if R.autoDropEnabled then
-_0x225brv()
-end
-if R.autoDropCustomEnabled then
-local name=tostring(_0x7jvd.CustomDropItem or R.customDropItem or""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-if name~=""then
-R.customDropItem=name
-_0x7jvd.CustomDropItem=name
-drop(name)
-end
-end
-R.dropDebounce=tick()
-end)
-R._0x210qru=_0x210qru
-R._0x20dqix=_0x20dqix
-R.hubLootNormName=_0x1bahvi
-end
-(function()
-R.hubGetPlacePackets=function()
-local _0x229gcv=_0x2bmmo
-local _0x22azos=R.rs:FindFirstChild(_D({228,202,180,168,180,130,128,82,122,116,90,84,37,42},166))
-local _0x22bxjh=_0x22azos and _0x22azos:FindFirstChild(_D({196,220,175,170,187},166))
-if _0x22bxjh and(not _0x229gcv or not _0x229gcv.PlaceStructure)then
-local _0x22cmtg,res=pcall(require,_0x22bxjh)
-if _0x22cmtg and type(res)==_D({210,210,162,161,191},166)then
-_0x229gcv=res
-end
-end
-return _0x229gcv
-end
-R.hubSnapGround=function(_0x152pbc)
-local rp=RaycastParams.new()
-rp.FilterType=Enum.RaycastFilterType.Exclude
-rp.FilterDescendantsInstances={LocalPlayer.Character}
-local res=workspace:Raycast(_0x152pbc+Vector3.new(0,20,0),Vector3.new(0,-250,0),rp)
-return(res and res.Position)and Vector3.new(_0x152pbc.X,res.Position.Y+0.1,_0x152pbc.Z)or _0x152pbc
-end
-R.hubSendPlaceStructure=function(buildingName,_0x320zeb,yawDeg,snapGround,yofsStuds,dbgPrefix)
-local _0x229gcv=R.hubGetPlacePackets()
-if not(_0x229gcv and _0x229gcv.PlaceStructure and _0x229gcv.PlaceStructure.send)then
-if dbgPrefix and _0x7jvd.GT_Debug then
-print("["..dbgPrefix.._D({251,147,176,172,185,140,145,117,125,59,7,21,18,35,61,10,19,208,228,239,223,212,176,164,172,142,216,104,123,108,95,80,40,52},166))
-end
-return false
-end
-if not _0x23nnr((dbgPrefix==_D({224,210,178,160,157,149,157,101},166))and_D({246,223,161,174,191,180,128,115,123,120,92,64,48,42,102,47,23,241,253,218,216,222,160},166)or_D({246,223,161,174,191,180,128,115,123,120,92,64,48,42},166))then
-return false
-end
-local yofs=tonumber(yofsStuds)or 0
-local base=_0x320zeb+Vector3.new(0,yofs,0)
-local pos=snapGround and R.hubSnapGround(base)or base
-local yRot=math.floor((yawDeg or 0)+0.5)
-local _0x230xlz=CFrame.new(pos)*CFrame.Angles(0,math.rad(yRot),0)
-local _0x231yui={
-buildingName=tostring(buildingName),
-name=tostring(buildingName),
-yrot=yRot,
-rotation=yRot,
-vec=_0x230xlz,
-cframe=_0x230xlz,
-cf=_0x230xlz,
-pos=pos,
-isMobile=false,
-}
-local ok,err=pcall(function()
-_0x229gcv.PlaceStructure.send(_0x231yui)
-end)
-if dbgPrefix and _0x7jvd.GT_Debug then
-print((_D({253,150,179,144,250,192,209,114,41,59,5,11,98,45,51,6,17,226,176,243,207,195,228,190,181,214,221,118},166)):format(dbgPrefix,buildingName,tostring(ok)))
-if not ok then
-print((_D({253,150,179,144,250,194,135},166)):format(dbgPrefix,tostring(err)))
-end
-end
-return ok
-end
-local function _0x232vvc()
-if not R.plr then
-return nil
-end
-local ch=R.plr.Character
-if not ch then
-return nil
-end
-local hrp=ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if hrp then
-R.root=hrp
-R.char=ch
-end
-return R.root and R.root.Parent and R.root or nil
-end
-local function _0x233rpu()
-if not _0x232vvc()then
-return nil
-end
-local yofs=tonumber(_0x7jvd.GT_Yofs)or 0
-local base=R.root.Position-Vector3.new(0,3,0)+Vector3.new(0,yofs,0)
-return _0x7jvd.GT_Snap and R.hubSnapGround(base)or base
-end
-R.farm_fruit_v=_0x32dug(_0x7jvd.Farm_Fruit)
-_0x7jvd.Farm_Fruit=R.farm_fruit_v
-R.farm_auto_plant_v=_0x7jvd.Farm_AutoPlant
-R.farm_auto_plant_fly_v=_0x7jvd.Farm_AutoPlantFly==true
-R.farm_plant_range_v=_0x7jvd.Farm_PlantRange
-R.farm_plant_delay_v=_0x7jvd.Farm_PlantDelay
-R.farm_auto_harvest_v=_0x7jvd.Farm_AutoHarvest
-R.farm_harvest_range_v=_0x7jvd.Farm_HarvestRange
-R.farm_grid_step_v=_0x7jvd.Farm_GridStepDelay
-R.farm_plant_yaw_v=tonumber(_0x7jvd.Farm_PlantYaw)or 27
-R.farm_grid_yaw_v=_0x7jvd.Farm_GridYaw or 0
-R.farm_preview_on_v=_0x7jvd.Farm_Preview3D
-R.farm_grid_overlay_v=_0x7jvd.Farm_GridOverlay==true
-R.farm_grid_overlay_size_v=math.clamp(tonumber(_0x7jvd.Farm_GridOverlaySize)or 16,1,80)
-_0x7jvd.Farm_GridOverlaySize=R.farm_grid_overlay_size_v
-R.farm_grid_overlay_follow_v=_0x7jvd.Farm_GridOverlayFollow~=false
-R.farm_grid_overlay_rotate_v=_0x7jvd.Farm_GridOverlayRotate~=false
-R.farm_grid_overlay_gap_v=math.clamp(tonumber(_0x7jvd.Farm_GridOverlayGap)or 1,0.65,1.5)
-_0x7jvd.Farm_GridOverlayGap=R.farm_grid_overlay_gap_v
-R.farm_grid_overlay_lift_v=math.clamp(tonumber(_0x7jvd.Farm_GridOverlayLift)or 0,-5,25)
-_0x7jvd.Farm_GridOverlayLift=R.farm_grid_overlay_lift_v
-R.farm_grid_overlay_tilt_right_v=math.clamp(tonumber(_0x7jvd.Farm_GridOverlayTiltRight)or 0,-25,25)
-_0x7jvd.Farm_GridOverlayTiltRight=R.farm_grid_overlay_tilt_right_v
-R.farm_grid_overlay_auto_place_v=_0x7jvd.Farm_GridOverlayAutoPlace==true
-_0x7jvd.Farm_GridOverlayAutoPlace=R.farm_grid_overlay_auto_place_v
-R.farm_grid_overlay_fly_place_v=_0x7jvd.Farm_GridOverlayFlyPlace==true
-_0x7jvd.Farm_GridOverlayFlyPlace=R.farm_grid_overlay_fly_place_v
-R.farm_zone_fly_speed_v=tonumber(_0x7jvd.Farm_ZoneFlySpeed)or 18.5
-_0x7jvd.Farm_ZoneFlySpeed=R.farm_zone_fly_speed_v
-R.farmGridOverlayAutoPlaceConn=nil
-R.farmGridOverlayLastPlacedKey=nil
-R.farmGridOverlayAutoPlacePending=false
-R.farmGridOverlayAutoPlaceFinished=false
-R.farmGridOverlayFolder=nil
-R.farmGridOverlayConn=nil
-R.farmGridOverlayCells={}
-R.farmGridOverlayAnchor=nil
-R.farmGridOverlayFixedYaw=nil
-R.farm_auto_place_zone_v=_0x7jvd.Farm_AutoPlaceZone==true
-local FARM_GRID_SPACING=6.04
-local FARM_GRID_TIGHT_MUL=0.998
-local FARM_OVERLAY_YAW_DEG=27
-R.FARM_PLANT_BOX_YAW=tonumber(_0x7jvd.Farm_PlantYaw)or FARM_OVERLAY_YAW_DEG
-local FARM_PLANT_BOX_YAW=R.FARM_PLANT_BOX_YAW
-local FARM_PLANT_YAW_RAD=math.rad(FARM_PLANT_BOX_YAW)
-local FARM_PREVIEW_PLANT_ROT=CFrame.Angles(0,FARM_PLANT_YAW_RAD,0)
-local _0x234onc=0
-local FARM_ZONE_FLY_SPEED=tonumber(_0x7jvd.Farm_ZoneFlySpeed)or 18.5
-local FARM_FLY_ARRIVE_DIST=3.5
-local FARM_GRID_FLY_ARRIVE_DIST=7
-local FARM_GRID_FAST_STEP=0
-local FARM_GRID_PLACE_ROWS=2
-local FARM_GRID_PLACE_CELL_TIMEOUT=6
-local FARM_GRID_PLACE_SEND_TIMEOUT=2.5
-local FARM_GRID_FLY_PACKET_INTERVAL=0.05
-local FARM_GRID_FLY_SEND_TRIES=3
-local FARM_GRID_FLY_VERIFY_BEATS=3
-local FARM_GRID_FLY_PRIMARY_TIMEOUT=1.25
-local FARM_GRID_FLY_GAP_TIMEOUT=2.5
-local FARM_GRID_FLY_GAP_PASSES=2
-local function _0x235huy()
-return math.clamp(
-tonumber(R.farm_zone_fly_speed_v)or tonumber(_0x7jvd.Farm_ZoneFlySpeed)or FARM_ZONE_FLY_SPEED or 18.5,
-5,
-80
-)
-end
-local function _0x236cev()
-return R.farm_grid_overlay_auto_place_v==true
-or R.farm_grid_overlay_fly_place_v==true
-or _0x7jvd.Farm_GridOverlayFlyPlace==true
-end
-local function _0x237may()
-_G.HubFarmAbortGrid=false
-end
-local function _0x238vds(useFly)
-if useFly and _0x7jvd.Farm_GridFastPlace~=false then
-return FARM_GRID_FAST_STEP
-end
-return math.max(0.05,tonumber(R.farm_grid_step_v)or tonumber(_0x7jvd.Farm_GridStepDelay)or 0.3)
-end
-local FARM_GRID_MAX_DIM=200
-local FARM_GRID_PREVIEW_GHOST_MAX=2500
-R.farm_grid_size_text_v=tostring(_0x7jvd.Farm_GridSizeText or_D({148,131,184,255,234},166))
-R.farmPreviewFolder=nil
-R.farmPreviewMouse=nil
-R.farmZoneFolder=nil
-R.farmPreviewGrid={}
-R.farmPreviewConn=nil
-local _0x239kzc,_0x23avrl,_0x23bpga=nil,nil,nil
-local _0x23cyib=nil
-local _0x23deie=false
-_G.HubFarmAbortPlant=false
-_G.HubFarmAbortHarvest=false
-_G.HubFarmAbortFly=false
-_G.HubFarmAbortGrid=false
-local function _0x23eesx()
-R.farm_auto_plant_v=_0x7jvd.Farm_AutoPlant==true
-R.farm_auto_plant_fly_v=_0x7jvd.Farm_AutoPlantFly==true
-if _G.HubConfigLoading then
-return
-end
-task.defer(function()
-pcall(function()
-if R.UIElements.Farm_AutoPlant and R.UIElements.Farm_AutoPlant.Set then
-R.UIElements.Farm_AutoPlant:Set(R.farm_auto_plant_v)
-end
-if R.UIElements.Farm_AutoPlantFly and R.UIElements.Farm_AutoPlantFly.Set then
-R.UIElements.Farm_AutoPlantFly:Set(R.farm_auto_plant_fly_v)
-end
-end)
-end)
-end
-_G.hubFarmSyncPlantUi=_0x23eesx
-local FARM_PREVIEW_FILL=Color3.fromRGB(85,200,110)
-local FARM_PREVIEW_OUTLINE=Color3.fromRGB(40,120,55)
-local function _0x23fieg()
-local dep=workspace:FindFirstChild(_D({226,214,176,161,181,158,149,99,98,126,91},166))
-if dep then
-for _,m in ipairs(dep:GetChildren())do
-if m:IsA(_D({235,220,164,168,182},166))and m.Name==_D({246,223,161,163,174,199,182,110,118},166)then
-return m
-end
-end
-end
-for _,inst in ipairs(R.rs:GetDescendants())do
-if inst:IsA(_D({235,220,164,168,182},166))and inst.Name==_D({246,223,161,163,174,199,182,110,118},166)then
-for _,d in ipairs(inst:GetDescendants())do
-if d:IsA(_D({228,210,179,168,138,134,134,117},166))then
-return inst
-end
-end
-end
-end
-return nil
-end
-local function _0x240wge(model)
-if not model then
-return nil
-end
-local best,_0x168dep
-for _,d in ipairs(model:GetDescendants())do
-if d:IsA(_D({228,210,179,168,138,134,134,117},166))then
-local n=string.lower(d.Name)
-local score=nil
-if n==_D({206,218,180,175,181,159},166)or n==_D({206,218,180,237,184,136,140},166)then
-score=100
-elseif n:find(_D({206,218,180,175,181,159},166),1,true)or n:find(_D({214,223,161,174,191},166),1,true)then
-score=80
-elseif n==_D({194,218,178,185},166)or n==_D({213,220,169,161},166)or n==_D({192,223,175,162,168},166)or n==_D({196,210,179,168},166)then
-score=40
-end
-if score and(not _0x168dep or score>_0x168dep)then
-best,_0x168dep=d,score
-end
-end
-end
-return best or model.PrimaryPart or model:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166),true)
-end
-local function _0x241esg(part)
-if not part then
-return nil,nil
-end
-local cf=part.CFrame
-local s=part.Size
-local hx,hy,hz=s.X*0.5,s.Y*0.5,s.Z*0.5
-local r,u,l=cf.RightVector,cf.UpVector,cf.LookVector
-local extX=math.abs(r.X)*hx+math.abs(u.X)*hy+math.abs(l.X)*hz
-local extZ=math.abs(r.Z)*hx+math.abs(u.Z)*hy+math.abs(l.Z)*hz
-return extX*2,extZ*2
-end
-local function _0x244uqa(meta)
-local dep=workspace:FindFirstChild(_D({226,214,176,161,181,158,149,99,98,126,91},166))
-if not dep then
-return
-end
-local _0x245jao={}
-for _,m in ipairs(dep:GetChildren())do
-if m:IsA(_D({235,220,164,168,182},166))and m.Name==_D({246,223,161,163,174,199,182,110,118},166)then
-table.insert(_0x245jao,m:GetPivot().Position)
-end
-end
-if#_0x245jao<2 then
-return
-end
-local minX,minZ=meta.spacingX,meta.spacingZ
-for i=1,#_0x245jao do
-for j=i+1,#_0x245jao do
-local d=_0x245jao[j]-_0x245jao[i]
-local ax,az=math.abs(d.X),math.abs(d.Z)
-if ax>0.35 and az<0.35 and ax<minX then
-minX=ax
-end
-if az>0.35 and ax<0.35 and az<minZ then
-minZ=az
-end
-end
-end
-meta.spacingX=minX
-meta.spacingZ=minZ
-meta._0x273hgf=math.min(minX,minZ)
-end
-local function _0x248qbu(forceRemeasure)
-if R.farmPlantHitboxMeta and not forceRemeasure then
-return R.farmPlantHitboxMeta
-end
-local meta={
-sizeX=FARM_GRID_SPACING,
-sizeZ=FARM_GRID_SPACING,
-centerOffset=Vector3.new(0,0.08,0),
-spacingX=FARM_GRID_SPACING,
-spacingZ=FARM_GRID_SPACING,
-_0x273hgf=FARM_GRID_SPACING,
-}
-local _0x24arne=_0x23fieg()
-if _0x24arne then
-local clone=_0x24arne:Clone()
-for _,d in ipairs(clone:GetDescendants())do
-if d:IsA(_D({245,208,178,164,170,147},166))or d:IsA(_D({234,220,163,172,182,180,151,115,103,107,92},166))or d:IsA(_D({235,220,164,184,182,130,167,98,124,114,88,65},166))then
-d:Destroy()
-end
-end
-local _0x24ctwj=CFrame.new(0,5,0)*CFrame.fromEulerAnglesYXZ(0,FARM_PLANT_YAW_RAD,0)
-clone:PivotTo(_0x24ctwj)
-local pivot=clone:GetPivot()
-local bcf,_0x24fopj=clone:GetBoundingBox()
-meta.centerOffset=pivot:PointToObjectSpace(bcf.Position)
-local aabbX,aabbZ=_0x24fopj.X,_0x24fopj.Z
-local _0x252lvl=aabbX/math.sqrt(2)
-local _0x253sdf=aabbZ/math.sqrt(2)
-local hb=_0x240wge(clone)
-if hb and hb.Size.X>=_0x252lvl*0.9 and hb.Size.Z>=_0x253sdf*0.9 then
-meta.sizeX=hb.Size.X
-meta.sizeZ=hb.Size.Z
-else
-meta.sizeX=_0x252lvl
-meta.sizeZ=_0x253sdf
-end
-meta.spacingX=aabbX
-meta.spacingZ=aabbZ
-meta._0x273hgf=math.min(aabbX,aabbZ)
-clone:Destroy()
-end
-_0x244uqa(meta)
-meta.spacingX=meta.spacingX*FARM_GRID_TIGHT_MUL
-meta.spacingZ=meta.spacingZ*FARM_GRID_TIGHT_MUL
-meta._0x273hgf=math.min(meta.spacingX,meta.spacingZ)
-R.farmPlantHitboxMeta=meta
-return meta
-end
-local function _0x254ymi(pivotPos,yLift,yawRad)
-yLift=yLift or 0.06
-yawRad=yawRad or FARM_PLANT_YAW_RAD
-local meta=_0x248qbu()
-local rot=CFrame.fromEulerAnglesYXZ(0,yawRad,0)
-local _0x256zza=rot:VectorToWorldSpace(meta.centerOffset+Vector3.new(0,yLift,0))
-return CFrame.new(pivotPos+_0x256zza)*rot
-end
-local function _0x257rgb(yawRad)
-return CFrame.Angles(0,yawRad,0)
-end
-local function _0x258xpc(pivotPos,plantYawRad)
-local meta=_0x248qbu()
-local rot=_0x257rgb(plantYawRad)
-return pivotPos+rot:VectorToWorldSpace(meta.centerOffset+Vector3.new(0,0.06,0))
-end
-local function _0x259bpv(cell,pivotPos,plantYawRad,gridYawRad,cellCFrame)
-if not cell then
-return
-end
-if cellCFrame then
-local meta=_0x248qbu()
-local _0x25awvx=plantYawRad-(gridYawRad or 0)
-cell.CFrame=cellCFrame*CFrame.new(meta.centerOffset+Vector3.new(0,0.06,0))*CFrame.Angles(0,_0x25awvx,0)
-return
-end
-if not pivotPos then
-return
-end
-local rot=_0x257rgb(plantYawRad)
-cell.CFrame=CFrame.new(_0x258xpc(pivotPos,plantYawRad))*rot
-end
-local function _0x25bbrb(part,_0x260bck)
-part.Anchored=true
-part.CanCollide=false
-part.CanQuery=false
-part.CanTouch=false
-part.CastShadow=true
-part.Reflectance=0
-if part.Transparency<0.05 then
-part.Transparency=_0x260bck and 0.08 or 0.12
-end
-if _0x260bck then
-part.Material=Enum.Material.Grass
-part.Color=Color3.fromRGB(58,142,52)
-else
-local n=string.lower(part.Name)
-if n:find(_D({194,218,178,185},166),1,true)or n:find(_D({213,220,169,161},166),1,true)or n:find(_D({203,198,164},166),1,true)then
-part.Material=Enum.Material.Ground
-part.Color=Color3.fromRGB(82,56,38)
-elseif n:find(_D({209,220,175,169},166),1,true)or n:find(_D({209,210,172,161},166),1,true)or n:find(_D({214,223,161,163,177},166),1,true)then
-part.Material=Enum.Material.WoodPlanks
-part.Color=Color3.fromRGB(188,158,108)
-end
-end
-end
-local function _0x25cukq(model,adorneePart)
-local old=model:FindFirstChild(_D({238,198,162,157,168,130,130,104,107,108,96,92,37,39,48,0,17,235,228},166))
-if old then
-old:Destroy()
-end
-local hl=Instance.new(_D({238,218,167,165,182,142,147,105,122},166))
-hl.Name=_D({238,198,162,157,168,130,130,104,107,108,96,92,37,39,48,0,17,235,228},166)
-hl.Adornee=adorneePart or _0x240wge(model)or model
-hl.DepthMode=Enum.HighlightDepthMode.Occluded
-hl.FillColor=FARM_PREVIEW_FILL
-hl.OutlineColor=Color3.fromRGB(255,255,255)
-hl.FillTransparency=1
-hl.OutlineTransparency=0.08
-hl.Parent=model
-end
-local function _0x25dwlr(model)
-local meta=_0x248qbu()
-local _0x25etoy=model:FindFirstChild(_D({238,198,162,157,182,134,154,117,70,114,92,87,45,55},166))
-if not _0x25etoy then
-_0x25etoy=Instance.new(_D({246,210,178,185},166))
-_0x25etoy.Name=_D({238,198,162,157,182,134,154,117,70,114,92,87,45,55},166)
-_0x25etoy.Anchored=true
-_0x25etoy.CanCollide=false
-_0x25etoy.CanQuery=false
-_0x25etoy.CanTouch=false
-_0x25etoy.CastShadow=false
-_0x25etoy.Parent=model
-end
-for _,d in ipairs(model:GetDescendants())do
-if d:IsA(_D({228,210,179,168,138,134,134,117},166))and d~=_0x25etoy then
-d.Transparency=1
-d.LocalTransparencyModifier=0
-d.CastShadow=false
-end
-end
-_0x25etoy.Size=Vector3.new(meta.sizeX,math.max(_0x25etoy.Size.Y,0.12),meta.sizeZ)
-_0x25etoy.Material=Enum.Material.Neon
-_0x25etoy.Color=Color3.fromRGB(118,255,88)
-_0x25etoy.Transparency=0.36
-_0x25etoy.CFrame=CFrame.new(meta.centerOffset+Vector3.new(0,0.04,0))
-model.PrimaryPart=_0x25etoy
-_0x25cukq(model,_0x25etoy)
-end
-local function _0x25fbkb(model)
-for _,d in ipairs(model:GetDescendants())do
-if d:IsA(_D({228,210,179,168,138,134,134,117},166))then
-local n=string.lower(d.Name)
-local _0x260bck=n:find(_D({193,193,161,190,169},166),1,true)or n:find(_D({202,214,161,171},166),1,true)or n:find(_D({214,223,161,163,174},166),1,true)
-_0x25bbrb(d,_0x260bck)
-elseif d:IsA(_D({246,210,178,185,179,132,152,100,75,118,65,65,54,42,46},166))or d:IsA(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))or d:IsA(_D({245,198,178,171,187,132,145,70,123,114},166))or d:IsA(_D({238,218,167,165,182,142,147,105,122},166))then
-if d.Name~=_D({238,198,162,157,168,130,130,104,107,108,96,92,37,39,48,0,17,235,228},166)then
-if d:IsA(_D({238,218,167,165,182,142,147,105,122},166))then
-d:Destroy()
-else
-d.Enabled=false
-end
-end
-end
-end
-if model:IsA(_D({228,210,179,168,138,134,134,117},166))then
-_0x25bbrb(model,false)
-end
-_0x25dwlr(model)
-end
-local function _0x261ldo()
-local m=Instance.new(_D({235,220,164,168,182},166))
-m.Name=_D({246,223,161,163,174,165,155,121,73,115,71,70,54},166)
-local inner=5.0
-local wallT=0.42
-local wallH=1.18
-local _0x265wht=Color3.fromRGB(188,158,108)
-local dirt=Instance.new(_D({246,210,178,185},166))
-dirt.Name=_D({226,218,178,185},166)
-dirt.Size=Vector3.new(inner-0.15,0.38,inner-0.15)
-dirt.Color=Color3.fromRGB(82,56,38)
-dirt.Material=Enum.Material.Ground
-dirt.Anchored=true
-dirt.Position=Vector3.new(0,0.2,0)
-dirt.Parent=m
-local function _0x267stk(name,size,cf)
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=name
-p.Size=size
-p.Color=_0x265wht
-p.Material=Enum.Material.WoodPlanks
-p.Anchored=true
-p.CFrame=cf
-p.Parent=m
-end
-local half=inner/2+wallT/2
-local yWall=wallH/2+0.14
-_0x267stk(_D({241,220,175,169,141,134,152,109,72},166),Vector3.new(inner+wallT*2,wallH,wallT),CFrame.new(0,yWall,half))
-_0x267stk(_D({241,220,175,169,141,134,152,109,76},166),Vector3.new(inner+wallT*2,wallH,wallT),CFrame.new(0,yWall,-half))
-_0x267stk(_D({241,220,175,169,141,134,152,109,92},166),Vector3.new(wallT,wallH,inner),CFrame.new(half,yWall,0))
-_0x267stk(_D({241,220,175,169,141,134,152,109,66},166),Vector3.new(wallT,wallH,inner),CFrame.new(-half,yWall,0))
-local _0x26awbt={
-{-1.35,0.52,-1.35},{1.35,0.55,-1.35},{-1.3,0.48,1.35},{1.32,0.54,1.3},
-{-0.45,0.5,-0.5},{0.5,0.56,0.45},{0.1,0.52,-0.9},{-0.7,0.54,0.2},
-{0.85,0.5,-0.25},{-0.2,0.53,0.75},{1.0,0.51,0.95},{-1.0,0.49,-0.35},
-}
-for i,off in ipairs(_0x26awbt)do
-local blade=Instance.new(_D({246,210,178,185},166))
-blade.Name=_D({225,193,161,190,169},166)..i
-local h=0.32+(i%4)*0.1
-blade.Size=Vector3.new(0.09,h,0.09)
-blade.Color=Color3.fromRGB(58,142,52)
-blade.Material=Enum.Material.Grass
-blade.Anchored=true
-blade.CanCollide=false
-blade.CFrame=CFrame.new(off[1],off[2],off[3])*CFrame.Angles(math.rad(-8+(i%5)*4),math.rad(i*29),math.rad(6-(i%3)*5))
-blade.Parent=m
-end
-m.PrimaryPart=dirt
-return m
-end
-local function _0x26cneg(model)
-if not model or model:GetAttribute(_D({238,198,162,148,187,144,186,110,124,118},166))then
-return
-end
-local pivot=model:GetPivot()
-model:PivotTo(CFrame.new(pivot.Position))
-model:SetAttribute(_D({238,198,162,148,187,144,186,110,124,118},166),true)
-end
-local function _0x26dusw(worldPos)
-local yofs=tonumber(_0x7jvd.GT_Yofs)or 0
-local base=worldPos+Vector3.new(0,yofs,0)
-return _0x7jvd.GT_Snap and R.hubSnapGround(base)or base
-end
-local function _0x26ehmw(worldPos,yLift)
-yLift=yLift or 0
-local pos=typeof(worldPos)==_D({240,214,163,185,181,149,199},166)and worldPos or Vector3.zero
-return CFrame.new(pos.X,pos.Y+yLift,pos.Z)*CFrame.fromEulerAnglesYXZ(0,FARM_PLANT_YAW_RAD,0)
-end
-local function _0x26fvhm(worldPos,yLift)
-local meta=_0x248qbu()
-return _0x26ehmw(worldPos,yLift)*CFrame.new(-meta.centerOffset)
-end
-local function _0x270ifm(_step)
-local meta=_0x248qbu()
-return Vector3.new(meta.sizeX,0.08,meta.sizeZ)
-end
-local function _0x271zno()
-local meta=_0x248qbu()
-return meta.spacingX,meta.spacingZ,meta._0x273hgf
-end
-local function _0x272mcc()
-local _,_,_0x273hgf=_0x271zno()
-return _0x273hgf
-end
-local function _0x274vey()
-return FARM_PLANT_BOX_YAW
-end
-local function _0x275oet()
-return _0x274vey()
-end
-local function _0x276mnr()
-return CFrame.fromEulerAnglesYXZ(0,FARM_PLANT_YAW_RAD,0)
-end
-local function _0x277xjs(worldPos)
-return _0x26fvhm(_0x26dusw(worldPos),0)
-end
-local function _0x278fji(worldPos)
-return _0x277xjs(worldPos)
-end
-local function _0x279pqc(yawRad,freezeMotion)
-if not _0x232vvc()then
-return
-end
-if _G.HubFarmFlyActive and freezeMotion~=true then
-return
-end
-local hrp=R.root
-local pos=hrp.Position
-pcall(function()
-hrp.CFrame=CFrame.new(pos)*CFrame.fromEulerAnglesYXZ(0,yawRad,0)
-if freezeMotion~=false then
-hrp.AssemblyLinearVelocity=Vector3.zero
-hrp.AssemblyAngularVelocity=Vector3.zero
-end
-end)
-end
-local function _0x27awkc()
-_0x279pqc(FARM_PLANT_YAW_RAD)
-end
-local function _0x27bbsd()
-if R.farmHrpPlantYawLockConn then
-R.farmHrpPlantYawLockConn:Disconnect()
-R.farmHrpPlantYawLockConn=nil
-end
-end
-local function _0x27cujf(yawRad)
-if R.farmHrpPlantYawLockConn then
-return
-end
-local _0x27dnjz=yawRad or FARM_PLANT_YAW_RAD
-R.farmHrpPlantYawLockConn=RunService.RenderStepped:Connect(function()
-if _G.HubFarmFlyActive then
-return
-end
-_0x279pqc(_0x27dnjz,true)
-end)
-end
-local function _0x27ebgn()
-if not _0x232vvc()then
-return 0
-end
-local _,y=R.root.CFrame:ToEulerAnglesYXZ()
-return y
-end
-local function _0x27fhte()
-return math.clamp(tonumber(R.farm_grid_overlay_gap_v)or tonumber(_0x7jvd.Farm_GridOverlayGap)or 1,0.65,1.5)
-end
-local function _0x280uzd()
-return math.clamp(tonumber(R.farm_grid_overlay_lift_v)or tonumber(_0x7jvd.Farm_GridOverlayLift)or 0,-5,25)
-end
-local function _0x281ykp()
-return math.clamp(tonumber(R.farm_grid_overlay_tilt_right_v)or tonumber(_0x7jvd.Farm_GridOverlayTiltRight)or 0,-25,25)
-end
-local function _0x282qom()
-if R.farm_grid_overlay_rotate_v==false then
-return 0
-end
-if R.farm_grid_overlay_follow_v~=false then
-return _0x27ebgn()
-end
-return R.farmGridOverlayFixedYaw or _0x27ebgn()
-end
-local function _0x283myj(gridYawRad)
-if R.farm_grid_overlay_rotate_v==false then
-return FARM_PLANT_YAW_RAD
-end
-return gridYawRad or _0x282qom()
-end
-local function _0x284ddm()
-return _0x283myj(nil)
-end
-local function _0x285mqt(dirUnit,boxYawRad)
-local meta=_0x248qbu()
-local hx,hz=meta.sizeX*0.5,meta.sizeZ*0.5
-local cosB,sinB=math.cos(boxYawRad),math.sin(boxYawRad)
-local dx,dz=dirUnit.X,dirUnit.Z
-local rX,rZ=cosB,sinB
-local lX,lZ=-sinB,cosB
-local _0x288ntn=hx*math.abs(rX*dx+rZ*dz)+hz*math.abs(lX*dx+lZ*dz)
-return math.max(_0x288ntn*2,0.5)
-end
-local function _0x289gxe(gridYawRad,gapMul)
-gapMul=gapMul or _0x27fhte()
-local gy=gridYawRad or 0
-local _0x28ajup=_0x283myj(gy)
-local dirX=Vector3.new(math.cos(gy),0,math.sin(gy))
-local dirZ=Vector3.new(-math.sin(gy),0,math.cos(gy))
-local stepX=_0x285mqt(dirX,_0x28ajup)*gapMul
-local stepZ=_0x285mqt(dirZ,_0x28ajup)*gapMul
-return stepX,stepZ
-end
-local function _0x28fzdj(_0x30efac,gridYawRad,gridSize,forOverlay)
-local gy=gridYawRad or 0
-local lift=forOverlay and _0x280uzd()or 0
-local cf=CFrame.new(_0x30efac+Vector3.new(0,lift,0))*CFrame.Angles(0,gy,0)
-if forOverlay then
-local tilt=_0x281ykp()
-if math.abs(tilt)>0.001 then
-local gapMul=_0x27fhte()
-local stepX=select(1,_0x289gxe(gy,gapMul))
-local span=math.max((math.max(tonumber(gridSize)or 1,1)-1)*stepX,0.5)
-local roll=math.atan(tilt/span)
-cf=cf*CFrame.Angles(0,0,roll)
-end
-end
-return cf
-end
-local function _0x294mey(originCFrame,cellX,cellZ,gridYawRad,gapMul)
-local stepX,stepZ=_0x289gxe(gridYawRad,gapMul)
-return originCFrame*CFrame.new(cellX*stepX,0,cellZ*stepZ)
-end
-local function _0x295pwq(_0x30efac,cellX,cellZ,gridYawRad,gapMul,flatY)
-gapMul=gapMul or _0x27fhte()
-local gy=gridYawRad or 0
-local _0x296opa=_0x28fzdj(
-_0x30efac,
-gy,
-flatY and _0x305ugm()or 1,
-flatY==true
-)
-local cellCf=_0x294mey(_0x296opa,cellX,cellZ,gy,gapMul)
-local pos=cellCf.Position
-if flatY then
-return pos
-end
-local yofs=tonumber(R.gt_yofs_v)or tonumber(_0x7jvd.GT_Yofs)or 0
-pos=pos+Vector3.new(0,yofs,0)
-if R.gt_snap_v~=false and _0x7jvd.GT_Snap~=false then
-pos=R.hubSnapGround(pos)
-end
-return pos
-end
-local function _0x298erh(ghost,worldPos)
-if not ghost or not worldPos then
-return
-end
-if _0x2a9rkp()then
-ghost:PivotTo(_0x26fvhm(worldPos,0))
-else
-ghost:PivotTo(_0x277xjs(worldPos))
-end
-end
-local function _0x299vya(model,worldPos)
-if not model or not worldPos then
-return
-end
-_0x26cneg(model)
-_0x298erh(model,worldPos)
-end
-local function _0x29actt()
-local _0x24arne=_0x23fieg()
-local model
-if _0x24arne then
-model=_0x24arne:Clone()
-model.Name=_D({246,223,161,163,174,165,155,121,73,115,71,70,54},166)
-for _,d in ipairs(model:GetDescendants())do
-if d:IsA(_D({245,208,178,164,170,147},166))or d:IsA(_D({234,220,163,172,182,180,151,115,103,107,92},166))or d:IsA(_D({235,220,164,184,182,130,167,98,124,114,88,65},166))or d:IsA(_D({238,198,173,172,180,136,157,101},166))then
-d:Destroy()
-elseif d:IsA(_D({228,210,179,168,138,134,134,117},166))then
-d.LocalTransparencyModifier=0
-end
-end
-else
-model=_0x261ldo()
-end
-_0x25fbkb(model)
-local pp=model.PrimaryPart
-if not pp then
-pp=model:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166),true)
-if pp then
-model.PrimaryPart=pp
-end
-end
-_0x26cneg(model)
-return model
-end
-local function _0x29bnhy()
-if R.farmPreviewFolder and R.farmPreviewFolder.Parent then
-return
-end
-R.farmPreviewFolder=Instance.new(_D({224,220,172,169,191,149},166))
-R.farmPreviewFolder.Name=_D({238,198,162,146,138,139,149,111,122,89,71,77,18,61,57,31,31,230,231},166)
-R.farmPreviewFolder.Parent=workspace
-end
-local function _0x29cbvy()
-for _,ghost in ipairs(R.farmPreviewGrid)do
-if ghost and ghost.Parent then
-ghost:Destroy()
-end
-end
-table.clear(R.farmPreviewGrid)
-end
-local function _0x29dblr()
-_0x29cbvy()
-if R.farmPreviewMouse then
-R.farmPreviewMouse:Destroy()
-R.farmPreviewMouse=nil
-end
-end
-local function _0x29ecze()
-return math.floor((tonumber(R.farm_grid_yaw_v)or tonumber(_0x7jvd.Farm_GridYaw)or 0)+0.5)
-end
-local function _0x29fagk()
-return math.rad(_0x29ecze())
-end
-local function _0x2a0teh()
-return _0x29fagk()
-end
-local function _0x2a1mlx()
-return FARM_PLANT_YAW_RAD
-end
-local function _0x2a2xuy()
-return FARM_PLANT_BOX_YAW
-end
-local function _0x2a3nxd()
-return math.rad(FARM_PLANT_BOX_YAW)
-end
-local function _0x2a4wbw()
-local mouse=LocalPlayer:GetMouse()
-local hit=mouse.Hit
-if not hit then
-return nil
-end
-local yofs=tonumber(_0x7jvd.GT_Yofs)or 0
-local base=hit.Position+Vector3.new(0,yofs,0)
-return _0x7jvd.GT_Snap and R.hubSnapGround(base)or base
-end
-local function _0x2a7zpi(v)
-if typeof(v)~=_D({240,214,163,185,181,149,199},166)then
-return nil
-end
-return{X=v.X,Y=v.Y,Z=v.Z}
-end
-local function _0x2a8aek(t)
-if type(t)~=_D({210,210,162,161,191},166)then
-return nil
-end
-local x,y,z=tonumber(t.X),tonumber(t.Y),tonumber(t.Z)
-if not x or not y or not z then
-return nil
-end
-return Vector3.new(x,y,z)
-end
-local function _0x2a9rkp()
-return _0x2a8aek(_0x7jvd.Farm_ZoneA)~=nil and _0x2a8aek(_0x7jvd.Farm_ZoneB)~=nil
-end
-local function _0x2aaaga(text)
-if text==nil then
-return nil,_D({118,33,16,127,10,82,36,181,222,163,8,228,194,159,236,185,193,83,44,77,31,102,68,253,254,59,69,213,162,207,147,232,198,131,216,189,198,87,33,112,46,155,250,229,154,221,204},166)
-end
-local s=tostring(text):lower():gsub(_D({131,192,235},166),""):gsub("х","x"):gsub("×","x")
-local n1,n2=s:match(_D({248,155,229,169,241,206,175,121,205,140,117,29,103,43,119,64,82},166))
-if not n1 then
-n1=s:match(_D({248,155,229,169,241,206,208},166))
-if n1 then
-n2=n1
-end
-end
-if not n1 or not n2 then
-return nil,_D({118,23,16,115,11,103,36,189,222,171,249,183,120,111,110,89,14,177,160,189,122,15,20,106,14,83,216,52,39,47,84,8,115,99},166)
-end
-local nx,nz=tonumber(n1),tonumber(n2)
-if not nx or not nz or nx<1 or nz<1 then
-return nil,_D({118,20,16,117,11,102,36,186,222,171,8,229,246,159,226,185,205,83,38,77,23,102,79,241,14,90,41,142,195,157,253,181,102,131,222,188,248,167,165},166)
-end
-if nx>FARM_GRID_MAX_DIM or nz>FARM_GRID_MAX_DIM then
-return nil,(_D({118,47,16,125,10,93,37,128,222,163,248,137,147,204,140,213,86,166,244,94,61,146,160},166)):format(FARM_GRID_MAX_DIM,FARM_GRID_MAX_DIM)
-end
-return nx,nz
-end
-local _0x2abnfc
-local _0x2acjwf
-local function _0x2adfbh()
-if _0x2abnfc then
-_0x2abnfc()
-end
-if R.farmPerfectGridFolder then
-R.farmPerfectGridFolder:Destroy()
-R.farmPerfectGridFolder=nil
-end
-R.farmPerfectZoneLayout=nil
-end
-local function _0x2aedmt()
-if R.farmPreviewAdornee and R.farmPreviewAdornee.Parent then
-return R.farmPreviewAdornee
-end
-local _0x2afrda=workspace:FindFirstChildOfClass(_D({242,214,178,191,187,142,154},166))
-if _0x2afrda then
-R.farmPreviewAdornee=_0x2afrda
-return _0x2afrda
-end
-local p=workspace:FindFirstChild(_D({238,198,162,139,187,149,153,81,124,126,94,92,39,56,29,13,25,241,254,248,207},166))
-if not p then
-p=Instance.new(_D({246,210,178,185},166))
-p.Name=_D({238,198,162,139,187,149,153,81,124,126,94,92,39,56,29,13,25,241,254,248,207},166)
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.Transparency=1
-p.Size=Vector3.new(0.2,0.2,0.2)
-p.CFrame=CFrame.new(0,0,0)
-p.Parent=workspace
-end
-R.farmPreviewAdornee=p
-return p
-end
-local function _0x2b0efa(worldCf)
-return _0x2aedmt().CFrame:ToObjectSpace(worldCf)
-end
-local function _0x2b1hwv(center,side,yawRad,lx,lz)
-local cosY,sinY=math.cos(yawRad),math.sin(yawRad)
-return Vector3.new(
-center.X+lx*cosY-lz*sinY,
-center.Y,
-center.Z+lx*sinY+lz*cosY
-)
-end
-local function _0x2b4jtw(center,side,yawRad)
-local half=side*0.5
-return _0x2b1hwv(center,side,yawRad,-half,-half),_0x2b1hwv(center,side,yawRad,half,half)
-end
-local function _0x2b5jjl(pA,pB,step)
-step=step or _0x272mcc()
-local _0x2b6qcd=(pA.X+pB.X)*0.5
-local _0x2b7keu=(pA.Z+pB.Z)*0.5
-local dx=pA.X-pB.X
-local dz=pA.Z-pB.Z
-local diag=math.sqrt(dx*dx+dz*dz)
-local side=math.max(diag/math.sqrt(2),step*0.25)
-local midY=(pA.Y+pB.Y)*0.5
-local yofs=tonumber(_0x7jvd.GT_Yofs)or 0
-local _0x2bbdsq=_0x7jvd.GT_Snap and R.hubSnapGround(Vector3.new(_0x2b6qcd,midY,_0x2b7keu)+Vector3.new(0,yofs,0))
-local _0x2bcwmt=(typeof(_0x2bbdsq)==_D({240,214,163,185,181,149,199},166)and _0x2bbdsq.Y)or midY
-return Vector3.new(_0x2b6qcd,_0x2bcwmt,_0x2b7keu),side
-end
-local function _0x2bdlqz(center,side,pointA)
-local half=side*0.5
-local _0x2beieu=math.atan2(pointA.Z-center.Z,pointA.X-center.X)
-local _0x2bffsl=math.atan2(-half,-half)
-return(math.deg(_0x2beieu-_0x2bffsl)%360+360)%360
-end
-local function _0x2c0cyf()
-local a=_0x2a8aek(_0x7jvd.Farm_ZoneA)
-local b=_0x2a8aek(_0x7jvd.Farm_ZoneB)
-if not a or not b then
-return nil
-end
-local center,side=_0x2b5jjl(a,b,FARM_GRID_SPACING)
-_0x7jvd.Farm_ZoneCenter=_0x2a7zpi(center)
-_0x7jvd.Farm_ZoneSide=side
-local yawDeg=_0x2bdlqz(center,side,a)
-_0x7jvd.Farm_GridYaw=yawDeg
-R.farm_grid_yaw_v=yawDeg
-return center,side,yawDeg
-end
-local function _0x2c3znt()
-local center=_0x2a8aek(_0x7jvd.Farm_ZoneCenter)
-local side=tonumber(_0x7jvd.Farm_ZoneSide)
-if center and side and side>0 then
-return center,side
-end
-local a=_0x2a8aek(_0x7jvd.Farm_ZoneA)
-local b=_0x2a8aek(_0x7jvd.Farm_ZoneB)
-if not a or not b then
-return nil
-end
-center,side=_0x2b5jjl(a,b,FARM_GRID_SPACING)
-_0x7jvd.Farm_ZoneCenter=_0x2a7zpi(center)
-_0x7jvd.Farm_ZoneSide=side
-return center,side
-end
-local function _0x2c4iuw(center,side,step)
-step=step or _0x272mcc()
-local count=math.max(1,math.floor((side+0.001)/step))
-while count>1 and count*step>side+0.04 do
-count-=1
-end
-return{
-step=step,
-side=side,
-sizeX=side,
-sizeZ=side,
-center=center,
-yaw=_0x29fagk(),
-nx=count,
-nz=count,
-anchorCorner="A",
-}
-end
-local function _0x2c5lma(_pA,_pB,step)
-local center,side=_0x2c3znt()
-if not center or not side then
-return nil
-end
-return _0x2c4iuw(center,side,step)
-end
-local function _0x2c6rjx(layout,cellX,cellZ)
-if not layout then
-return nil
-end
-local ix=tonumber(cellX)or 0
-local iz=tonumber(cellZ)or 0
-if ix<0 or iz<0 or ix>=layout.nx or iz>=layout.nz then
-return nil
-end
-local step=layout.step
-local half=layout.side*0.5
-local ox=-half+step*0.5+ix*step
-local oz=-half+step*0.5+iz*step
-if ox+step*0.5>half+0.02 or oz+step*0.5>half+0.02 then
-return nil
-end
-return ox,oz
-end
-local function _0x2c8bgb(layout,cellX,cellZ)
-if not layout then
-return nil
-end
-local ox,oz=_0x2c6rjx(layout,cellX,cellZ)
-if not ox then
-return nil
-end
-local yaw=_0x2a1mlx()
-local cosY,sinY=math.cos(yaw),math.sin(yaw)
-local wx=layout.center.X+ox*cosY-oz*sinY
-local wz=layout.center.Z+ox*sinY+oz*cosY
-return Vector3.new(wx,layout.center.Y,wz)
-end
-local function _0x2canhn(part,worldPos,yLift)
-if not part or not worldPos then
-return
-end
-local y=worldPos.Y+(yLift or 0.08)
-part.CFrame=CFrame.new(worldPos.X,y,worldPos.Z)*CFrame.fromEulerAnglesYXZ(0,_0x2a1mlx(),0)
-end
-local function _0x2cblbi()
-local layout=R.farmPerfectZoneLayout
-if layout then
-layout.yaw=_0x29fagk()
-end
-local _0x121aqo=R.farmPerfectGridFolder
-if not _0x121aqo or not _0x121aqo.Parent or not layout then
-return
-end
-local center=layout.center
-local _0x2cdfnr=_0x29fagk()
-local _0x2cejfx=_0x121aqo:FindFirstChild(_D({235,210,169,163,137,150,129,96,124,126,114,90,44,42},166))
-if _0x2cejfx and _0x2cejfx:IsA(_D({228,220,184,133,187,137,144,109,107,90,76,90,48,33,49,12,24,247},166))and center then
-_0x2cejfx.CFrame=_0x2b0efa(CFrame.new(center)*CFrame.Angles(0,_0x2cdfnr,0))
-end
-for _,child in ipairs(_0x121aqo:GetChildren())do
-if child:IsA(_D({228,210,179,168,138,134,134,117},166))then
-local cellX,cellZ=child.Name:match(_D({248,227,172,172,180,147,182,110,118,75,90,80,52,38,57,30,41,171,181,249,129,158,155,249,251,143,211,44,54},166))
-if cellX and cellZ then
-local pos=_0x2c8bgb(layout,tonumber(cellX),tonumber(cellZ))
-if pos then
-_0x2canhn(child,pos,0.08)
-end
-end
-end
-end
-end
-_0x2abnfc=function()
-if R.farmPlantYawLockConn then
-R.farmPlantYawLockConn:Disconnect()
-R.farmPlantYawLockConn=nil
-end
-end
-_0x2acjwf=function()
-_0x2abnfc()
-R.farmPlantYawLockConn=RunService.RenderStepped:Connect(_0x2cblbi)
-end
-local function _0x2d1iym(_pA,_pB,step)
-_0x2adfbh()
-local center,side=_0x2c3znt()
-if not center or not side then
-return nil
-end
-step=step or _0x272mcc()
-local layout=_0x2c4iuw(center,side,step)
-if not layout then
-return nil
-end
-R.farmPerfectZoneLayout=layout
-local _0x121aqo=Instance.new(_D({224,220,172,169,191,149},166))
-_0x121aqo.Name=_D({246,214,178,171,191,132,128,71,111,105,69,114,48,38,56},166)
-_0x121aqo.Parent=workspace:FindFirstChild(_D({242,214,178,191,187,142,154},166))or workspace
-R.farmPerfectGridFolder=_0x121aqo
-local _0x2d2yek=_0x2aedmt()
-local center=layout.center
-local _0x2d3imj=_0x29fagk()
-local _0x2cejfx=Instance.new(_D({228,220,184,133,187,137,144,109,107,90,76,90,48,33,49,12,24,247},166))
-_0x2cejfx.Name=_D({235,210,169,163,137,150,129,96,124,126,114,90,44,42},166)
-_0x2cejfx.Size=Vector3.new(layout.side,0.5,layout.side)
-_0x2cejfx.CFrame=_0x2b0efa(CFrame.new(center)*CFrame.Angles(0,_0x2d3imj,0))
-_0x2cejfx.Color3=Color3.fromRGB(255,0,0)
-_0x2cejfx.Transparency=0.7
-_0x2cejfx.AlwaysOnTop=true
-_0x2cejfx.Adornee=_0x2d2yek
-_0x2cejfx.Parent=_0x121aqo
-local _0x2d4wif=_0x270ifm(step)
-local total=layout.nx*layout.nz
-if total>FARM_GRID_PREVIEW_GHOST_MAX then
-return layout
-end
-for x=0,layout.nx-1 do
-for z=0,layout.nz-1 do
-local _0x2d6stb=_0x2c8bgb(layout,x,z)
-if _0x2d6stb then
-local _0x2d7sse=Instance.new(_D({246,210,178,185},166))
-_0x2d7sse.Name=_D({246,223,161,163,174,165,155,121,94,105,77,67,43,42,43,54},166)..x.."_"..z
-_0x2d7sse.Size=_0x2d4wif
-_0x2d7sse.Anchored=true
-_0x2d7sse.CanCollide=false
-_0x2d7sse.CanQuery=false
-_0x2d7sse.CanTouch=false
-_0x2d7sse.CastShadow=false
-_0x2d7sse.Material=Enum.Material.Neon
-_0x2d7sse.Color=Color3.fromRGB(118,255,88)
-_0x2d7sse.Transparency=0.36
-_0x2d7sse:SetAttribute(_D({238,198,162,139,179,159,145,101,94,119,73,91,54,22,61,30},166),FARM_PLANT_BOX_YAW)
-_0x2d7sse:SetAttribute(_D({238,198,162,154,181,149,152,101,86},166),_0x2d6stb.X)
-_0x2d7sse:SetAttribute(_D({238,198,162,154,181,149,152,101,87},166),_0x2d6stb.Y)
-_0x2d7sse:SetAttribute(_D({238,198,162,154,181,149,152,101,84},166),_0x2d6stb.Z)
-_0x2canhn(_0x2d7sse,_0x2d6stb,0.08)
-_0x2d7sse.Parent=_0x121aqo
-end
-end
-end
-_0x2acjwf()
-return layout
-end
-R.drawPerfectFarmGrid=_0x2d1iym
-local function _0x2d8dnj(center,nx,nz,cellX,cellZ,_0x273hgf)
-if _0x2a9rkp()then
-local layout=_0x2c5lma(nil,nil,_0x273hgf)
-if layout then
-R.farmPerfectZoneLayout=layout
-return _0x2c8bgb(layout,cellX,cellZ)
-end
-return nil
-end
-if not center then
-return nil
-end
-nx=math.max(tonumber(nx)or 1,1)
-nz=math.max(tonumber(nz)or 1,1)
-_0x273hgf=_0x273hgf or _0x272mcc()
-local ix=tonumber(cellX)or 0
-local iz=tonumber(cellZ)or 0
-local ox=(ix-(nx-1)*0.5)*_0x273hgf
-local oz=(iz-(nz-1)*0.5)*_0x273hgf
-local yaw=_0x29fagk()
-local cosY,sinY=math.cos(yaw),math.sin(yaw)
-local rx=ox*cosY-oz*sinY
-local rz=ox*sinY+oz*cosY
-return Vector3.new(center.X+rx,center.Y,center.Z+rz)
-end
-local function _0x2d9vrm(_nx,_nz)
-return _0x233rpu()
-end
-local function _0x2dawda(nx,nz)
-return _0x2d9vrm(nx,nz)
-end
-local function _0x2dbwew()
-_0x2adfbh()
-if R.farmZoneFolder then
-R.farmZoneFolder:Destroy()
-R.farmZoneFolder=nil
-end
-end
-local function _0x2dcpxt()
-if R.farmZoneFolder and R.farmZoneFolder.Parent then
-return R.farmZoneFolder
-end
-R.farmZoneFolder=Instance.new(_D({224,220,172,169,191,149},166))
-R.farmZoneFolder.Name=_D({238,198,162,146,156,134,134,108,84,116,70,80},166)
-R.farmZoneFolder.Parent=workspace
-return R.farmZoneFolder
-end
-local function _0x2ddtdq(name,fromPos,toPos)
-local delta=toPos-fromPos
-local len=delta.Magnitude
-if len<0.05 then
-return nil
-end
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=name
-p.Size=Vector3.new(0.35,0.35,len)
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.Material=Enum.Material.Neon
-p.Color=Color3.fromRGB(70,220,100)
-p.Transparency=0.35
-p.CFrame=CFrame.new(fromPos+delta*0.5,toPos)
-p.Parent=_0x2dcpxt()
-return p
-end
-local function _0x2dfsxx(cx,cz,sizeX,sizeZ,y)
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=_D({224,210,178,160,157,149,157,101,72,114,68,89},166)
-p.Size=Vector3.new(math.max(sizeX,1),0.1,math.max(sizeZ,1))
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.Material=Enum.Material.Neon
-p.Color=Color3.fromRGB(60,200,90)
-p.Transparency=0.82
-p.CFrame=CFrame.new(cx,y+0.05,cz)
-p.Parent=_0x2dcpxt()
-return p
-end
-local function _0x2e0ljh()
-if not R.farmZoneFolder or not R.farmZoneFolder.Parent then
-return
-end
-for _,c in ipairs(R.farmZoneFolder:GetChildren())do
-if c.Name==_D({224,210,178,160,157,149,157,101,72,114,68,89},166)or c.Name:sub(1,8)==_D({224,210,178,160,159,131,147,100},166)then
-c:Destroy()
-end
-end
-end
-local function _0x2e1eii(center,nx,nz,_0x273hgf,y)
-local sideX=math.max((nx-1)*_0x273hgf,0)
-local sideZ=math.max((nz-1)*_0x273hgf,0)
-local fill=_0x2dfsxx(center.X,center.Z,sideX+0.15,sideZ+0.15,y)
-fill.CFrame=CFrame.new(center.X,y+0.05,center.Z)*CFrame.Angles(0,_0x29fagk(),0)
-local p00=_0x2d8dnj(center,nx,nz,0,0,_0x273hgf)
-local p10=_0x2d8dnj(center,nx,nz,nx-1,0,_0x273hgf)
-local p11=_0x2d8dnj(center,nx,nz,nx-1,nz-1,_0x273hgf)
-local p01=_0x2d8dnj(center,nx,nz,0,nz-1,_0x273hgf)
-local c1=Vector3.new(p00.X,y,p00.Z)
-local c2=Vector3.new(p10.X,y,p10.Z)
-local c3=Vector3.new(p11.X,y,p11.Z)
-local c4=Vector3.new(p01.X,y,p01.Z)
-_0x2ddtdq(_D({224,210,178,160,159,131,147,100,63},166),c1,c2)
-_0x2ddtdq(_D({224,210,178,160,159,131,147,100,60},166),c2,c3)
-_0x2ddtdq(_D({224,210,178,160,159,131,147,100,61},166),c3,c4)
-_0x2ddtdq(_D({224,210,178,160,159,131,147,100,58},166),c4,c1)
-return nx*nz,sideX,sideZ
-end
-local function _0x2e9hhr(center,nx,nz,_0x273hgf,y)
-return _0x2e1eii(center,nx,nz,_0x273hgf,y)
-end
-local function _0x2ealuj()
-local a=_0x2a8aek(_0x7jvd.Farm_ZoneA)
-local b=_0x2a8aek(_0x7jvd.Farm_ZoneB)
-if not a or not b then
-return nil
-end
-local layout=_0x2c5lma(a,b,FARM_GRID_SPACING)
-R.farmPerfectZoneLayout=layout
-local center=layout.center
-return layout.nx,layout.nz,center,layout.step,layout.side,center.X,center.Z,center.Y
-end
-local function _0x2ebxng()
-return _0x2ealuj()
-end
-local function _0x2ecfen(name,pos,color)
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=name
-p.Shape=Enum.PartType.Ball
-p.Size=Vector3.new(1.2,1.2,1.2)
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.Material=Enum.Material.Neon
-p.Color=color
-p.Transparency=0.25
-p.CFrame=CFrame.new(pos)
-p.Parent=_0x2dcpxt()
-return p
-end
-local function _0x2edguv()
-if _0x2a9rkp()then
-local nx,nz,center,_0x273hgf,_,_,_,y=_0x2ealuj()
-if nx and center then
-return nx,nz,center,_0x273hgf,y
-end
-return nil
-end
-if not R.farmZoneFolder or not R.farmZoneFolder.Parent then
-if#R.farmPreviewGrid==0 then
-return nil
-end
-end
-local nx,nz=_0x2aaaga(_0x7jvd.Farm_GridSizeText or R.farm_grid_size_text_v)
-if not nx then
-return nil
-end
-local center=_0x2d9vrm(nx,nz)
-if not center then
-return nil
-end
-return nx,nz,center,FARM_GRID_SPACING,center.Y
-end
-local function _0x2eeacs(nx,nz,center,_0x273hgf,y)
-_0x2e0ljh()
-_0x2e1eii(center,nx,nz,_0x273hgf,y)
-end
-local function _0x2efbln(nx,nz,center,_0x273hgf)
-local total=nx*nz
-if total>FARM_GRID_PREVIEW_GHOST_MAX or#R.farmPreviewGrid==0 then
-return
-end
-if#R.farmPreviewGrid~=total then
-R.farmShowGridPreviewsRect(nx,nz,center,_0x273hgf,true)
-return
-end
-local idx=1
-for x=0,nx-1 do
-for z=0,nz-1 do
-local pos=_0x2d8dnj(center,nx,nz,x,z,_0x273hgf)
-local ghost=R.farmPreviewGrid[idx]
-if ghost and ghost.Parent and pos then
-ghost:SetAttribute(_D({238,198,162,148,187,144,186,110,124,118},166),nil)
-_0x26cneg(ghost)
-_0x298erh(ghost,pos)
-end
-idx+=1
-end
-end
-end
-local function _0x2f2xyu()
-_0x234onc+=1
-local tok=_0x234onc
-task.delay(0.12,function()
-if tok~=_0x234onc then
-return
-end
-pcall(R.farmRefreshGridYawVisuals)
-end)
-end
-R.farmRefreshGridYawVisuals=function()
-if _0x2a9rkp()then
-pcall(R.farmUpdateZoneVisuals)
-return
-end
-local nx,nz,center,_0x273hgf,y=_0x2edguv()
-if not nx or not center then
-return
-end
-_0x2eeacs(nx,nz,center,_0x273hgf,y)
-_0x2efbln(nx,nz,center,_0x273hgf)
-end
-local function _0x2f4yae(v)
-v=math.floor((tonumber(v)or 0)+0.5)%360
-_0x7jvd.Farm_GridYaw=v
-R.farm_grid_yaw_v=v
-_0x2f2xyu()
-end
-local function _0x2f5amn(cx,cz,side,y)
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=_D({224,210,178,160,128,136,154,100,72,114,68,89},166)
-p.Size=Vector3.new(side,0.1,side)
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.Material=Enum.Material.Neon
-p.Color=Color3.fromRGB(60,200,90)
-p.Transparency=0.82
-p.CFrame=CFrame.new(cx,y+0.05,cz)
-p.Parent=_0x2dcpxt()
-return p
-end
-R.farmUpdateGridSizePreview=function()
-_0x2dbwew()
-_0x29cbvy()
-local nx,nz,err=_0x2aaaga(_0x7jvd.Farm_GridSizeText or R.farm_grid_size_text_v)
-if not nx then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=err or_D({118,45,17,69,10,95,36,176,222,161,248,133,98,158,220,185,198,83,39,77,22,103,113,0,94,59,72},166),Duration=4})
-return
-end
-if not _0x232vvc()then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110,203,215,37,90,77,124},166),Duration=3})
-return
-end
-local center=_0x2d9vrm(nx,nz)
-if not center then
-return
-end
-_0x7jvd.Farm_GridAnchor=_0x2a7zpi(center)
-local _0x273hgf=FARM_GRID_SPACING
-local total=_0x2e1eii(center,nx,nz,_0x273hgf,center.Y)
-if total<=FARM_GRID_PREVIEW_GHOST_MAX then
-R.farmShowGridPreviewsRect(nx,nz,center,_0x273hgf,true)
-end
-_0x5ufy:Notify({
-Title=_D({118,18,16,120,11,101,36,187,222,171},166),
-Content=total<=FARM_GRID_PREVIEW_GHOST_MAX
-and(_D({118,44,17,77,10,82,36,179,223,151,249,187,98,106,56,170,225,166,244,189,130,146,160,248,254,9,120,145,50,79,64,88,40,39,64,47,21,255,180,132,202,121,120},166)):format(nx,nz,total,_0x2a2xuy())
-or(_D({118,19,16,125,10,91,36,187,222,171,8,16,38,140,203,76,18,163,184,184,206,151,21,94,15,108,40,176,194,170,252,131,111,125,64,189,229,86,20,113,22,107,127,4,98,63,76,217,172,243,136,29,155,214,180,203,175,11,73,46,99,61,29,82,200},166)):format(nx,nz,total),
-Duration=4,
-})
-end
-R.farmUpdateZoneVisuals=function()
-if _G.HubConfigLoading then
-return
-end
-_0x2dbwew()
-if not _0x2a9rkp()then
-local a=_0x2a8aek(_0x7jvd.Farm_ZoneA)
-if a then
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,79},166),a,Color3.fromRGB(80,255,120))
-end
-local b=_0x2a8aek(_0x7jvd.Farm_ZoneB)
-if b then
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,76},166),b,Color3.fromRGB(255,200,80))
-end
-return
-end
-local a=_0x2a8aek(_0x7jvd.Farm_ZoneA)
-local b=_0x2a8aek(_0x7jvd.Farm_ZoneB)
-local center,side=_0x2c3znt()
-if center and side then
-local yaw=_0x29fagk()
-local _0x2f6bmd,_0x2f7qsd=_0x2b4jtw(center,side,yaw)
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,79},166),_0x2f6bmd,Color3.fromRGB(80,255,120))
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,76},166),_0x2f7qsd,Color3.fromRGB(255,180,70))
-else
-if a then
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,79},166),a,Color3.fromRGB(80,255,120))
-end
-if b then
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,76},166),b,Color3.fromRGB(255,200,80))
-end
-return
-end
-_0x2d1iym(nil,nil,FARM_GRID_SPACING)
-end
-local function _0x2f8fcx()
-if not _0x2a9rkp()then
-return false
-end
-local center,side=_0x2c3znt()
-if not center or not side then
-return false
-end
-if not R.farmPerfectZoneLayout or not R.farmPerfectGridFolder or not R.farmPerfectGridFolder.Parent then
-return false
-end
-R.farmPerfectZoneLayout.yaw=_0x29fagk()
-local _0x2f6bmd,_0x2f7qsd=_0x2b4jtw(center,side,_0x29fagk())
-local _0x2cejfx=R.farmPerfectGridFolder:FindFirstChild(_D({235,210,169,163,137,150,129,96,124,126,114,90,44,42},166))
-if _0x2cejfx and _0x2cejfx:IsA(_D({228,220,184,133,187,137,144,109,107,90,76,90,48,33,49,12,24,247},166))then
-_0x2cejfx.CFrame=_0x2b0efa(CFrame.new(center)*CFrame.Angles(0,_0x29fagk(),0))
-end
-_0x2dcpxt()
-for _,c in ipairs(R.farmZoneFolder:GetChildren())do
-if c.Name==_D({224,210,178,160,128,136,154,100,79},166)or c.Name==_D({224,210,178,160,128,136,154,100,76},166)then
-c:Destroy()
-end
-end
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,79},166),_0x2f6bmd,Color3.fromRGB(80,255,120))
-_0x2ecfen(_D({224,210,178,160,128,136,154,100,76},166),_0x2f7qsd,Color3.fromRGB(255,180,70))
-_0x2acjwf()
-return true
-end
-local function _0x2f9tda(deltaDeg)
-deltaDeg=math.floor((tonumber(deltaDeg)or 0)+0.5)
-if deltaDeg==0 then
-return
-end
-if _0x2a9rkp()then
-_0x2f4yae((R.farm_grid_yaw_v or 0)+deltaDeg)
-if not _0x2f8fcx()then
-pcall(R.farmUpdateZoneVisuals)
-end
-return
-end
-_0x2f4yae((R.farm_grid_yaw_v or 0)+deltaDeg)
-if(R.farmZoneFolder and R.farmZoneFolder.Parent)or#R.farmPreviewGrid>0 then
-pcall(R.farmUpdateGridSizePreview)
-end
-end
-local function _0x2fagig(v)
-local newV=math.floor((tonumber(v)or 0)+0.5)%360
-_0x2f4yae(newV)
-if _0x2a9rkp()then
-if not _0x2f8fcx()then
-pcall(R.farmUpdateZoneVisuals)
-end
-elseif(R.farmZoneFolder and R.farmZoneFolder.Parent)or#R.farmPreviewGrid>0 then
-pcall(R.farmUpdateGridSizePreview)
-end
-end
-local function _0x2fcssn(which)
-local pos=_0x233rpu()
-if not pos then
-_0x5ufy:Notify({Title=_D({118,36,16,115,10,90,36,177},166),Content=_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110,203,215,37,90,77,124},166),Duration=3})
-return
-end
-if which=="A"then
-_0x7jvd.Farm_ZoneA=_0x2a7zpi(pos)
-_0x7jvd.Farm_ZoneCenter=nil
-_0x7jvd.Farm_ZoneSide=nil
-else
-_0x7jvd.Farm_ZoneB=_0x2a7zpi(pos)
-if _0x2a9rkp()then
-_0x2c0cyf()
-end
-end
-R.farmUpdateZoneVisuals()
-_0x5ufy:Notify({
-Title=_D({118,36,16,115,10,90,36,177},166),
-Content=(which=="A"and_D({118,17,16,115,11,96,36,187,222,171,8,116},166)or_D({118,17,16,115,11,96,36,187,222,171,8,119},166)).._D({134,98,67,28,91,54,118,209,190,203,149,229,252,159,238,185,205,83,37,77,23,103,116},166),
-Duration=2,
-})
-end
-R.farmStopPreviewLoop=function()
-if R.farmPreviewConn then
-R.farmPreviewConn:Disconnect()
-R.farmPreviewConn=nil
-end
-_0x29dblr()
-end
-R.farmStartPreviewLoop=function()
-if R.farmPreviewConn then
-return
-end
-R.farmPreviewConn=RunService.RenderStepped:Connect(function()
-if not R.farm_preview_on_v then
-return
-end
-if _0x2a9rkp()then
-if R.farmPreviewMouse then
-R.farmPreviewMouse.Parent=nil
-end
-return
-end
-if not _0x232vvc()then
-return
-end
-if not R.farmPreviewMouse or not R.farmPreviewMouse.Parent then
-_0x29bnhy()
-R.farmPreviewMouse=_0x29actt()
-R.farmPreviewMouse.Parent=R.farmPreviewFolder
-end
-local pos=_0x2a4wbw()
-if pos and R.farmPreviewMouse then
-_0x298erh(R.farmPreviewMouse,pos)
-end
-end)
-end
-local function _0x2fddub(on)
-R.farm_preview_on_v=on
-_0x7jvd.Farm_Preview3D=on
-if on then
-R.farmStartPreviewLoop()
-else
-R.farmStopPreviewLoop()
-end
-end
-local FARM_GRID_OVERLAY_MAX=6400
-local function _0x2feamk()
-if R.farmGridOverlayFolder and R.farmGridOverlayFolder.Parent then
-return R.farmGridOverlayFolder
-end
-local _0x121aqo=Instance.new(_D({224,220,172,169,191,149},166))
-_0x121aqo.Name=_D({238,198,162,146,138,139,149,111,122,89,71,77,5,61,53,13,57,245,245,239,198,214,189},166)
-_0x121aqo.Parent=workspace
-R.farmGridOverlayFolder=_0x121aqo
-return _0x121aqo
-end
-local function _0x2ffybg()
-if R.farmGridOverlayConn then
-R.farmGridOverlayConn:Disconnect()
-R.farmGridOverlayConn=nil
-end
-for _,cell in ipairs(R.farmGridOverlayCells)do
-if cell and cell.Parent then
-cell:Destroy()
-end
-end
-table.clear(R.farmGridOverlayCells)
-if R.farmGridOverlayFolder then
-R.farmGridOverlayFolder:Destroy()
-R.farmGridOverlayFolder=nil
-end
-end
-R._0x2ffybg=_0x2ffybg
-local function _0x300cmu(cellCFrame,plantYawRad,gridYawRad)
-local meta=_0x248qbu()
-local p=Instance.new(_D({246,210,178,185},166))
-p.Name=_D({224,210,178,160,157,149,157,101,77,126,68,89},166)
-p.Size=Vector3.new(meta.sizeX,0.12,meta.sizeZ)
-p.Anchored=true
-p.CanCollide=false
-p.CanQuery=false
-p.CanTouch=false
-p.CastShadow=false
-p.Material=Enum.Material.Neon
-p.Color=Color3.fromRGB(118,255,88)
-p.Transparency=0.36
-_0x259bpv(p,nil,plantYawRad,gridYawRad,cellCFrame)
-local hl=Instance.new(_D({238,218,167,165,182,142,147,105,122},166))
-hl.Name=_D({225,193,169,169,153,130,152,109,65,110,92,89,43,33,57},166)
-hl.Adornee=p
-hl.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
-hl.FillColor=Color3.fromRGB(118,255,88)
-hl.OutlineColor=Color3.fromRGB(255,255,255)
-hl.FillTransparency=0.4
-hl.OutlineTransparency=0.12
-hl.Parent=p
-return p
-end
-local function _0x301byq(cell,cellCFrame,plantYawRad,gridYawRad)
-_0x259bpv(cell,nil,plantYawRad,gridYawRad,cellCFrame)
-end
-local _0x302mxj={}
-local function _0x303cuw(_0x30efac,nx,nz,gridYawRad,out)
-table.clear(out)
-local gapMul=_0x27fhte()
-local gy=gridYawRad or _0x282qom()
-local _0x296opa=_0x28fzdj(_0x30efac,gy,nx,true)
-local idx=1
-for x=0,nx-1 do
-for z=0,nz-1 do
-out[idx]=_0x294mey(_0x296opa,x,z,gy,gapMul)
-idx+=1
-end
-end
-return out
-end
-local function _0x304abq(nx,nz,_0x30efac,gridYawRad)
-if not _0x30efac then
-return
-end
-local _0x28ajup=_0x283myj(gridYawRad)
-local total=nx*nz
-if#R.farmGridOverlayCells~=total then
-_0x306qig(nx,nz,_0x30efac,gridYawRad)
-return
-end
-_0x303cuw(_0x30efac,nx,nz,gridYawRad,_0x302mxj)
-for idx,cellCf in ipairs(_0x302mxj)do
-_0x301byq(R.farmGridOverlayCells[idx],cellCf,_0x28ajup,gridYawRad)
-end
-end
-local function _0x305ugm()
-return math.clamp(math.floor(tonumber(R.farm_grid_overlay_size_v)or 16),1,80)
-end
-local function _0x306qig(nx,nz,_0x30efac,gridYawRad)
-if not _0x30efac then
-return false
-end
-nx=math.max(tonumber(nx)or 1,1)
-nz=math.max(tonumber(nz)or nx,1)
-local total=nx*nz
-if total>FARM_GRID_OVERLAY_MAX then
-return false
-end
-for _,cell in ipairs(R.farmGridOverlayCells)do
-if cell and cell.Parent then
-cell:Destroy()
-end
-end
-table.clear(R.farmGridOverlayCells)
-local _0x121aqo=_0x2feamk()
-local _0x28ajup=_0x283myj(gridYawRad)
-_0x303cuw(_0x30efac,nx,nz,gridYawRad,_0x302mxj)
-local idx=1
-for _,cellCf in ipairs(_0x302mxj)do
-if cellCf then
-local cell=_0x300cmu(cellCf,_0x28ajup,gridYawRad)
-cell.Parent=_0x121aqo
-R.farmGridOverlayCells[idx]=cell
-idx+=1
-end
-end
-return true
-end
-R.farmStopGridOverlayLoop=function()
-if R.farmGridOverlayConn then
-R.farmGridOverlayConn:Disconnect()
-R.farmGridOverlayConn=nil
-end
-end
-R.farmStartGridOverlayLoop=function()
-if R.farmGridOverlayConn then
-return
-end
-local _0x308ecd,_0x309tkq,_0x30aaie,_0x30bhrq,_0x30cgsy,_0x30daag
-R.farmGridOverlayConn=RunService.RenderStepped:Connect(function()
-if not R.farm_grid_overlay_v then
-return
-end
-if not _0x232vvc()then
-return
-end
-local n=_0x305ugm()
-local gap=_0x27fhte()
-local lift=_0x280uzd()
-local tilt=_0x281ykp()
-local _0x2d3imj=_0x282qom()
-local _0x30efac
-if R.farm_grid_overlay_follow_v~=false then
-_0x30efac=_0x233rpu()
-else
-_0x30efac=R.farmGridOverlayAnchor or _0x233rpu()
-end
-if not _0x30efac then
-return
-end
-local moved=not _0x308ecd or(_0x30efac-_0x308ecd).Magnitude>0.02
-local turned=not _0x309tkq or math.abs(_0x2d3imj-_0x309tkq)>0.004
-local _0x311wyi=not _0x30aaie or math.abs(gap-_0x30aaie)>0.001
-local _0x312asy=not _0x30bhrq or math.abs(lift-_0x30bhrq)>0.01
-local _0x313vls=not _0x30cgsy or math.abs(tilt-_0x30cgsy)>0.01
-local _0x314ici=_0x30daag~=n
-if moved or turned or _0x311wyi or _0x312asy or _0x313vls or _0x314ici or#R.farmGridOverlayCells~=n*n then
-_0x304abq(n,n,_0x30efac,_0x2d3imj)
-_0x308ecd=_0x30efac
-_0x309tkq=_0x2d3imj
-_0x30aaie=gap
-_0x30bhrq=lift
-_0x30cgsy=tilt
-_0x30daag=n
-end
-end)
-end
-local function _0x315lrt(on)
-R.farm_grid_overlay_v=on==true
-_0x7jvd.Farm_GridOverlay=R.farm_grid_overlay_v
-if not on then
-R.farmStopGridOverlayLoop()
-_0x2ffybg()
-return
-end
-R.farmPlantHitboxMeta=nil
-if R.farm_grid_overlay_follow_v==false and _0x232vvc()then
-if not R.farmGridOverlayAnchor then
-R.farmGridOverlayAnchor=_0x233rpu()
-R.farmGridOverlayFixedYaw=_0x27ebgn()
-end
-else
-R.farmGridOverlayAnchor=nil
-R.farmGridOverlayFixedYaw=nil
-end
-local n=_0x305ugm()
-local _0x2d3imj=_0x282qom()
-local _0x30efac=(R.farm_grid_overlay_follow_v~=false and _0x233rpu())or R.farmGridOverlayAnchor
-if _0x30efac then
-_0x306qig(n,n,_0x30efac,_0x2d3imj)
-end
-R.farmStartGridOverlayLoop()
-end
-R._0x315lrt=_0x315lrt
-local function _0x316ghu()
-if not R.farm_grid_overlay_v then
-return
-end
-local n=_0x305ugm()
-local _0x2d3imj=_0x282qom()
-local _0x30efac=(R.farm_grid_overlay_follow_v~=false and _0x233rpu())or R.farmGridOverlayAnchor
-if _0x30efac then
-_0x306qig(n,n,_0x30efac,_0x2d3imj)
-end
-if not R.farmGridOverlayConn then
-R.farmStartGridOverlayLoop()
-end
-end
-local FARM_OVERLAY_AUTOSTILL_SEC=0.75
-local FARM_OVERLAY_AUTOSTILL_MOVE=0.06
-local FARM_OVERLAY_AUTOSTILL_RESET=2.5
-local FARM_OVERLAY_ANCHOR_MAX_DIST=4
-local function _0x317jrr()
-local _0x2d3imj=_0x282qom()
-local _0x30efac
-if R.farm_grid_overlay_follow_v~=false then
-_0x30efac=_0x233rpu()
-else
-_0x30efac=R.farmGridOverlayAnchor or _0x233rpu()
-end
-return _0x30efac,_0x2d3imj
-end
-local function _0x318knu(_0x30efac,gridYawRad,n)
-if not _0x30efac then
-return nil
-end
-return string.format(
-_D({131,157,242,171,166,194,218,51,104,103,13,27,112,41,32,76,88,183,246,225,143,211,184,244,240,216,158,121,55,49,30,95,58,118,78,95,28},166),
-_0x30efac.X,
-_0x30efac.Y,
-_0x30efac.Z,
-gridYawRad or 0,
-n,
-_0x27fhte(),
-_0x280uzd(),
-_0x281ykp()
-)
-end
-R.farmStopGridOverlayAutoPlaceLoop=function()
-if R.farmGridOverlayAutoPlaceConn then
-R.farmGridOverlayAutoPlaceConn:Disconnect()
-R.farmGridOverlayAutoPlaceConn=nil
-end
-end
-R.farmStartGridOverlayAutoPlaceLoop=function()
-if R.farmGridOverlayAutoPlaceConn then
-return
-end
-local _0x319ghe,_0x31aums,_0x31bbnu
-R.farmGridOverlayAutoPlaceConn=RunService.Heartbeat:Connect(function()
-if not R.farm_grid_overlay_auto_place_v then
-return
-end
-if R.farmGridOverlayAutoPlaceFinished then
-return
-end
-if _0x23deie or _G.HubFarmAbortGrid then
-return
-end
-if not _0x232vvc()then
-return
-end
-local _0x31cgvn=_0x236cev()
-local pos=R.root.Position
-local drift=_0x319ghe and(pos-_0x319ghe).Magnitude or 0
-if not _0x31cgvn then
-if drift>FARM_OVERLAY_AUTOSTILL_MOVE then
-_0x31aums=tick()
-_0x319ghe=pos
-if drift>FARM_OVERLAY_AUTOSTILL_RESET then
-R.farmGridOverlayLastPlacedKey=nil
-_0x31bbnu=nil
-end
-return
-end
-if not _0x319ghe then
-_0x319ghe=pos
-_0x31aums=tick()
-return
-end
-if tick()-(_0x31aums or tick())<FARM_OVERLAY_AUTOSTILL_SEC then
-return
-end
-else
-_0x319ghe=pos
-if drift>FARM_OVERLAY_AUTOSTILL_RESET and R.farm_grid_overlay_follow_v~=false then
-R.farmGridOverlayLastPlacedKey=nil
-_0x31bbnu=nil
-end
-end
-local _0x30efac,_0x2d3imj=_0x317jrr()
-if not _0x30efac then
-return
-end
-if R.farm_grid_overlay_follow_v==false then
-local _0x102zsb=R.farmGridOverlayAnchor
-if _0x102zsb and(pos-_0x102zsb).Magnitude>FARM_OVERLAY_ANCHOR_MAX_DIST then
-return
-end
-end
-local n=_0x305ugm()
-local key=_0x318knu(_0x30efac,_0x2d3imj,n)
-if not key or key==_0x31bbnu or key==R.farmGridOverlayLastPlacedKey then
-return
-end
-if R.farmGridOverlayAutoPlacePending then
-return
-end
-R.farmGridOverlayAutoPlacePending=true
-farmRunPlaceHerkleOverlayGrid(n,_0x30efac,_0x2d3imj,true,function(placed)
-R.farmGridOverlayAutoPlacePending=false
-_0x31bbnu=key
-R.farmGridOverlayLastPlacedKey=key
-if placed>=n*n then
-R.farmGridOverlayAutoPlaceFinished=true
-R.farmStopGridOverlayAutoPlaceLoop()
-_0x322csa()
-end
-end)
-end)
-end
-local function _0x31dowu()
-if not R.farm_grid_overlay_auto_place_v then
-return false
-end
-if _0x23deie or R.farmGridOverlayAutoPlacePending then
-return false
-end
-if not _0x232vvc()then
-return false
-end
-local _0x30efac,_0x2d3imj=_0x317jrr()
-if not _0x30efac then
-return false
-end
-if R.farm_grid_overlay_follow_v==false then
-local _0x102zsb=R.farmGridOverlayAnchor
-if _0x102zsb and(R.root.Position-_0x102zsb).Magnitude>FARM_OVERLAY_ANCHOR_MAX_DIST then
-_0x5ufy:Notify({
-Title=_D({118,18,16,120,11,101,36,187,222,171},166),
-Content=_D({118,44,16,115,10,83,36,191,222,162,248,129,146,247,124,185,204,163,65,18,122,13,20,111,15,107,41,139,50,207,148,233,253,131,216,77,170,53,68,27,126,0,25,91,51,104,44,177,54,225,155,237,235,135,223,161,203,91,44,117,12,111,126,9,86,34,130,220,150,7,228,246,158,235,72,165,63,95,34,121,5,19,96,13,86,39,188,211,165},166),
-Duration=3,
-})
-return false
-end
-end
-local n=_0x305ugm()
-_G.HubFarmAbortGrid=false
-R.farmGridOverlayAutoPlacePending=true
-farmRunPlaceHerkleOverlayGrid(n,_0x30efac,_0x2d3imj,true,function(placed)
-R.farmGridOverlayAutoPlacePending=false
-R.farmGridOverlayLastPlacedKey=_0x318knu(_0x30efac,_0x2d3imj,n)
-if placed>=n*n then
-R.farmGridOverlayAutoPlaceFinished=true
-R.farmStopGridOverlayAutoPlaceLoop()
-_0x322csa()
-_0x5ufy:Notify({
-Title=_D({118,18,16,120,11,101,36,187,222,171},166),
-Content=(_D({118,32,16,115,11,101,36,191,222,169,248,139,120,111,121,13,86,172,176,184,206},166)):format(placed,n*n),
-Duration=3,
-})
-elseif placed==0 then
-_0x5ufy:Notify({
-Title=_D({118,18,16,120,11,101,36,187,222,171},166),
-Content=_D({118,46,16,117,11,96,36,180,222,168,248,139,98,159,225,185,195,163,64,34,122,9,21,80,15,105,40,181,194,173,252,130,150,230,176,208,170,57,180,67,46,47,232,5,93,62,124,217,168,243,130,237,255,134,228,160,242,171,72,25,98,10,29,88,55,113,208,179,58,247,140,97,159,216,184,198,82,49,76,18},166),
-Duration=3,
-})
-end
-end)
-return true
-end
-R._0x31dowu=_0x31dowu
-local function _0x31ehvd()
-if not R.farm_grid_overlay_auto_place_v then
-return
-end
-if R.farmGridOverlayAutoPlaceFinished then
-return
-end
-if _0x23deie or R.farmGridOverlayAutoPlacePending then
-return
-end
-local _0x30efac,_0x2d3imj=_0x317jrr()
-local n=_0x305ugm()
-local key=_0x318knu(_0x30efac,_0x2d3imj,n)
-if key and key==R.farmGridOverlayLastPlacedKey then
-return
-end
-_G.HubFarmAbortGrid=false
-R.farmGridOverlayLastPlacedKey=nil
-R.farmStartGridOverlayAutoPlaceLoop()
-task.defer(function()
-_0x31dowu()
-end)
-end
-local function _0x31fzqp(on)
-R.farm_grid_overlay_auto_place_v=on==true
-_0x7jvd.Farm_GridOverlayAutoPlace=R.farm_grid_overlay_auto_place_v
-if not on then
-R.farmStopGridOverlayAutoPlaceLoop()
-R.farmGridOverlayLastPlacedKey=nil
-R.farmGridOverlayAutoPlaceFinished=false
-return
-end
-R.farm_grid_overlay_fly_place_v=true
-_0x7jvd.Farm_GridOverlayFlyPlace=true
-if not R.farm_grid_overlay_v then
-_0x315lrt(true)
-elseif _0x316ghu then
-_0x316ghu()
-end
-if not _G.HubConfigLoading then
-_G.HubConfigLoading=true
-task.defer(function()
-pcall(function()
-if R.UIElements.Farm_GridOverlay and R.UIElements.Farm_GridOverlay.Set then
-R.UIElements.Farm_GridOverlay:Set(true)
-end
-if R.UIElements.Farm_GridOverlayFlyPlace and R.UIElements.Farm_GridOverlayFlyPlace.Set then
-R.UIElements.Farm_GridOverlayFlyPlace:Set(true)
-end
-end)
-_G.HubConfigLoading=false
-end)
-end
-local _0x30efac,_0x2d3imj=_0x317jrr()
-local n=_0x305ugm()
-local key=_0x318knu(_0x30efac,_0x2d3imj,n)
-if key and key==R.farmGridOverlayLastPlacedKey and R.farmGridOverlayAutoPlaceFinished then
-return
-end
-R.farmGridOverlayAutoPlaceFinished=false
-_G.HubFarmAbortGrid=false
-if key~=R.farmGridOverlayLastPlacedKey then
-R.farmGridOverlayLastPlacedKey=nil
-end
-R.farmStartGridOverlayAutoPlaceLoop()
-_0x31ehvd()
-end
-R._0x31fzqp=_0x31fzqp
-R.farmShowGridPreviewsRect=function(nx,nz,center,_0x273hgf,forceShow)
-if not forceShow and not R.farm_preview_on_v and not _0x2a9rkp()then
-return
-end
-if not center then
-return
-end
-nx=math.max(tonumber(nx)or 1,1)
-nz=math.max(tonumber(nz)or 1,1)
-_0x273hgf=_0x273hgf or _0x272mcc()
-_0x29cbvy()
-_0x29bnhy()
-if R.farmPreviewMouse then
-R.farmPreviewMouse.Parent=nil
-end
-local total=nx*nz
-if total>FARM_GRID_PREVIEW_GHOST_MAX then
-return
-end
-local idx=1
-for x=0,nx-1 do
-for z=0,nz-1 do
-local _0x320zeb=_0x2d8dnj(center,nx,nz,x,z,_0x273hgf)
-if _0x320zeb then
-local ghost=_0x29actt()
-ghost.Name=_D({224,210,178,160,157,149,157,101,73,115,71,70,54,16},166)..idx
-ghost.Parent=R.farmPreviewFolder
-_0x298erh(ghost,_0x320zeb)
-R.farmPreviewGrid[idx]=ghost
-idx+=1
-end
-end
-end
-end
-local function _0x321xhk(gridsize,startpos,_0x273hgf)
-R.farmShowGridPreviewsRect(gridsize,gridsize,startpos,_0x273hgf)
-end
-local function _0x322csa()
-if _G.HubConfigLoading then
-return
-end
-if _0x239kzc then
-_0x239kzc:Destroy()
-_0x239kzc=nil
-end
-if _0x23avrl then
-_0x23avrl:Destroy()
-_0x23avrl=nil
-end
-if _0x23bpga then
-_0x23bpga:Destroy()
-_0x23bpga=nil
-end
-_G.HubFarmFlyActive=false
-if R.char then
-local hum=R.char:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum and not(R.Move.Fly and _0x7jvd.MOV_Fly)then
-hum.PlatformStand=false
-end
-end
-end
-R.farmStopGridPlacement=function()
-_G.HubFarmAbortGrid=true
-R.farmGridOverlayAutoPlacePending=false
-R.farmGridOverlayAutoPlaceFinished=false
-_0x32frac()
-_0x322csa()
-_0x27bbsd()
-_0x23deie=false
-end
-local function _0x323bxx(hrp)
-if _0x23bpga and _0x23bpga.Parent~=hrp then
-_0x23bpga:Destroy()
-_0x23bpga=nil
-end
-if not _0x23bpga then
-_0x23bpga=Instance.new(_D({231,199,180,172,185,143,153,100,96,111},166))
-_0x23bpga.Name=_D({238,198,162,139,187,149,153,71,98,98,105,65,54},166)
-_0x23bpga.Parent=hrp
-end
-if _0x239kzc and _0x239kzc.Parent==hrp then
-return_D({202,218,174,168,187,149},166)
-end
-if _0x23avrl and _0x23avrl.Parent==hrp then
-return_D({196,220,164,180},166)
-end
-if _0x239kzc then
-_0x239kzc:Destroy()
-_0x239kzc=nil
-end
-if _0x23avrl then
-_0x23avrl:Destroy()
-_0x23avrl=nil
-end
-local ok=pcall(function()
-local lv=Instance.new(_D({234,218,174,168,187,149,162,100,98,116,75,92,54,54},166))
-lv.Name=_D({238,198,162,139,187,149,153,71,98,98,100,99},166)
-lv.Attachment0=_0x23bpga
-lv.RelativeTo=Enum.ActuatorRelativeTo.World
-lv.MaxForce=500000
-lv.Parent=hrp
-_0x239kzc=lv
-end)
-if ok and _0x239kzc then
-return_D({202,218,174,168,187,149},166)
-end
-_0x23avrl=Instance.new(_D({228,220,164,180,140,130,152,110,109,114,92,76},166))
-_0x23avrl.Name=_D({238,198,162,139,187,149,153,71,98,98,106,99},166)
-_0x23avrl.MaxForce=Vector3.new(500000,500000,500000)
-_0x23avrl.P=12500
-_0x23avrl.Parent=hrp
-return_D({196,220,164,180},166)
-end
-local function _0x324ykq()
-if _0x23deie then
-return false
-end
-_0x23deie=true
-return true
-end
-local function _0x325qne()
-_0x27bbsd()
-_0x23deie=false
-end
-local function _0x326rqk(_0x338bby,ignoreFlyAbort,gridOnlyAbort,_0x331hhf)
-if not _0x232vvc()then
-return false
-end
-_0x331hhf=tonumber(_0x331hhf)or FARM_FLY_ARRIVE_DIST
-_G.HubFarmFlyActive=true
-local hrp=R.root
-local hum=R.char and R.char:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum then
-hum.PlatformStand=true
-end
-local _0xcdzfu=_0x323bxx(hrp)
-local speed=_0x235huy()
-local _0x327uol=tick()+90
-local _0x328isd=false
-local _0x329ibe=math.huge
-local _0x32abjj=0
-while tick()<_0x327uol do
-if gridOnlyAbort then
-if _G.HubFarmAbortGrid then
-break
-end
-elseif _G.HubFarmAbortPlant or _G.HubFarmAbortGrid or(not ignoreFlyAbort and _G.HubFarmAbortFly)then
-break
-end
-local diff=_0x338bby-hrp.Position
-local dist=diff.Magnitude
-if dist<=_0x331hhf then
-_0x328isd=true
-pcall(function()
-hrp.AssemblyLinearVelocity=Vector3.zero
-end)
-break
-end
-local dir=dist>0.01 and diff.Unit or Vector3.zero
-local vel=dir*speed
-if _0xcdzfu==_D({202,218,174,168,187,149},166)and _0x239kzc and _0x239kzc.Parent==hrp then
-_0x239kzc.VectorVelocity=vel
-elseif _0x23avrl and _0x23avrl.Parent==hrp then
-_0x23avrl.Velocity=vel
-else
-pcall(function()
-hrp.AssemblyLinearVelocity=vel
-end)
-end
-if dist>_0x329ibe-0.08 then
-_0x32abjj+=1
-else
-_0x32abjj=0
-end
-_0x329ibe=dist
-if _0x32abjj>=6 and dist>_0x331hhf then
-local step=math.min(speed*(1/45),math.max(dist-_0x331hhf*0.35,0.15))
-pcall(function()
-hrp.CFrame=CFrame.new(hrp.Position+dir*step)
-end)
-_0x32abjj=0
-end
-RunService.Heartbeat:Wait()
-end
-if _0x239kzc and _0x239kzc.Parent==hrp then
-_0x239kzc.VectorVelocity=Vector3.zero
-end
-if _0x23avrl and _0x23avrl.Parent==hrp then
-_0x23avrl.Velocity=Vector3.zero
-end
-_G.HubFarmFlyActive=false
-return _0x328isd
-end
-local function _0x32cggu(hrp)
-pcall(function()
-if hrp.CanSetNetworkOwnership and hrp:CanSetNetworkOwnership()then
-hrp:SetNetworkOwner(LocalPlayer)
-end
-end)
-end
-local _0x32duwd=nil
-local function _0x32elfx()
-if not _0x232vvc()or not R.char then
-return
-end
-if R.noclipEnabled then
-return
-end
-_0x32duwd={}
-for _,part in ipairs(R.char:GetDescendants())do
-if part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-_0x32duwd[part]=part.CanCollide
-part.CanCollide=false
-end
-end
-end
-local function _0x32frac()
-if not _0x32duwd then
-return
-end
-for part,was in pairs(_0x32duwd)do
-if part.Parent then
-part.CanCollide=was
-end
-end
-_0x32duwd=nil
-end
-local function _0x330zmw(_0x338bby)
-if not _0x232vvc()then
-return false
-end
-local hrp=R.root
-local hum=R.char and R.char:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local _0x331hhf=FARM_GRID_FLY_ARRIVE_DIST
-_G.HubFarmFlyActive=true
-if hum then
-hum.PlatformStand=true
-end
-_0x32cggu(hrp)
-local speed=_0x235huy()
-local _0x327uol=tick()+90
-local _0x328isd=false
-local _0x319ghe=hrp.Position
-local _0x32abjj=0
-local lastDt=1/60
-while tick()<_0x327uol do
-if _G.HubFarmAbortGrid then
-break
-end
-if not hrp.Parent then
-break
-end
-_0x32cggu(hrp)
-local diff=_0x338bby-hrp.Position
-local dist=diff.Magnitude
-if dist<=_0x331hhf then
-_0x328isd=true
-break
-end
-local dir=dist>0.01 and diff.Unit or Vector3.zero
-local step=math.min(speed*lastDt,math.max(dist-_0x331hhf*0.25,0.04))
-local _0x333fty=hrp.Position+dir*step
-pcall(function()
-local flat=Vector3.new(dir.X,0,dir.Z)
-if flat.Magnitude<0.05 then
-flat=hrp.CFrame.LookVector
-end
-hrp.CFrame=CFrame.new(_0x333fty,_0x333fty+flat)
-hrp.AssemblyLinearVelocity=Vector3.zero
-hrp.AssemblyAngularVelocity=Vector3.zero
-end)
-local moved=(hrp.Position-_0x319ghe).Magnitude
-if moved<0.05 then
-_0x32abjj+=1
-else
-_0x32abjj=0
-end
-_0x319ghe=hrp.Position
-if _0x32abjj>=4 then
-pcall(function()
-hrp.CFrame=CFrame.new(hrp.Position+dir*math.min(step*2.5,dist))
-hrp.AssemblyLinearVelocity=Vector3.zero
-end)
-_0x32abjj=0
-end
-lastDt=RunService.Heartbeat:Wait()
-end
-pcall(function()
-hrp.AssemblyLinearVelocity=Vector3.zero
-hrp.AssemblyAngularVelocity=Vector3.zero
-end)
-_G.HubFarmFlyActive=false
-return _0x328isd or(hrp.Parent and(hrp.Position-_0x338bby).Magnitude<=_0x331hhf+1.5)
-end
-local function _0x334thr()
-_0x29cbvy()
-_0x2dbwew()
-_0x322csa()
-if R.farm_preview_on_v and R.farmPreviewMouse and R.farmPreviewFolder then
-R.farmPreviewMouse.Parent=R.farmPreviewFolder
-end
-end
-local function _0x335jwn()
-if _0x23cyib then
-pcall(function()
-_0x23cyib:Cancel()
-end)
-_0x23cyib=nil
-end
-end
-local function _0x336zya(deployable)
-return deployable
-and deployable.Parent
-and deployable:IsA(_D({235,220,164,168,182},166))
-and deployable.Name==_D({246,223,161,163,174,199,182,110,118},166)
-and not deployable:FindFirstChild(_D({245,214,165,169},166))
-end
-local function _0x337lyv(ppart)
-if not _0x232vvc()or not ppart or not ppart.Parent then
-return false
-end
-if _G.HubFarmAbortFly or _0x7jvd.Farm_AutoPlantFly~=true then
-return false
-end
-_0x335jwn()
-local _0x338bby=ppart.Position+Vector3.new(0,3,0)
-local dist=(R.root.Position-_0x338bby).Magnitude
-if dist<=4 then
-pcall(function()
-R.root.CFrame=CFrame.new(_0x338bby)
-R.root.AssemblyLinearVelocity=Vector3.zero
-end)
-_G.HubFarmFlyActive=false
-return true
-end
-local ok=_0x326rqk(_0x338bby)
-_G.HubFarmFlyActive=false
-return ok and not _G.HubFarmAbortFly and _0x7jvd.Farm_AutoPlantFly==true
-end
-local function _0x339yzp()
-local meta=_0x248qbu()
-return math.clamp(math.min(meta.sizeX,meta.sizeZ)*0.4,2.5,8)
-end
-local function _0x33ayxb(pos,tolerance)
-if not pos then
-return false
-end
-tolerance=tolerance or _0x339yzp()
-local dep=workspace:FindFirstChild(_D({226,214,176,161,181,158,149,99,98,126,91},166))
-if not dep then
-return false
-end
-for _,deployable in ipairs(dep:GetChildren())do
-if deployable:IsA(_D({235,220,164,168,182},166))and deployable.Name==_D({246,223,161,163,174,199,182,110,118},166)then
-local ppart=deployable.PrimaryPart or deployable:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if ppart then
-local flat=Vector3.new(ppart.Position.X-pos.X,0,ppart.Position.Z-pos.Z)
-if flat.Magnitude<=tolerance then
-return true
-end
-end
-end
-end
-return false
-end
-local function _0x33bcvl(interval)
-interval=math.max(tonumber(interval)or FARM_GRID_FLY_PACKET_INTERVAL,PLACE_GRID_PACKET_MIN_INTERVAL)
-local t0=tick()
-while tick()-t0<interval do
-RunService.Heartbeat:Wait()
-end
-end
-local function _0x33coja(_0x320zeb,yawDeg)
-local _0x327uol=tick()+(tonumber(FARM_GRID_PLACE_SEND_TIMEOUT)or 2.5)
-while tick()<_0x327uol do
-if R.hubSendPlaceStructure(_D({246,223,161,163,174,199,182,110,118},166),_0x320zeb,yawDeg,false,0,_D({224,210,178,160,157,149,157,101},166))then
-return true
-end
-task.wait(PLACE_GRID_PACKET_MIN_INTERVAL)
-end
-return false
-end
-local function _0x33dzxv(_0x320zeb,yawDeg)
-local tries=math.max(1,math.floor(tonumber(FARM_GRID_FLY_SEND_TRIES)or 2))
-for attempt=1,tries do
-if R.hubSendPlaceStructure(_D({246,223,161,163,174,199,182,110,118},166),_0x320zeb,yawDeg,false,0,_D({224,210,178,160,157,149,157,101},166))then
-return true
-end
-if attempt<tries then
-_0x33bcvl()
-end
-end
-return false
-end
-local function _0x33fneg(beats)
-beats=math.max(1,math.floor(tonumber(beats)or FARM_GRID_FLY_VERIFY_BEATS))
-for _=1,beats do
-RunService.Heartbeat:Wait()
-end
-end
-local function _0x340gzi(cellPos,_0x350mue)
-local _0x338bby=cellPos+Vector3.new(0,2.5,0)
-local tries=_0x350mue and 6 or 4
-for _=1,tries do
-if _G.HubFarmAbortGrid then
-return false
-end
-if _0x330zmw(_0x338bby)then
-return true
-end
-task.wait(0.05)
-end
-return R.root and(R.root.Position-_0x338bby).Magnitude<=FARM_GRID_FLY_ARRIVE_DIST+2
-end
-local function _0x341vek(_0x296opa,n,gridYawRad,gapMul,tol)
-local count=0
-for x=0,n-1 do
-for z=0,n-1 do
-local cellCf=_0x294mey(_0x296opa,x,z,gridYawRad,gapMul)
-if _0x33ayxb(cellCf.Position,tol)then
-count+=1
-end
-end
-end
-return count
-end
-local function _0x342mci(_0x320zeb,yawDeg)
-yawDeg=math.floor((tonumber(yawDeg)or FARM_PLANT_BOX_YAW)+0.5)
-local tol=_0x339yzp()
-if _0x33ayxb(_0x320zeb,tol)then
-return true
-end
-local _0x327uol=tick()+FARM_GRID_FLY_PRIMARY_TIMEOUT
-local burst=0
-while tick()<_0x327uol do
-if _0x33ayxb(_0x320zeb,tol)then
-return true
-end
-if _0x33dzxv(_0x320zeb,yawDeg)then
-burst+=1
-_0x33fneg()
-if _0x33ayxb(_0x320zeb,tol)then
-return true
-end
-end
-if burst>=4 then
-break
-end
-_0x33bcvl()
-end
-return _0x33ayxb(_0x320zeb,tol)
-end
-local function _0x344kbf(cellPos,yawDeg,useFly)
-local tol=_0x339yzp()
-if _0x33ayxb(cellPos,tol)then
-return true
-end
-if useFly then
-_0x340gzi(cellPos,false)
-end
-local _0x327uol=tick()+FARM_GRID_FLY_GAP_TIMEOUT
-local _0x345kzx=0
-while tick()<_0x327uol do
-if _0x33ayxb(cellPos,tol)then
-return true
-end
-if _0x33dzxv(cellPos,yawDeg)then
-_0x33fneg(4)
-if _0x33ayxb(cellPos,tol)then
-return true
-end
-_0x345kzx+=1
-if _0x345kzx>=5 then
-return false
-end
-else
-_0x33bcvl()
-end
-end
-return _0x33ayxb(cellPos,tol)
-end
-local function _0x346vvb(_0x320zeb,yawDeg)
-yawDeg=math.floor((tonumber(yawDeg)or FARM_PLANT_BOX_YAW)+0.5)
-local yawRad=math.rad(yawDeg)
-_0x279pqc(yawRad)
-task.wait(0.08)
-_0x279pqc(yawRad)
-return R.hubSendPlaceStructure(_D({246,223,161,163,174,199,182,110,118},166),_0x320zeb,yawDeg,R.gt_snap_v,R.gt_yofs_v,_D({224,210,178,160},166))
-end
-local function _0x348riq(_0x320zeb,yawDeg,fast,_0x350mue)
-yawDeg=math.floor((tonumber(yawDeg)or FARM_PLANT_BOX_YAW)+0.5)
-if _0x350mue then
-return _0x342mci(_0x320zeb,yawDeg)
-end
-local tol=_0x339yzp()
-if _0x33ayxb(_0x320zeb,tol)then
-return true
-end
-if fast==false then
-local yawRad=math.rad(yawDeg)
-_0x279pqc(yawRad)
-task.wait(0.08)
-_0x279pqc(yawRad)
-task.wait(0.08)
-end
-local _0x349mju=(fast~=false)and FARM_GRID_PLACE_CELL_TIMEOUT or(FARM_GRID_PLACE_CELL_TIMEOUT+4)
-local t0=tick()
-local _0x345kzx=0
-while tick()-t0<_0x349mju do
-if _0x33ayxb(_0x320zeb,tol)then
-return true
-end
-if _0x33coja(_0x320zeb,yawDeg)then
-task.wait(0.08)
-if _0x33ayxb(_0x320zeb,tol)then
-return true
-end
-_0x345kzx+=1
-if _0x345kzx>=6 then
-return false
-end
-end
-task.wait(PLACE_GRID_PACKET_MIN_INTERVAL)
-end
-return _0x33ayxb(_0x320zeb,tol)
-end
-local function _0x34anwj(_0x296opa,n,gridYawRad,gapMul,yawDeg,useFly,_0x350mue)
-local tol=_0x339yzp()
-if _0x350mue then
-for _=1,FARM_GRID_FLY_GAP_PASSES do
-local _0x34bumi=false
-for x=0,n-1 do
-for z=0,n-1 do
-if _G.HubFarmAbortGrid then
-return
-end
-local cellCf=_0x294mey(_0x296opa,x,z,gridYawRad,gapMul)
-if not _0x33ayxb(cellCf.Position,tol)then
-_0x34bumi=true
-_0x344kbf(cellCf.Position,yawDeg,useFly)
-end
-end
-end
-if not _0x34bumi then
-break
-end
-end
-return
-end
-for x=0,n-1 do
-for z=0,n-1 do
-if _G.HubFarmAbortGrid then
-return
-end
-local cellCf=_0x294mey(_0x296opa,x,z,gridYawRad,gapMul)
-if not _0x33ayxb(cellCf.Position,tol)then
-if useFly then
-_0x340gzi(cellCf.Position,false)
-end
-_0x348riq(cellCf.Position,yawDeg,_0x7jvd.Farm_GridFastPlace~=false,false)
-end
-end
-end
-end
-local function _0x34cpdt(n,_0x30efac,gridYawRad,useFly)
-if _0x23deie then
-return false,0,0,0,false
-end
-if not _0x232vvc()then
-return false,0,0,0,false
-end
-useFly=useFly==true
-n=math.max(tonumber(n)or _0x305ugm(),1)
-if not _0x30efac or not gridYawRad then
-_0x30efac,gridYawRad=_0x317jrr()
-end
-if not _0x30efac then
-return false,0,0,0,false
-end
-_0x237may()
-_0x23deie=true
-local _0x34dptk=_0x7jvd.MOV_Fly==true
-if _0x34dptk then
-pcall(function()
-R.stopFly()
-end)
-end
-if useFly then
-_0x32elfx()
-end
-R.farmPlantHitboxMeta=nil
-local _0x28ajup=_0x283myj(gridYawRad)
-local yawDeg=math.floor(math.deg(_0x28ajup)+0.5)
-local gapMul=_0x27fhte()
-local stepX=select(1,_0x289gxe(gridYawRad,gapMul))
-_0x27cujf(_0x28ajup)
-local _0x296opa=_0x28fzdj(_0x30efac,gridYawRad,n,true)
-local placed=0
-local total=n*n
-local _0x34fqjm=_0x7jvd.Farm_GridFastPlace~=false
-local _0x350mue=useFly and _0x34fqjm
-local _0x351rnh=useFly and false or _0x350mue
-local _0x352gob=(_0x34fqjm or _0x350mue)and 0 or _0x238vds(useFly)
-local _0x353too=math.max(1,math.floor(tonumber(FARM_GRID_PLACE_ROWS)or 2))
-for x=0,n-1,_0x353too do
-if _G.HubFarmAbortGrid then
-break
-end
-local _0x354kmv=math.min(_0x353too,n-x)
-for rx=0,_0x354kmv-1 do
-if _G.HubFarmAbortGrid then
-break
-end
-local cellX=x+rx
-for z=0,n-1 do
-if _G.HubFarmAbortGrid then
-break
-end
-local cellCf=_0x294mey(_0x296opa,cellX,z,gridYawRad,gapMul)
-if useFly then
-_0x340gzi(cellCf.Position,_0x350mue)
-if _G.HubFarmAbortGrid then
-break
-end
-_0x279pqc(_0x28ajup,true)
-end
-if _0x348riq(cellCf.Position,yawDeg,_0x34fqjm,_0x351rnh)then
-placed+=1
-end
-if _0x352gob>0 then
-task.wait(_0x352gob)
-end
-end
-end
-end
-if not _G.HubFarmAbortGrid then
-_0x34anwj(_0x296opa,n,gridYawRad,gapMul,yawDeg,useFly,_0x350mue)
-end
-if useFly then
-_0x322csa()
-_0x32frac()
-end
-_0x325qne()
-if _0x34dptk and _0x232vvc()then
-pcall(function()
-R.applyFly()
-end)
-end
-local tol=_0x339yzp()
-placed=_0x341vek(_0x296opa,n,gridYawRad,gapMul,tol)
-local _0x355omn=_G.HubFarmAbortGrid==true
-return true,placed,total,stepX,_0x355omn
-end
-function farmRunPlaceHerkleOverlayGrid(gridsize,_0x30efac,gridYawRad,isAuto,onDone)
-task.spawn(function()
-if _0x23deie and not isAuto then
-_0x5ufy:Notify({Title=_D({246,223,161,163,174,199,182,110,118},166),Content=_D({118,23,16,120,11,103,36,189,222,171,8,229,245,159,236,185,203,82,31,76,40,103,116},166),Duration=3})
-if onDone then
-onDone(0)
-end
-return
-end
-if not _0x232vvc()then
-_0x5ufy:Notify({Title=_D({246,223,161,163,174,199,182,110,118},166),Content=_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110},166),Duration=3})
-if onDone then
-onDone(0)
-end
-return
-end
-local n=math.max(tonumber(gridsize)or _0x305ugm(),1)
-if not _0x30efac or not gridYawRad then
-_0x30efac,gridYawRad=_0x317jrr()
-end
-local useFly=R.farm_grid_overlay_auto_place_v==true
-or R.farm_grid_overlay_fly_place_v==true
-or _0x7jvd.Farm_GridOverlayFlyPlace==true
-local ok,placed,total,stepX,_0x355omn=_0x34cpdt(n,_0x30efac,gridYawRad,useFly)
-if ok then
-if _0x355omn then
-_0x5ufy:Notify({
-Title=_D({118,18,16,120,11,101,36,187,222,171},166),
-Content=(_D({118,45,17,76,11,101,36,177,222,166,248,139,146,253,140,210,166,54,64,32,122,9,254,241,251,143,216,42,50,58,72},166)):format(placed,total),
-Duration=3,
-})
-elseif isAuto then
-if placed>0 then
-_0x5ufy:Notify({
-Title=_D({118,18,16,120,11,101,36,187,222,171},166),
-Content=(_D({118,35,16,127,11,101,36,191,52,59,248,138,146,241,141,232,167,1,64,45,122,5,20,106,14,94,40,184,194,161,12,28,34,115,79,77,95,227},166)):format(placed,total),
-Duration=2,
-})
-end
-else
-local msg=(_D({118,18,16,120,11,101,36,187,222,171,8,16,38,140,203,76,18,163,114,29,62,151,20,110,14,85,41,132,195,157,252,137,150,225,176,214,170,50,68,28,126,5,232,240,134,207,211,41,51,71,16,21,155,223,180,193,174,56,184,128,156,141,170,240},166)):format(n,n,placed,total,stepX or 0)
-if placed<total then
-msg=msg.._D({136,147,16,82,11,103,36,191,222,164,249,182,147,206,140,211,166,59,170,189,122,8,21,81,14,85,40,183,194,170,253,185,151,223,64,61,22,230,250,213,142,249,167,173,194,63,78,41,198,155,224,128,154,229,180,196,174,54,73,39,98,15,29,89,54,70,32,221,162,247,143,145,246,123,184,194,82,63,76,22,103,64,1,92,59,117,212,169,62,251,141,148,219,142,253,89,87,19,112,29,106,112,250},166)
-end
-_0x5ufy:Notify({
-Title=_D({224,210,178,160,179,137,147},166),
-Content=msg,
-Duration=4,
-})
-end
-end
-if onDone then
-onDone(placed or 0)
-end
-end)
-end
-local function _0x358nli(nx,nz,gridCenter,useFly,afterVisual)
-if _0x23deie then
-return false,_D({118,23,16,120,11,103,36,189,222,171,8,229,245,159,236,185,203,82,31,76,40,103,116},166)
-end
-_0x23deie=true
-_0x27cujf()
-if not _0x232vvc()then
-_0x325qne()
-return false,_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110},166)
-end
-if not gridCenter then
-gridCenter=_0x2d9vrm(nx,nz)
-end
-if not gridCenter then
-_0x325qne()
-return false,_D({118,46,16,120,11,101,212,208,136,203,157,229,255,158,222,184,246,83,32,189,123,54,20,100,15,105,40,191,194,167},166)
-end
-local _0x273hgf=_0x272mcc()
-local _0x359tae=math.floor((tonumber(R.FARM_PLANT_BOX_YAW)or FARM_PLANT_BOX_YAW)+0.5)
-local _0x34fqjm=_0x7jvd.Farm_GridFastPlace~=false
-local _0x350mue=useFly and _0x34fqjm
-if _0x2a9rkp()then
-local a=_0x2a8aek(_0x7jvd.Farm_ZoneA)
-local b=_0x2a8aek(_0x7jvd.Farm_ZoneB)
-if a and b then
-_0x2d1iym(nil,nil,_0x273hgf)
-end
-end
-local total=nx*nz
-if total<=FARM_GRID_PREVIEW_GHOST_MAX and not _0x2a9rkp()then
-R.farmShowGridPreviewsRect(nx,nz,gridCenter,_0x273hgf)
-end
-local idx=1
-local placed=0
-local _0x353too=math.max(1,math.floor(tonumber(FARM_GRID_PLACE_ROWS)or 2))
-for x=0,nx-1,_0x353too do
-local _0x354kmv=math.min(_0x353too,nx-x)
-for rx=0,_0x354kmv-1 do
-local cx=x+rx
-for z=0,nz-1 do
-local _0x320zeb=_0x2d8dnj(gridCenter,nx,nz,cx,z,_0x273hgf)
-local ghost=R.farmPreviewGrid[idx]
-if ghost and ghost.Parent then
-ghost:Destroy()
-end
-R.farmPreviewGrid[idx]=nil
-if _0x320zeb then
-if useFly then
-_0x340gzi(_0x320zeb,_0x350mue)
-_0x279pqc(math.rad(_0x359tae),true)
-end
-if _0x348riq(_0x320zeb,_0x359tae,_0x34fqjm,_0x350mue)then
-placed+=1
-end
-end
-idx+=1
-if not _0x34fqjm and not _0x350mue then
-task.wait(math.max(0.05,R.farm_grid_step_v or 0.3))
-end
-end
-end
-end
-if _0x350mue and not _G.HubFarmAbortGrid then
-local tol=_0x339yzp()
-for _=1,FARM_GRID_FLY_GAP_PASSES do
-local _0x34bumi=false
-for gx=0,nx-1 do
-for gz=0,nz-1 do
-if _G.HubFarmAbortGrid then
-break
-end
-local _0x320zeb=_0x2d8dnj(gridCenter,nx,nz,gx,gz,_0x273hgf)
-if _0x320zeb and not _0x33ayxb(_0x320zeb,tol)then
-_0x34bumi=true
-_0x344kbf(_0x320zeb,_0x359tae,useFly)
-end
-end
-end
-if not _0x34bumi then
-break
-end
-end
-placed=0
-for gx=0,nx-1 do
-for gz=0,nz-1 do
-local _0x320zeb=_0x2d8dnj(gridCenter,nx,nz,gx,gz,_0x273hgf)
-if _0x320zeb and _0x33ayxb(_0x320zeb,tol)then
-placed+=1
-end
-end
-end
-end
-_0x334thr()
-_0x325qne()
-return true,nx,nz,placed
-end
-local function _0x35ajbr(nx,nz,useFly)
-task.spawn(function()
-if not _0x232vvc()then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110},166),Duration=3})
-return
-end
-local center=_0x2d9vrm(nx,nz)
-if not center then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,46,16,120,11,101,212,73,92,75},166),Duration=3})
-return
-end
-local ok,gx,gz,placed=_0x358nli(nx,nz,center,useFly,_D({213,218,186,168},166))
-if ok then
-_0x5ufy:Notify({
-Title=_D({224,210,178,160,179,137,147},166),
-Content=(_D({118,18,16,120,11,101,36,187,222,171,8,16,38,140,203,76,18,163,114,29,62,151,20,110,14,85,41,132,195,157,252,137,150,225,176,214,170,50,68,28,126,5,232,240,134},166)):format(gx,gz,placed),
-Duration=4,
-})
-end
-end)
-end
-local function _0x35bdnp(useFly)
-local nx,nz,err=_0x2aaaga(_0x7jvd.Farm_GridSizeText or R.farm_grid_size_text_v)
-if not nx then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=err or_D({118,45,17,69,10,95,36,176,222,161,248,133},166),Duration=4})
-return
-end
-_0x35ajbr(nx,nz,useFly)
-end
-local function _0x35cuwx(useFly)
-if not _0x2a9rkp()then
-return false,_D({118,18,16,112,10,87,37,134,222,171,248,142,146,255,124,184,244,83,46,76,45,103,126,1,102,203,185,37,194,167,12,123},166)
-end
-local nx,nz,center=_0x2ebxng()
-if not nx or not center then
-return false,_D({118,36,16,115,10,90,36,177,46,203,149,229,247,111,140,222,166,51,64,41,122,7,20,108,14,91},166)
-end
-return _0x358nli(nx,nz,center,useFly,_D({220,220,174,168},166))
-end
-local function _0x35drve(useFly)
-if not _0x2a9rkp()then
-_0x5ufy:Notify({Title=_D({118,36,16,115,10,90,36,177},166),Content=_D({118,18,16,112,10,87,37,134,222,171,248,142,146,255,124,184,244,83,46,76,45,103,126,1,102,203,185,37,194,167,12,123},166),Duration=3})
-return
-end
-task.spawn(function()
-local ok,a,b,placed=_0x35cuwx(useFly)
-if ok then
-_0x5ufy:Notify({
-Title=_D({224,210,178,160,179,137,147},166),
-Content=(_D({118,36,16,115,10,90,36,177,46,62,76,246,213,106,56,73,148,3,4,189,122,8,20,111,15,106,41,135,194,175,252,139,150,232,176,216,170,58,68,31,142,158,172},166)):format(a,b,placed),
-Duration=4,
-})
-end
-end)
-end
-local function _0x35eoaj(range)
-local _0x35fmdb={}
-if not R.root or not R.root.Parent then
-return _0x35fmdb
-end
-local dep=workspace:FindFirstChild(_D({226,214,176,161,181,158,149,99,98,126,91},166))
-if not dep then
-return _0x35fmdb
-end
-local _0x1aaede=R.root.Position
-for _,deployable in ipairs(dep:GetChildren())do
-if deployable:IsA(_D({235,220,164,168,182},166))and deployable.Name==_D({246,223,161,163,174,199,182,110,118},166)then
-local _0x1actkq=deployable:GetAttribute(_D({227,221,180,164,174,158,189,69},166))
-local ppart=deployable.PrimaryPart or deployable:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if _0x1actkq and ppart then
-local dist=(ppart.Position-_0x1aaede).Magnitude
-if dist<=range then
-table.insert(_0x35fmdb,{_0x1actkq=_0x1actkq,deployable=deployable,dist=dist})
-end
-end
-end
-end
-table.sort(_0x35fmdb,function(a,b)
-return a.dist<b.dist
-end)
-return _0x35fmdb
-end
-local function _0x360qja(range)
-local empty={}
-for _,box in ipairs(_0x35eoaj(range))do
-if _0x336zya(box.deployable)then
-table.insert(empty,box)
-end
-end
-return empty
-end
-local function _0x362hrn(_0x1actkq,_0x36aebw)
-_0x5akcn(_0x1actkq,_D({207,221,180,168,168,134,151,117,125,111,90,64,33,59,41,27,19},166),_0x36aebw)
-return true
-end
-local function _0x363cqc(gridsize)
-farmRunPlaceHerkleOverlayGrid(gridsize,nil,nil,false)
-end
-local function _0x364rvt(gridsize)
-_0x363cqc(gridsize)
-end
-(function()
-local _0x365iaq=_0x6nun:CreateTab(_D({224,210,178,160,179,137,147},166),4483362458)
-local _0x366ads={_D({228,223,175,162,190,129,134,116,103,111},166),_D({228,223,181,168,188,149,129,104,122},166),_D({234,214,173,162,180},166),_D({229,220,163,162,180,146,128},166),_D({236,214,172,161,163},166),_D({228,210,174,172,180,134},166),_D({233,193,161,163,189,130},166),_D({233,215,164,175,191,149,134,120},166),_D({228,214,178,191,163},166),_D({245,199,178,172,180,128,145,103,124,110,65,65},166),_D({245,199,178,172,173,133,145,115,124,98},166),_D({245,198,174,171,168,146,157,117},166),_D({246,198,173,189,177,142,154},166),_D({246,193,169,174,177,139,141,33,94,126,73,71},166),_D({231,195,176,161,191},166),_D({228,210,178,161,191,158},166),_D({229,223,175,184,190,133,145,115,124,98},166),_D({229,210,178,191,181,147},166)}
-R.UIElements.Farm_Fruit=_0x365iaq:CreateDropdown({
-Name=_D({118,23,17,77,11,100,36,187,223,153,8,229,246,159,231,184,249,163,64,34,122,9,21,80,14,91,40,177,194,165,252,129},166),
-Options=_0x366ads,
-CurrentOption=R.farm_fruit_v,
-Flag=_D({224,210,178,160,133,161,134,116,103,111},166),
-Callback=function(v)
-local fruit=_0x32dug(v)
-_0x7jvd.Farm_Fruit=fruit
-R.farm_fruit_v=fruit
-end,
-})
-R.UIElements.Farm_AutoPlant=_0x365iaq:CreateToggle({
-Name=_D({231,198,180,162,250,183,152,96,96,111,8,29,146,253,124,184,246,83,32,77,30,103,124,0,93,58,121,213,167,51,12,233,252,131,208,189,192,167,220,192,220,205,173,166,150,198},166),
-CurrentValue=R.farm_auto_plant_v,
-Flag=_D({224,210,178,160,133,166,129,117,97,75,68,84,44,59},166),
-Callback=function(v)
-_0x7jvd.Farm_AutoPlant=v==true
-if not v then
-_G.HubFarmAbortPlant=true
-else
-_G.HubFarmAbortPlant=false
-end
-_0x23eesx()
-end,
-})
-R.UIElements.Farm_AutoPlantFly=_0x365iaq:CreateToggle({
-Name=_D({224,223,185,237,10,93,212,81,98,122,70,65,98,13,51,17,86,171,64,35,123,53,20,101,14,94,40,190,195,147,252,132,151,216,176,212,90,86,18,113,22,107,114,5,89,198},166),
-CurrentValue=R.farm_auto_plant_fly_v,
-Flag=_D({224,210,178,160,133,166,129,117,97,75,68,84,44,59,26,5,15},166),
-Callback=function(v)
-_0x7jvd.Farm_AutoPlantFly=v==true
-if not v then
-_G.HubFarmAbortFly=true
-_0x335jwn()
-_0x322csa()
-else
-_G.HubFarmAbortFly=false
-end
-_0x23eesx()
-end,
-})
-R.UIElements.Farm_PlantRange=_0x365iaq:CreateSlider({
-Name=_D({246,223,161,163,174,199,134,96,96,124,77},166),
-Range={1,30},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=R.farm_plant_range_v,
-Flag=_D({224,210,178,160,133,183,152,96,96,111,122,84,44,40,57},166),
-Callback=function(v)
-_0x7jvd.Farm_PlantRange=v
-R.farm_plant_range_v=v
-end,
-})
-R.UIElements.Farm_PlantTweenSpeed=_0x365iaq:CreateSlider({
-Name=_D({224,223,185,247,250,54,117,209,180,203,150,228,194,159,226,184,247,82,18,76,38,151,20,107,254,187,148,100,124,107,12,123,41,43},166),
-Range={8,120},
-Increment=2,
-Suffix=_D({134,192,176,169},166),
-CurrentValue=tonumber(_0x7jvd.Farm_PlantTweenSpeed)or 18,
-Flag=_D({224,210,178,160,133,183,152,96,96,111,124,66,39,42,50,58,6,230,245,249},166),
-Callback=function(v)
-_0x7jvd.Farm_PlantTweenSpeed=v
-end,
-})
-R.UIElements.Farm_PlantDelay=_0x365iaq:CreateSlider({
-Name=_D({246,223,161,163,174,199,144,100,98,122,81,21,106,60,117},166),
-Range={0.01,1},
-Increment=0.01,
-Suffix="s",
-CurrentValue=R.farm_plant_delay_v,
-Flag=_D({224,210,178,160,133,183,152,96,96,111,108,80,46,46,37},166),
-Callback=function(v)
-_0x7jvd.Farm_PlantDelay=v
-R.farm_plant_delay_v=v
-end,
-})
-R.UIElements.Farm_AutoHarvest=_0x365iaq:CreateToggle({
-Name=_D({231,198,180,162,250,175,149,115,120,126,91,65,98,103,140,219,86,82,16,77,26,103,112,1,102,58,123,212,147,207,153,21,102,131,218,189,202,87,46,129,230,222,186,190,142,138,213},166),
-CurrentValue=R.farm_auto_harvest_v,
-Flag=_D({224,210,178,160,133,166,129,117,97,83,73,71,52,42,47,29},166),
-Callback=function(v)
-_0x7jvd.Farm_AutoHarvest=v
-R.farm_auto_harvest_v=v
-if not v then
-_G.HubFarmAbortHarvest=true
-_0x322csa()
-_0x325qne()
-else
-_G.HubFarmAbortHarvest=false
-end
-end,
-})
-R.UIElements.Farm_HarvestRange=_0x365iaq:CreateSlider({Name=_D({238,210,178,187,191,148,128,33,124,122,70,82,39},166),Range={1,30},Increment=1,Suffix=_D({134,192,180,184,190,148},166),CurrentValue=R.farm_harvest_range_v,Flag=_D({224,210,178,160,133,175,149,115,120,126,91,65,16,46,50,14,19},166),Callback=function(v)_0x7jvd.Farm_HarvestRange=v;R.farm_harvest_range_v=v end})
-_0x365iaq:CreateSection(_D({246,223,161,163,174,199,182,110,118,59,249,180,146,250,141,235,166,57,64,45,138,159,20,111,15,105,216,213,175,207,146,233,245,122},166))
-R.UIElements.Farm_GridStepDelay=_0x365iaq:CreateSlider({
-Name=_D({118,36,16,125,10,83,36,180,223,155,248,131,146,245,140,217,86,83,44,77,31,103,114,1,106,58,123,37,195,144,253,190,150,230,176,212,170,61,68,17,126,7,24,109},166),
-Range={0.05,1},
-Increment=0.05,
-Suffix="s",
-CurrentValue=R.farm_grid_step_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,72,92,80,50,11,57,5,23,250},166),
-Callback=function(v)
-_0x7jvd.Farm_GridStepDelay=v
-R.farm_grid_step_v=v
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({151,133,3,90,235,209,212,81,98,122,70,65,98,13,51,17,86,171,162,168,156,158},166),
-Callback=function()
-_0x363cqc(16)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({151,134,3,90,235,210,212,81,98,122,70,65,98,13,51,17,86,171,162,175,159,158},166),
-Callback=function()
-_0x363cqc(15)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({151,131,3,90,235,215,212,81,98,122,70,65,98,13,51,17,86,171,161,173,154,158},166),
-Callback=function()
-_0x363cqc(10)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({147,112,87,248,250,183,152,96,96,111,8,119,45,55,124,65,68,182,185},166),
-Callback=function()
-_0x363cqc(5)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({149,131,3,90,233,215,212,81,98,122,70,65,98,13,51,17,86,171,169,173,154,158},166),
-Callback=function()
-_0x363cqc(30)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({146,131,3,90,238,215,212,81,98,122,70,65,98,13,51,17,86,171,161,171,154,135,237},166),
-Callback=function()
-_0x363cqc(40)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({147,131,3,90,239,215,212,81,98,122,70,65,98,13,51,17,86,171,162,168,154,135,237},166),
-Callback=function()
-_0x363cqc(50)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({144,131,3,90,236,215,212,81,98,122,70,65,98,13,51,17,86,171,163,171,154,135,237},166),
-Callback=function()
-_0x363cqc(60)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({145,131,3,90,237,215,212,81,98,122,70,65,98,13,51,17,86,171,164,164,154,135,237},166),
-Callback=function()
-_0x363cqc(70)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({158,131,3,90,226,215,212,81,98,122,70,65,98,13,51,17,86,171,166,169,154,135,237},166),
-Callback=function()
-_0x363cqc(80)
-end,
-})
-_0x365iaq:CreateSection(_D({118,18,16,120,11,101,36,187,222,171,5,229,253,158,220,185,195,83,34,76,38,102,74},166))
-R.UIElements.Farm_GridOverlay=_0x365iaq:CreateToggle({
-Name=_D({118,36,16,120,10,92,37,144,222,166,248,133,147,192,124,184,247,83,37,76,40,103,126,1,110,203,168,105,115,113,88,25,4,60,24},166),
-CurrentValue=R.farm_grid_overlay_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16},166),
-Callback=function(v)
-if _G.HubConfigLoading then
-return
-end
-_0x315lrt(v==true)
-end,
-})
-R.UIElements.Farm_GridOverlaySize=_0x365iaq:CreateSlider({
-Name=_D({118,19,16,125,10,80,36,189,222,174,249,181,98,158,221,185,195,82,18,77,16,103,124,241,246,165,59,146,92,54},166),
-Range={3,80},
-Increment=1,
-Suffix="",
-CurrentValue=R.farm_grid_overlay_size_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,37,234,234,248},166),
-Callback=function(v)
-R.farm_grid_overlay_size_v=math.clamp(math.floor(v),3,80)
-_0x7jvd.Farm_GridOverlaySize=R.farm_grid_overlay_size_v
-_0x316ghu()
-end,
-})
-R.UIElements.Farm_GridOverlayFollow=_0x365iaq:CreateToggle({
-Name=_D({118,18,16,118,10,82,36,181,222,165,248,135,146,255,141,235,167,15,176,77,29,103,116,241,14,86,40,187,194,172,252,137,150,239,176,213},166),
-CurrentValue=R.farm_grid_overlay_follow_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,48,236,252,241,197,192},166),
-Callback=function(v)
-R.farm_grid_overlay_follow_v=v==true
-_0x7jvd.Farm_GridOverlayFollow=R.farm_grid_overlay_follow_v
-if R.farm_grid_overlay_v then
-if v==true then
-R.farmGridOverlayAnchor=nil
-R.farmGridOverlayFixedYaw=nil
-elseif _0x232vvc()then
-R.farmGridOverlayAnchor=_0x233rpu()
-R.farmGridOverlayFixedYaw=_0x27ebgn()
-end
-_0x316ghu()
-end
-end,
-})
-R.UIElements.Farm_GridOverlayRotate=_0x365iaq:CreateToggle({
-Name=_D({118,44,16,115,10,85,36,191,223,155,248,139,147,205,124,185,193,83,32,189,122,11,20,108,14,85,40,188},166),
-CurrentValue=R.farm_grid_overlay_rotate_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,36,236,228,252,222,210},166),
-Callback=function(v)
-R.farm_grid_overlay_rotate_v=v==true
-_0x7jvd.Farm_GridOverlayRotate=R.farm_grid_overlay_rotate_v
-_0x316ghu()
-end,
-})
-R.UIElements.Farm_GridOverlayGap=_0x365iaq:CreateSlider({
-Name=_D({118,19,16,125,11,102,37,128,223,153,248,139,147,192,140,212,166,59,64,40,138,103,120,1,107,59,78,213,166,206,175,25,151,220,177,228,170,63,68,27,126,11,24,105,50,87},166),
-Range={0.65,1.5},
-Increment=0.01,
-Suffix="×",
-CurrentValue=R.farm_grid_overlay_gap_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,49,226,224},166),
-Callback=function(v)
-R.farm_grid_overlay_gap_v=math.clamp(v,0.65,1.5)
-_0x7jvd.Farm_GridOverlayGap=R.farm_grid_overlay_gap_v
-_0x316ghu()
-end,
-})
-R.UIElements.Farm_GridOverlayLift=_0x365iaq:CreateSlider({
-Name=_D({118,44,16,115,10,83,36,188,223,148,249,183,147,195,124,185,196,82,17,76,36,151,21,80,14,94,41,135,194,165,253,186},166),
-Range={-5,25},
-Increment=0.1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=R.farm_grid_overlay_lift_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,58,234,246,233},166),
-Callback=function(v)
-R.farm_grid_overlay_lift_v=math.clamp(v,-5,25)
-_0x7jvd.Farm_GridOverlayLift=R.farm_grid_overlay_lift_v
-_0x316ghu()
-end,
-})
-R.UIElements.Farm_GridOverlayTiltRight=_0x365iaq:CreateSlider({
-Name=_D({118,44,16,115,10,83,36,188,223,148,249,183,147,195,124,185,201,82,16,77,26,103,118,0,93,58,118,37,195,158,253,187,150,237,177,237,170,57,68,28,127,56},166),
-Range={-25,25},
-Increment=0.1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=R.farm_grid_overlay_tilt_right_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,34,234,252,233,248,222,163,185,170},166),
-Callback=function(v)
-R.farm_grid_overlay_tilt_right_v=math.clamp(v,-25,25)
-_0x7jvd.Farm_GridOverlayTiltRight=R.farm_grid_overlay_tilt_right_v
-_0x316ghu()
-end,
-})
-R.UIElements.Farm_GridOverlayAutoPlace=_0x365iaq:CreateToggle({
-Name=_D({231,198,180,162,250,183,152,96,109,126,8,29,147,206,140,220,167,1,64,39,122,7,237},166),
-CurrentValue=R.farm_grid_overlay_auto_place_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,55,246,228,242,250,219,165,178,187},166),
-Callback=function(v)
-_0x31fzqp(v==true)
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({118,44,16,115,11,102,37,131,222,171,248,135,146,247,141,235,167,15,176,76,43,103,113,0,92,59,66,212,145,63,253,184,150,230,176,212,171,0,68,17,127,58},166),
-Callback=function()
-if not _0x232vvc()then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110},166),Duration=3})
-return
-end
-_G.HubFarmAbortGrid=false
-R.farmGridOverlayLastPlacedKey=nil
-if not _0x31dowu()then
-if not R.farm_grid_overlay_auto_place_v then
-farmRunPlaceHerkleOverlayGrid(_0x305ugm(),nil,nil,false)
-end
-end
-end,
-})
-R.UIElements.Farm_GridOverlayFlyPlace=_0x365iaq:CreateToggle({
-Name=_D({224,223,185,237,10,93,212,208,129,202,175,229,247,159,229,185,204,83,32,77,22,151,21,80,14,94,41,135,194,165,252,129},166),
-CurrentValue=R.farm_grid_overlay_fly_place_v,
-Flag=_D({224,210,178,160,133,160,134,104,106,84,94,80,48,35,61,16,48,239,233,205,198,214,167,180},166),
-Callback=function(v)
-R.farm_grid_overlay_fly_place_v=v==true
-_0x7jvd.Farm_GridOverlayFlyPlace=R.farm_grid_overlay_fly_place_v
-if v==true then
-_0x31ehvd()
-end
-end,
-})
-R.UIElements.Farm_GridFastPlace=_0x365iaq:CreateToggle({
-Name=_D({118,34,17,70,11,102,37,131,223,155,248,133,147,192,124,184,246,83,32,76,43,102,69,0,92,59,72,213,175,207,146,233,244,131,218,189,202,167,188,199,194,194,225},166),
-CurrentValue=_0x7jvd.Farm_GridFastPlace~=false,
-Flag=_D({224,210,178,160,133,160,134,104,106,93,73,70,54,31,48,8,21,230},166),
-Callback=function(v)
-_0x7jvd.Farm_GridFastPlace=v~=false
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({118,45,17,76,11,101,36,177,222,166,248,139,146,253,140,209,167,1,65,17,138,102,68,1,110,58,121,212,147,206,174,233,246,131,221,189,196,87,38,113,20,106,75,245,51,110,44,188,199,161,224,135,154,239},166),
-Callback=function()
-R.farmStopGridPlacement()
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,19,16,125,11,102,37,128,223,153,248,133,146,242,140,215,166,49,64,39,122,7,228,1,96,58,121,212,144,207,156,233,251,131,222,189,200,87,47,113,27,107,117,5,82},166),Duration=2})
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({118,36,16,125,11,99,36,185,222,161,249,180,146,247,141,233,166,61,64,47,122,7,21,83,15,103,216,212,147,207,153,232,196,131,218,188,249,167,68,22,126,15,24,96,51,110,45,133},166),
-Callback=function()
-if not _0x232vvc()then
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,46,16,120,11,101,212,209,177,203,157,228,194,158,221,185,200,83,45,77,26,103,114,1,110},166),Duration=3})
-return
-end
-R.farm_grid_overlay_follow_v=false
-_0x7jvd.Farm_GridOverlayFollow=false
-R.farmGridOverlayAnchor=_0x233rpu()
-R.farmGridOverlayFixedYaw=_0x27ebgn()
-R.farmGridOverlayAutoPlaceFinished=false
-R.farmGridOverlayLastPlacedKey=nil
-if R.UIElements.Farm_GridOverlayFollow and R.UIElements.Farm_GridOverlayFollow.Set then
-R.UIElements.Farm_GridOverlayFollow:Set(false)
-end
-if not R.farm_grid_overlay_v then
-_0x315lrt(true)
-if R.UIElements.Farm_GridOverlay and R.UIElements.Farm_GridOverlay.Set then
-R.UIElements.Farm_GridOverlay:Set(true)
-end
-else
-_0x316ghu()
-end
-_0x5ufy:Notify({Title=_D({118,18,16,120,11,101,36,187,222,171},166),Content=_D({118,28,16,119,10,89,37,129,223,151,8,228,193,158,221,184,244,83,32,77,23,103,122,1,108,59,67,213,167,207,145},166),Duration=2})
-end,
-})
-_0x365iaq:CreateSection(_D({118,23,16,118,10,87,36,184,46,202,172,229,247,158,220,185,202,82,27,189,130,103,122,0,92,59,76,213,167,207,151,232,202,131,221,189,196,167,68,31,127,57,232,152,141,153,153,100,115,77,68,20},166))
-R.UIElements.Farm_ZoneFlySpeed=_0x365iaq:CreateSlider({
-Name=_D({118,18,16,119,10,89,37,129,222,165,249,180,147,205,141,229,86,82,20,77,17,103,116,1,103,203,41,129,194,170,253,185,150,239,177,230},166),
-Range={5,80},
-Increment=0.5,
-Suffix=_D({134,192,180,184,190,148,219,114},166),
-CurrentValue=_0x235huy(),
-Flag=_D({224,210,178,160,133,189,155,111,107,93,68,76,17,63,57,12,18},166),
-Callback=function(v)
-_0x7jvd.Farm_ZoneFlySpeed=math.clamp(v,5,80)
-R.farm_zone_fly_speed_v=_0x7jvd.Farm_ZoneFlySpeed
-end,
-})
-_0x365iaq:CreateButton({
-Name=_D({118,18,16,119,11,103,37,138,223,153,249,185,98,159,227,184,246,83,37,77,24,102,72,0,80,203,215,37,194,173,253,178,150,233,176,214,90,193,248,216},166),
-Callback=function()
-_0x334thr()
-_0x315lrt(false)
-if R.UIElements.Farm_GridOverlay and R.UIElements.Farm_GridOverlay.Set then
-R.UIElements.Farm_GridOverlay:Set(false)
-end
-end,
-})
-end)()
-hubSchedRegister(
-_D({192,210,178,160,146,134,134,119,107,104,92},166),
-function()
-if _0x23deie then
-return 0.1
-end
-if not _0x232vvc()then
-return 0.2
-end
-return 0.1
-end,
-function()
-if _0x23deie or not _0x232vvc()then
-return
-end
-local _0x368lrd=tonumber(R.farm_harvest_range_v)or 30
-local _0x369mba=_0x32dug(R.farm_fruit_v)
-local _0x1a9aam=R.hubGetBushes(_0x368lrd,_0x369mba)
-for _,bush in ipairs(_0x1a9aam)do
-if not R.farm_auto_harvest_v or _G.HubFarmAbortHarvest then
-break
-end
-local eid=bush._0x1actkq
-if eid then
-R.pickup(eid)
-end
-end
-end,
-function()
-return R.farm_auto_harvest_v==true
-end
-)
-hubSchedRegister(
-_D({192,210,178,160,138,139,149,111,122},166),
-function()
-if _0x23deie then
-return 0.1
-end
-if not _0x232vvc()then
-return 0.2
-end
-return math.max(tonumber(R.farm_plant_delay_v)or 0.1,0.01)
-end,
-function()
-if _0x23deie or not _0x232vvc()then
-return
-end
-local range=tonumber(R.farm_plant_range_v)or 30
-local _0x36aebw=_0x33lzs(_0x32dug(R.farm_fruit_v))
-for _,box in ipairs(_0x360qja(range))do
-if _0x7jvd.Farm_AutoPlant~=true or _G.HubFarmAbortPlant then
-break
-end
-if _0x336zya(box.deployable)and box._0x1actkq then
-_0x362hrn(box._0x1actkq,_0x36aebw)
-end
-end
-end,
-function()
-return _0x7jvd.Farm_AutoPlant==true
-end
-)
-hubSchedRegister(
-_D({192,210,178,160,138,139,149,111,122,93,68,76},166),
-function()
-if _0x23deie then
-return 0.1
-end
-if not _0x232vvc()then
-return 0.2
-end
-return 0.2
-end,
-function()
-if _0x23deie or not _0x232vvc()then
-return
-end
-local range=tonumber(R.farm_plant_range_v)or 30
-local _0x36aebw=_0x33lzs(_0x32dug(R.farm_fruit_v))
-local _0x36bwjp=_0x360qja(range)
-if#_0x36bwjp==0 then
-return
-end
-local box=_0x36bwjp[1]
-if not _0x336zya(box.deployable)then
-return
-end
-local dep=box.deployable
-local ppart=dep and(dep.PrimaryPart or dep:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166)))
-if ppart then
-_0x337lyv(ppart)
-end
-if _0x7jvd.Farm_AutoPlantFly~=true or _G.HubFarmAbortFly then
-_0x322csa()
-return
-end
-if _0x7jvd.Farm_AutoPlant==true and _0x336zya(dep)and box._0x1actkq then
-_0x362hrn(box._0x1actkq,_0x36aebw)
-end
-_0x335jwn()
-_0x322csa()
-end,
-function()
-return _0x7jvd.Farm_AutoPlantFly==true
-end
-)
-if R.plr then
-R.plr.CharacterAdded:Connect(function()
-_0x335jwn()
-_0x322csa()
-end)
-end
-end)()
-do
-local F3_FRUIT_OPTIONS={
-_D({228,223,175,162,190,129,134,116,103,111},166),_D({228,223,181,168,188,149,129,104,122},166),_D({234,214,173,162,180},166),_D({229,220,163,162,180,146,128},166),_D({236,214,172,161,163},166),_D({228,210,174,172,180,134},166),_D({233,193,161,163,189,130},166),
-_D({233,215,164,175,191,149,134,120},166),_D({228,214,178,191,163},166),_D({245,199,178,172,180,128,145,103,124,110,65,65},166),_D({245,199,178,172,173,133,145,115,124,98},166),_D({245,198,174,171,168,146,157,117},166),_D({246,198,173,189,177,142,154},166),
-_D({246,193,169,174,177,139,141,33,94,126,73,71},166),_D({231,195,176,161,191},166),_D({228,210,178,161,191,158},166),_D({229,223,175,184,190,133,145,115,124,98},166),_D({229,210,178,191,181,147},166),
-}
-local F3_PB_SCAN_IV=0.45
-local F3_BUSH_SCAN_IV=0.28
-local F3_FLY_TARGET_IV=0.35
-local F3_FLY_ARRIVE=5
-local F3_PLANT_PER_CYCLE=12
-local F3_WS_BUSH_MAX=200
-_G.HubF3AbortHarvest=false
-local f3Root,f3Char
-local _0x36fxuv=nil
-local _0x370ehc=true
-local _0x371vwh=0
-local _0x372eiu=nil
-local _0x373eru,_0x374gnd,_0x375xmk=nil,nil,nil
-local _0x376kpn={}
-local _0x377enn=0
-local _0x378zut={}
-local _0x379ntb=0
-local _0x37awro=""
-local function _0x37blzd()
-f3Char=LocalPlayer.Character
-f3Root=f3Char and f3Char:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if f3Root then
-R.root=f3Root
-R.char=f3Char
-end
-return f3Root~=nil
-end
-local function _0x37camr(range,fruitname)
-if not _0x37blzd()then
-return{}
-end
-return R.hubGetBushes(range,fruitname)
-end
-local function _0x37dtfg(a,b)
-local d=a-b
-return d.X*d.X+d.Y*d.Y+d.Z*d.Z
-end
-local function _0x37ekdk()
-if _0x372eiu then
-_0x372eiu:Disconnect()
-_0x372eiu=nil
-end
-if _0x373eru then
-pcall(function()
-_0x373eru:Destroy()
-end)
-_0x373eru=nil
-end
-if _0x374gnd then
-pcall(function()
-_0x374gnd:Destroy()
-end)
-_0x374gnd=nil
-end
-if _0x375xmk then
-pcall(function()
-_0x375xmk:Destroy()
-end)
-_0x375xmk=nil
-end
-_G.HubF3FlyActive=false
-if f3Char then
-local hum=f3Char:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum and not(R.Move and R.Move.Fly and _0x7jvd.MOV_Fly)then
-hum.PlatformStand=false
-end
-end
-if f3Root and f3Root.Parent then
-pcall(function()
-f3Root.AssemblyLinearVelocity=Vector3.zero
-f3Root.AssemblyAngularVelocity=Vector3.zero
-end)
-end
-end
-local function _0x37fivl(hrp)
-if _0x375xmk and _0x375xmk.Parent~=hrp then
-_0x375xmk:Destroy()
-_0x375xmk=nil
-end
-if not _0x375xmk then
-_0x375xmk=Instance.new(_D({231,199,180,172,185,143,153,100,96,111},166))
-_0x375xmk.Name=_D({238,198,162,139,233,161,152,120,79,111,92},166)
-_0x375xmk.Parent=hrp
-end
-if _0x373eru and _0x373eru.Parent==hrp then
-return_D({202,218,174,168,187,149},166)
-end
-if _0x374gnd and _0x374gnd.Parent==hrp then
-return_D({196,220,164,180},166)
-end
-if _0x373eru then
-_0x373eru:Destroy()
-_0x373eru=nil
-end
-if _0x374gnd then
-_0x374gnd:Destroy()
-_0x374gnd=nil
-end
-local ok=pcall(function()
-local lv=Instance.new(_D({234,218,174,168,187,149,162,100,98,116,75,92,54,54},166))
-lv.Name=_D({238,198,162,139,233,161,152,120,66,77},166)
-lv.Attachment0=_0x375xmk
-lv.RelativeTo=Enum.ActuatorRelativeTo.World
-lv.MaxForce=500000
-lv.Parent=hrp
-_0x373eru=lv
-end)
-if ok and _0x373eru then
-return_D({202,218,174,168,187,149},166)
-end
-_0x374gnd=Instance.new(_D({228,220,164,180,140,130,152,110,109,114,92,76},166))
-_0x374gnd.Name=_D({238,198,162,139,233,161,152,120,76,77},166)
-_0x374gnd.MaxForce=Vector3.new(500000,500000,500000)
-_0x374gnd.P=12500
-_0x374gnd.Parent=hrp
-return_D({196,220,164,180},166)
-end
-local function _0x380cvj()
-return math.clamp(tonumber(_0x7jvd.F3_TweenSpeed)or 28,12,120)
-end
-local function _0x381nrt()
-return math.clamp(tonumber(_0x7jvd.F3_PlantInteractRange)or 12,3,80)
-end
-local function _0x382iql()
-_0x377enn=0
-_0x379ntb=0
-table.clear(_0x376kpn)
-table.clear(_0x378zut)
-_0x370ehc=true
-end
-local function _0x383jof(_0x1actkq,_0x36aebw)
-if R.interactStructure then
-R.interactStructure(_0x1actkq,_0x36aebw)
-elseif _0x2bmmo.InteractStructure and _0x2bmmo.InteractStructure.send then
-pcall(function()
-_0x2bmmo.InteractStructure.send({entityID=_0x1actkq,_0x36aebw=_0x36aebw})
-end)
-end
-end
-local function _0x384een(_0x1actkq)
-if R.pickup then
-R.pickup(_0x1actkq)
-elseif _0x2bmmo.Pickup and _0x2bmmo.Pickup.send then
-pcall(function()
-_0x2bmmo.Pickup.send(_0x1actkq)
-end)
-end
-end
-local function _0x385cvj(range)
-if not _0x37blzd()then
-table.clear(_0x376kpn)
-return _0x376kpn
-end
-local now=tick()
-range=tonumber(range)or 30
-local _0x1e2gaq=range*range
-if _0x377enn>0 and(now-_0x377enn)<F3_PB_SCAN_IV then
-return _0x376kpn
-end
-table.clear(_0x376kpn)
-_0x377enn=now
-local dep=workspace:FindFirstChild(_D({226,214,176,161,181,158,149,99,98,126,91},166))
-if not dep then
-return _0x376kpn
-end
-local _0x1aaede=f3Root.Position
-for _,deployable in ipairs(dep:GetChildren())do
-if deployable:IsA(_D({235,220,164,168,182},166))and deployable.Name==_D({246,223,161,163,174,199,182,110,118},166)then
-local _0x1actkq=deployable:GetAttribute(_D({227,221,180,164,174,158,189,69},166))
-local ppart=deployable.PrimaryPart or deployable:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if _0x1actkq and ppart then
-local _0x1e5wts=_0x37dtfg(ppart.Position,_0x1aaede)
-if _0x1e5wts<=_0x1e2gaq then
-_0x376kpn[#_0x376kpn+1]={
-_0x1actkq=_0x1actkq,
-deployable=deployable,
-_0x1e5wts=_0x1e5wts,
-pos=ppart.Position,
-}
-end
-end
-end
-end
-if#_0x376kpn>1 then
-table.sort(_0x376kpn,function(a,b)
-return a._0x1e5wts<b._0x1e5wts
-end)
-end
-return _0x376kpn
-end
-local function _0x386pyl(range,fruitname)
-if not _0x37blzd()then
-table.clear(_0x378zut)
-return _0x378zut
-end
-local now=tick()
-local key=tostring(_0x32dug(fruitname)or"")
-range=tonumber(range)or 30
-if _0x379ntb>0 and _0x37awro==key and(now-_0x379ntb)<F3_BUSH_SCAN_IV then
-return _0x378zut
-end
-table.clear(_0x378zut)
-_0x379ntb=now
-_0x37awro=key
-local _0x1a9aam=_0x37camr(range,fruitname)
-for i=1,math.min(#_0x1a9aam,F3_WS_BUSH_MAX)do
-local b=_0x1a9aam[i]
-_0x378zut[#_0x378zut+1]={
-_0x1actkq=b._0x1actkq,
-model=b.model,
-_0x1e5wts=b.dist*b.dist,
-pos=b.pos,
-}
-end
-return _0x378zut
-end
-function R.f3CancelTween()
-if _G.HubConfigLoading then
-return
-end
-_0x37ekdk()
-_0x36fxuv=nil
-_0x370ehc=true
-end
-local function _0x387rfu(range)
-local pbs=_0x385cvj(range)
-for i=1,#pbs do
-local pb=pbs[i]
-if pb.deployable and pb.deployable.Parent and not pb.deployable:FindFirstChild(_D({245,214,165,169},166))then
-return pb.pos
-end
-end
-return nil
-end
-local function _0x389qhh(flyRange)
-if not _0x37blzd()then
-return nil
-end
-local fruit=_0x32dug(_0x7jvd.F3_Fruit)
-flyRange=tonumber(flyRange)or 120
-if _0x7jvd.F3_WalkToBush==true then
-local _0x38ashq=math.max(flyRange,tonumber(_0x7jvd.F3_HarvestRange)or 30)
-local bu=_0x386pyl(_0x38ashq,fruit)
-if bu[1]then
-return bu[1].pos
-end
-return _0x387rfu(flyRange)
-end
-if _0x7jvd.F3_WalkToPlantBox==true then
-return _0x387rfu(flyRange)
-end
-return nil
-end
-local function _0x38bpuh(goalPos)
-if not _0x37blzd()then
-return true
-end
-local hrp=f3Root
-local hum=f3Char and f3Char:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hum then
-hum.PlatformStand=true
-end
-_G.HubF3FlyActive=true
-local _0xcdzfu=_0x37fivl(hrp)
-local _0x338bby=goalPos+Vector3.new(0,3,0)
-local diff=_0x338bby-hrp.Position
-local dist=diff.Magnitude
-if dist<=F3_FLY_ARRIVE then
-if _0x373eru and _0x373eru.Parent==hrp then
-_0x373eru.VectorVelocity=Vector3.zero
-end
-if _0x374gnd and _0x374gnd.Parent==hrp then
-_0x374gnd.Velocity=Vector3.zero
-end
-pcall(function()
-hrp.AssemblyLinearVelocity=Vector3.zero
-end)
-return true
-end
-local dir=dist>0.01 and diff.Unit or Vector3.zero
-local vel=dir*_0x380cvj()
-if _0xcdzfu==_D({202,218,174,168,187,149},166)and _0x373eru and _0x373eru.Parent==hrp then
-_0x373eru.VectorVelocity=vel
-elseif _0x374gnd and _0x374gnd.Parent==hrp then
-_0x374gnd.Velocity=vel
-else
-pcall(function()
-hrp.AssemblyLinearVelocity=vel
-end)
-end
-return false
-end
-local function _0x38ccvy()
-if _0x372eiu then
-return
-end
-_0x372eiu=RunService.Heartbeat:Connect(function()
-local moving=_0x7jvd.F3_WalkToBush==true or _0x7jvd.F3_WalkToPlantBox==true
-if not moving then
-_0x37ekdk()
-return
-end
-if not _0x37blzd()then
-return
-end
-local now=tick()
-if _0x370ehc or not _0x36fxuv or(now-_0x371vwh)>=F3_FLY_TARGET_IV then
-_0x36fxuv=_0x389qhh(tonumber(_0x7jvd.F3_TweenRange)or 120)
-_0x371vwh=now
-_0x370ehc=false
-end
-if _0x36fxuv then
-if _0x38bpuh(_0x36fxuv)then
-_0x370ehc=true
-end
-else
-if _0x373eru and _0x373eru.Parent==f3Root then
-_0x373eru.VectorVelocity=Vector3.zero
-end
-if _0x374gnd and _0x374gnd.Parent==f3Root then
-_0x374gnd.Velocity=Vector3.zero
-end
-end
-end)
-end
-R.f3EnsureWalkLoop=_0x38ccvy
-R._0x38ccvy=_0x38ccvy
-R.f3StopWalkMotion=_0x37ekdk
-R._0x37ekdk=_0x37ekdk
-R.f3InvalidateF3Caches=_0x382iql
-local _0x38eblf=_0x6nun:CreateTab(_D({224,210,178,160,179,137,147,33,61},166),4483362458)
-_0x38eblf:CreateSection(_D({231,198,180,162,250,183,152,96,96,111},166))
-R.UIElements.F3_Fruit=_0x38eblf:CreateDropdown({
-Name=_D({118,23,17,77,11,100,36,187,223,153,8,26,98,158,221,185,195,83,44,76,37},166),
-Options=F3_FRUIT_OPTIONS,
-CurrentOption=_0x32dug(_0x7jvd.F3_Fruit),
-Flag=_D({224,128,159,139,168,146,157,117},166),
-Callback=function(v)
-_0x7jvd.F3_Fruit=_0x32dug(v)
-_0x379ntb=0
-_0x370ehc=true
-end,
-})
-R.UIElements.F3_AutoPlant=_0x38eblf:CreateToggle({
-Name=_D({231,198,180,162,250,183,152,96,96,111,8,29,147,207,141,230,166,55,64,35,122,11,228,0,95,203,41,138,195,150,252,129,150,233,176,211,170,59,189},166),
-CurrentValue=_0x7jvd.F3_AutoPlant==true,
-Flag=_D({224,128,159,140,175,147,155,81,98,122,70,65},166),
-Callback=function(v)
-_0x7jvd.F3_AutoPlant=v==true
-if v then
-_0x377enn=0
-end
-end,
-})
-R.UIElements.F3_PlantRange=_0x38eblf:CreateSlider({
-Name=_D({246,223,161,163,174,199,134,96,96,124,77},166),
-Range={10,150},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.F3_PlantRange or 30,
-Flag=_D({224,128,159,157,182,134,154,117,92,122,70,82,39},166),
-Callback=function(v)
-_0x7jvd.F3_PlantRange=v
-_0x377enn=0
-end,
-})
-R.UIElements.F3_PlantInteractRange=_0x38eblf:CreateSlider({
-Name=_D({246,223,161,163,174,199,157,111,122,126,90,84,33,59,124,27,23,237,247,248},166),
-Range={3,80},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.F3_PlantInteractRange or 12,
-Flag=_D({224,128,159,157,182,134,154,117,71,117,92,80,48,46,63,29,36,226,254,250,207},166),
-Callback=function(v)
-_0x7jvd.F3_PlantInteractRange=v
-end,
-})
-R.UIElements.F3_PlantDelay=_0x38eblf:CreateSlider({
-Name=_D({246,223,161,163,174,199,144,100,98,122,81},166),
-Range={0.01,0.3},
-Increment=0.01,
-Suffix=_D({134,192},166),
-CurrentValue=_0x7jvd.F3_PlantDelay or 0.05,
-Flag=_D({224,128,159,157,182,134,154,117,74,126,68,84,59},166),
-Callback=function(v)
-_0x7jvd.F3_PlantDelay=v
-end,
-})
-_0x38eblf:CreateSection(_D({231,198,180,162,250,175,149,115,120,126,91,65},166))
-R.UIElements.F3_AutoHarvest=_0x38eblf:CreateToggle({
-Name=_D({231,198,180,162,250,175,149,115,120,126,91,65,98,103,20,12,4,232,252,248,138,208,161,165,188,158,139,109,119,108,12,18,102,35,9,14,17,242,228,136},166),
-CurrentValue=_0x7jvd.F3_AutoHarvest==true,
-Flag=_D({224,128,159,140,175,147,155,73,111,105,94,80,49,59},166),
-Callback=function(v)
-_0x7jvd.F3_AutoHarvest=v==true
-if not v then
-_G.HubF3AbortHarvest=true
-else
-_G.HubF3AbortHarvest=false
-end
-end,
-})
-R.UIElements.F3_HarvestRange=_0x38eblf:CreateSlider({
-Name=_D({238,210,178,187,191,148,128,33,124,122,70,82,39},166),
-Range={1,30},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.F3_HarvestRange or 30,
-Flag=_D({224,128,159,133,187,149,130,100,125,111,122,84,44,40,57},166),
-Callback=function(v)
-_0x7jvd.F3_HarvestRange=v
-_0x379ntb=0
-end,
-})
-_0x38eblf:CreateSection(_D({224,223,185,237,242,183,152,96,96,111,8,119,45,55,117},166))
-_0x38eblf:CreateParagraph({
-Title=_D({118,41,16,125,10,93,212,208,142,203,152,229,243,159,226,184,244,83,32,77,31,102,70},166),
-Content=_D({118,44,16,115,10,92,37,144,223,153,8,229,248,111,140,214,167,0,65,28,123,53,21,90,14,87,216,85,126,126,66,77,102,17,15,21,90,175,216,200,192,222,169,167,180,138,144,102,117,74,68,68,99,121,68,48,11,255,247,133,226,211,173,183,146,211,209,140,202,151,228,247,158,235,184,192,83,13,188,121,4,227,128,177,139,153,112,49,119,69,76,32,32,62,15,13,166,225,193,195,221,162,250,193,172,142,123,125,24,15,237,200,134,222,160,205,91,16,116,1,110,112,8,85,210,46,143,200,166,227,254,157,236,183,196,81,55,183,136,101,122,31,97,57,70,210,151,205,159,23,148,238,143,232,169,4,67,29,124,7,22,106,192,60,117,214,157,241,150,235,242,123},166),
-})
-R.UIElements.F3_WalkToPlantBox=_0x38eblf:CreateToggle({
-Name=_D({224,223,185,237,174,136,212,81,98,122,70,65,98,13,51,17},166),
-CurrentValue=_0x7jvd.F3_WalkToPlantBox==true,
-Flag=_D({224,128,159,154,187,139,159,85,97,75,68,84,44,59,30,6,14},166),
-Callback=function(v)
-_0x7jvd.F3_WalkToPlantBox=v==true
-if v==true then
-_0x7jvd.F3_WalkToBush=false
-pcall(function()
-if R.UIElements.F3_WalkToBush and R.UIElements.F3_WalkToBush.Set then
-R.UIElements.F3_WalkToBush:Set(false)
-end
-end)
-_0x382iql()
-_0x38ccvy()
-else
-if _0x7jvd.F3_WalkToBush~=true then
-_0x37ekdk()
-else
-_0x38ccvy()
-end
-end
-end,
-})
-R.UIElements.F3_WalkToBush=_0x38eblf:CreateToggle({
-Name=_D({224,223,185,247,250,165,129,114,102,59,248,141,146,242,140,217,167,4,64,40,138,231,168,176,176,159,216,71,125,103},166),
-CurrentValue=_0x7jvd.F3_WalkToBush==true,
-Flag=_D({224,128,159,154,187,139,159,85,97,89,93,70,42},166),
-Callback=function(v)
-_0x7jvd.F3_WalkToBush=v==true
-if v==true then
-_0x7jvd.F3_WalkToPlantBox=false
-pcall(function()
-if R.UIElements.F3_WalkToPlantBox and R.UIElements.F3_WalkToPlantBox.Set then
-R.UIElements.F3_WalkToPlantBox:Set(false)
-end
-end)
-_0x382iql()
-_0x38ccvy()
-else
-if _0x7jvd.F3_WalkToPlantBox~=true then
-_0x37ekdk()
-else
-_0x38ccvy()
-end
-end
-end,
-})
-R.UIElements.F3_TweenRange=_0x38eblf:CreateSlider({
-Name=_D({224,223,185,237,168,134,154,102,107},166),
-Range={10,300},
-Increment=1,
-Suffix=_D({134,192,180,184,190,148},166),
-CurrentValue=_0x7jvd.F3_TweenRange or 120,
-Flag=_D({224,128,159,153,173,130,145,111,92,122,70,82,39},166),
-Callback=function(v)
-_0x7jvd.F3_TweenRange=v
-_0x382iql()
-end,
-})
-R.UIElements.F3_TweenSpeed=_0x38eblf:CreateSlider({
-Name=_D({224,223,185,237,169,151,145,100,106},166),
-Range={12,120},
-Increment=1,
-Suffix=_D({134,192,176,169},166),
-CurrentValue=_0x7jvd.F3_TweenSpeed or 28,
-Flag=_D({224,128,159,153,173,130,145,111,93,107,77,80,38},166),
-Callback=function(v)
-_0x7jvd.F3_TweenSpeed=v
-end,
-})
-hubSchedRegister(
-_D({192,128,144,161,187,137,128},166),
-function()
-if not _0x37blzd()then
-return 0.15
-end
-return math.max(tonumber(_0x7jvd.F3_PlantDelay)or 0.05,0.02)
-end,
-function()
-if not _0x37blzd()then
-return
-end
-local r=tonumber(_0x7jvd.F3_PlantRange)or 30
-local _0x36aebw=_0x33lzs(_0x32dug(_0x7jvd.F3_Fruit))
-local list=_0x385cvj(r)
-local _0x38fmmo=0
-local _0x21asku=f3Root.Position
-local _0x390guw=_0x381nrt()*_0x381nrt()
-for i=1,#list do
-if _0x38fmmo>=F3_PLANT_PER_CYCLE then
-break
-end
-local pb=list[i]
-local dep=pb.deployable
-if dep and dep.Parent and not dep:FindFirstChild(_D({245,214,165,169},166))then
-local pp=dep.PrimaryPart or dep:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if pp and _0x37dtfg(pp.Position,_0x21asku)<=_0x390guw then
-_0x383jof(pb._0x1actkq,_0x36aebw)
-_0x38fmmo+=1
-end
-end
-end
-end,
-function()
-return _0x7jvd.F3_AutoPlant==true
-end
-)
-hubSchedRegister(
-_D({192,128,136,172,168,145,145,114,122},166),
-function()
-if not _0x37blzd()then
-return 0.2
-end
-return 0.1
-end,
-function()
-if not _0x37blzd()or _0x7jvd.F3_AutoHarvest~=true or _G.HubF3AbortHarvest then
-return
-end
-local _0x368lrd=tonumber(_0x7jvd.F3_HarvestRange)or 30
-local _0x369mba=_0x32dug(_0x7jvd.F3_Fruit)
-local _0x1a9aam=_0x37camr(_0x368lrd,_0x369mba)
-for _,bush in ipairs(_0x1a9aam)do
-local eid=bush._0x1actkq
-if eid then
-_0x384een(eid)
-end
-end
-end,
-function()
-return _0x7jvd.F3_AutoHarvest==true
-end
-)
-task.defer(function()
-if _0x7jvd.F3_WalkToPlantBox==true or _0x7jvd.F3_WalkToBush==true then
-_0x38ccvy()
-end
-end)
-LocalPlayer.CharacterAdded:Connect(function()
-f3Char=nil
-f3Root=nil
-_0x36fxuv=nil
-_0x377enn=0
-_0x379ntb=0
-_0x370ehc=true
-_0x37ekdk()
-task.defer(function()
-if _0x7jvd.F3_WalkToPlantBox==true or _0x7jvd.F3_WalkToBush==true then
-_0x38ccvy()
-end
-end)
-end)
-end
-do
-local _0x391rmk=_0x6nun:CreateTab(_D({225,220,164,237,142,149,149,113},166),4483362458)
-local _0x392xjc=LocalPlayer:GetMouse()
-R.gt_only_full_v=_0x7jvd.GT_OnlyFull
-R.gt_only_alive_v=_0x7jvd.GT_OnlyAlive
-R.gt_range_v=_0x7jvd.GT_Range
-R.gt_snap_v=_0x7jvd.GT_Snap
-R.gt_allow_ground_v=_0x7jvd.GT_AllowGround
-R.gt_lead_v=_0x7jvd.GT_Lead
-R.gt_yaw_v=_0x7jvd.GT_Yaw
-R.gt_yofs_v=_0x7jvd.GT_Yofs
-R.gt_debug_v=_0x7jvd.GT_Debug
-R.gt_auto_on_v=_0x7jvd.GT_AutoOn
-R.gt_auto_god_hut_v=_0x7jvd.GT_AutoGodHut==true
-R.gt_auto_build_v=_0x7jvd.GT_AutoBuild
-R.gt_auto_cd_v=_0x7jvd.GT_AutoCD
-R.UIElements.GT_OnlyFull=_0x391rmk:CreateToggle({Name=_D({233,221,172,180,250,161,161,77,66,59,111,90,38,111,47,12,2,163,184,174,133,132,237},166),CurrentValue=R.gt_only_full_v,Flag=_D({225,231,159,130,180,139,141,71,123,119,68},166),Callback=function(v)_0x7jvd.GT_OnlyFull=v;R.gt_only_full_v=v end})
-R.UIElements.GT_OnlyAlive=_0x391rmk:CreateToggle({Name=_D({233,221,172,180,250,134,152,104,120,126,8,93,55,34,61,7,25,234,244,238},166),CurrentValue=R.gt_only_alive_v,Flag=_D({225,231,159,130,180,139,141,64,98,114,94,80},166),Callback=function(v)_0x7jvd.GT_OnlyAlive=v;R.gt_only_alive_v=v end})
-R.UIElements.GT_Range=_0x391rmk:CreateSlider({Name=_D({235,210,184,237,168,134,154,102,107,59,0,70,54,58,56,26,95},166),Range={10,250},Increment=1,Suffix=_D({134,192,180,184,190,148},166),CurrentValue=R.gt_range_v,Flag=_D({225,231,159,159,187,137,147,100},166),Callback=function(v)_0x7jvd.GT_Range=v;R.gt_range_v=v end})
-R.UIElements.GT_Snap=_0x391rmk:CreateToggle({Name=_D({245,221,161,189,250,147,155,33,105,105,71,64,44,43},166),CurrentValue=R.gt_snap_v,Flag=_D({225,231,159,158,180,134,132},166),Callback=function(v)_0x7jvd.GT_Snap=v;R.gt_snap_v=v end})
-R.UIElements.GT_AllowGround=_0x391rmk:CreateToggle({Name=_D({239,213,224,163,181,199,128,96,124,124,77,65,120,111,44,5,23,224,245,189,203,195,228,188,177,158,139,96,50,120,94,86,51,61,4},166),CurrentValue=R.gt_allow_ground_v,Flag=_D({225,231,159,140,182,139,155,118,73,105,71,64,44,43},166),Callback=function(v)_0x7jvd.GT_AllowGround=v;R.gt_allow_ground_v=v end})
-R.UIElements.GT_Lead=_0x391rmk:CreateSlider({Name=_D({234,214,161,169,250,129,155,115,121,122,90,81,98,103,47,29,3,231,227,180},166),Range={0,12},Increment=0.1,CurrentValue=R.gt_lead_v,Flag=_D({225,231,159,129,191,134,144},166),Callback=function(v)_0x7jvd.GT_Lead=v;R.gt_lead_v=v end})
-R.UIElements.GT_Yaw=_0x391rmk:CreateSlider({Name=_D({255,210,183,237,242,131,145,102,39},166),Range={0,359},Increment=1,Suffix="°",CurrentValue=R.gt_yaw_v,Flag=_D({225,231,159,148,187,144},166),Callback=function(v)_0x7jvd.GT_Yaw=v;R.gt_yaw_v=v end})
-R.UIElements.GT_Yofs=_0x391rmk:CreateSlider({Name=_D({238,214,169,170,178,147,212,110,104,125,91,80,54,111,116,26,2,246,244,238,131},166),Range={-3,8},Increment=0.1,CurrentValue=R.gt_yofs_v,Flag=_D({225,231,159,148,181,129,135},166),Callback=function(v)_0x7jvd.GT_Yofs=v;R.gt_yofs_v=v end})
-R.UIElements.GT_Debug=_0x391rmk:CreateToggle({Name=_D({226,214,162,184,189,199,132,115,103,117,92,70,98,103,26,80,95},166),CurrentValue=R.gt_debug_v,Flag=_D({225,231,159,137,191,133,129,102},166),Callback=function(v)_0x7jvd.GT_Debug=v;R.gt_debug_v=v end})
-_0x391rmk:CreateSection(_D({235,210,174,184,187,139,212,105,97,111,67,80,59,60},166))
-local STRUCTS={
-{name=_D({228,218,167,237,149,139,211,33,70,110,92},166),defaultKey=Enum.KeyCode.G,defaultCD=0.15},
-{name=_D({239,193,175,163,250,176,149,109,98},166),defaultKey=Enum.KeyCode.H,defaultCD=0.15},
-{name=_D({225,220,164,237,146,146,128},166),defaultKey=Enum.KeyCode.J,defaultCD=0.15},
-{name=_D({234,210,164,169,191,149},166),defaultKey=Enum.KeyCode.K,defaultCD=0.15},
-{name=_D({229,219,165,190,174},166),defaultKey=Enum.KeyCode.L,defaultCD=0.15},
-}
-local S,ROW={},{}
-local function _0x393ddp(name)
-return(_D({225,231,159,168,180,184,209,114},166)):format(tostring(name):gsub(_D({253,237,229,186,135,204},166),"_"))
-end
-if not _parseKeyName then
-function _parseKeyName(s)
-s=tostring(s or""):gsub(_D({131,192,235},166),"")
-return Enum.KeyCode[s]or Enum.KeyCode.Unknown
-end
-end
-for _,it in ipairs(STRUCTS)do
-local _0x394xbx=_0x7jvd.GT_Bindings and _0x7jvd.GT_Bindings[it.name]
-local kc=_0x394xbx and _parseKeyName(_0x394xbx)or it.defaultKey
-if kc==Enum.KeyCode.Unknown then
-kc=it.defaultKey
-end
-S[it.name]={enabled=(it.name==_D({228,218,167,237,149,139,211,33,70,110,92},166)),key=kc,cd=it.defaultCD,lastAt=0}
-end
-function GT_SyncBindsFromUI()
-for name,row in pairs(ROW)do
-local txt=row.keyText or(_0x7jvd.GT_Bindings and _0x7jvd.GT_Bindings[name])
-if txt then
-local kc=_parseKeyName(txt)
-if kc and kc~=Enum.KeyCode.Unknown then
-S[name].key=kc
-end
-end
-end
-end
-R.awaitingRebindFor=nil
-local function mkRow(data)
-local n=data.name
-local st=S[n]
-local flag=_0x393ddp(n)
-ROW[n]={keyText=st.key.Name}
-R.UIElements[flag]=_0x391rmk:CreateToggle({
-Name=_D({227,221,161,175,182,130,206,33},166)..n,
-CurrentValue=st.enabled,
-Flag=flag,
-Callback=function(v)st.enabled=v end,
-})
-local _0x398hcf=_0x391rmk:CreateInput({
-Name=_D({237,214,185,237,242},166)..n..")",
-PlaceholderText=st.key.Name,
-RemoveTextAfterFocusLost=false,
-Callback=function(text)
-local row=ROW[n]
-if not row then return end
-row.keyText=text
-local kc=_parseKeyName(text)
-if kc and kc~=Enum.KeyCode.Unknown then
-st.key=kc
-if not _0x7jvd.GT_Bindings then
-_0x7jvd.GT_Bindings={}
-end
-_0x7jvd.GT_Bindings[n]=kc.Name
-end
-end,
-})
-_0x391rmk:CreateSlider({
-Name=_D({229,220,175,161,190,136,131,111,46},166)..n.._D({134,155,179,228},166),
-Range={0.05,0.8},
-Increment=0.01,
-Suffix="s",
-CurrentValue=st.cd,
-Callback=function(v)st.cd=v end,
-})
-_0x391rmk:CreateButton({
-Name=_D({244,214,162,164,180,131,212},166)..n.._D({134,155,163,161,179,132,159,45,46,111,64,80,44,111,44,27,19,240,227,189,193,210,189,248},166),
-Callback=function()
-R.awaitingRebindFor=n
-_0x5ufy:Notify({Title=_D({225,220,164,237,142,149,149,113},166),Content=_D({246,193,165,190,169,199,149,33,101,126,81,21,36,32,46,73},166)..n.._D({134,155,133,190,185,199,128,110,46,120,73,91,33,42,48,64},166),Duration=3})
-end,
-})
-ROW[n]._0x398hcf=_0x398hcf
-end
-for _,it in ipairs(STRUCTS)do
-local ok,err=pcall(mkRow,it)
-if not ok then
-warn(_D({253,244,175,169,142,149,149,113,83,59,69,94,16,32,43,73,16,226,249,241,207,211,254},166),it.name,err)
-end
-end
-UIS.InputBegan:Connect(function(i,gp)
-if gp then
-return
-end
-if R.awaitingRebindFor then
-if i.UserInputType==Enum.UserInputType.Keyboard and i.KeyCode==Enum.KeyCode.Escape then
-R.awaitingRebindFor=nil
-_0x5ufy:Notify({Title=_D({225,220,164,237,142,149,149,113},166),Content=_D({244,214,162,164,180,131,212,98,111,117,75,80,46,42,56},166),Duration=2})
-return
-end
-local cap=_G._0x63gpn(i)
-if cap then
-local kc=_G._0x62gfm(cap)or(_G.HUB_BIND_TO_KEYCODE and _G.HUB_BIND_TO_KEYCODE[cap])
-if kc and kc~=Enum.KeyCode.Unknown then
-S[R.awaitingRebindFor].key=kc
-end
-if not _0x7jvd.GT_Bindings then
-_0x7jvd.GT_Bindings={}
-end
-_0x7jvd.GT_Bindings[R.awaitingRebindFor]=cap
-pcall(function()
-if ROW[R.awaitingRebindFor]._0x398hcf and ROW[R.awaitingRebindFor]._0x398hcf.Set then
-ROW[R.awaitingRebindFor]._0x398hcf:Set(cap)
-end
-end)
-ROW[R.awaitingRebindFor].keyText=cap
-_0x5ufy:Notify({Title=_D({225,220,164,237,142,149,149,113},166),Content=(_D({228,220,181,163,190,199,209,114,46,111,71,21,103,60},166)):format(R.awaitingRebindFor,cap),Duration=2})
-R.awaitingRebindFor=nil
-end
-return
-end
-end)
-local function _0x39amzl()
-local ch=LocalPlayer.Character
-return ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or nil
-end
-local function _0x39bvwd(model)
-if type(countGodPieces)==_D({192,198,174,174,174,142,155,111},166)then
-local ok,n=pcall(function()
-return countGodPieces(model)
-end)
-if ok and type(n)==_D({200,198,173,175,191,149},166)then
-return n
-end
-end
-local MATCH={
-halo={_D({225,220,164,237,146,134,152,110},166),_D({238,210,172,162},166)},
-chest={_D({225,220,164,237,153,143,145,114,122,107,68,84,54,42},166),_D({229,219,165,190,174,151,152,96,122,126},166),_D({225,220,164,237,155,149,153,110,124},166),_D({231,193,173,162,168},166)},
-legs={_D({225,220,164,237,150,130,147,114},166),_D({234,214,167,190},166),_D({225,193,165,172,172,130,135},166)},
-}
-local function hit(nm,list)
-nm=string.lower(tostring(nm or""))
-for _,v in ipairs(list)do
-if nm:find(string.lower(v),1,true)then
-return true
-end
-end
-return false
-end
-local b={halo=false,chest=false,legs=false}
-for _,d in ipairs(model:GetDescendants())do
-local nm=d.Name
-if not b.halo and hit(nm,MATCH.halo)then
-b.halo=true
-end
-if not b.chest and hit(nm,MATCH.chest)then
-b.chest=true
-end
-if not b.legs and hit(nm,MATCH.legs)then
-b.legs=true
-end
-end
-return(b.halo and 1 or 0)+(b.chest and 1 or 0)+(b.legs and 1 or 0)
-end
-local function _0x39csbo(_0x201uoh)
-local G=_G.HubGodESP
-if G and G.getCharModel then
-return G.getCharModel(_0x201uoh)
-end
-local pf=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if pf and _0x201uoh then
-local m=pf:FindFirstChild(_0x201uoh.Name)
-if m and m:IsA(_D({235,220,164,168,182},166))then
-return m
-end
-end
-return _0x201uoh and _0x201uoh.Character
-end
-local function _0x39dgyj(model)
-if not model then
-return false
-end
-local G=_G.HubGodESP
-if G and G.hasFullGodSet then
-return G.hasFullGodSet(model)
-end
-return _0x39bvwd(model)>=3
-end
-local function _0x39esai(p)
-local par=p
-while par and par~=workspace do
-if par:IsA(_D({235,220,164,168,182},166))and(par:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))or par:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166)))then
-return par
-end
-par=par.Parent
-end
-return nil
-end
-local function _0x3a0lrq(model,maxd)
-local r=_0x39amzl()
-if not r then
-return false
-end
-local hrp=model:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or model:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166))
-if not hrp then
-return false
-end
-return(hrp.Position-r.Position).Magnitude<=maxd,hrp
-end
-local function _0x3a1diy(fn)
-if type(fn)~=_D({192,198,174,174,174,142,155,111},166)then
-return
-end
-local seen={}
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh~=LocalPlayer then
-local m=_0x39csbo(_0x201uoh)
-if m and m.Parent and not seen[m]then
-seen[m]=true
-fn(m)
-end
-end
-end
-local pf=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if pf then
-for _,m in ipairs(pf:GetChildren())do
-if m:IsA(_D({235,220,164,168,182},166))and m.Name~=LocalPlayer.Name and not seen[m]then
-seen[m]=true
-fn(m)
-end
-end
-end
-end
-local function _0x3a2mxj(requireFullGod)
-local meR=_0x39amzl()
-if not meR then
-return nil
-end
-local _0xbehxs,bestD
-_0x3a1diy(function(m)
-local okR,hrp=_0x3a0lrq(m,R.gt_range_v)
-if not(okR and hrp)then
-return
-end
-if R.gt_only_alive_v then
-local h=m:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if not(h and h.Health>0)then
-return
-end
-end
-if requireFullGod and not _0x39dgyj(m)then
-return
-end
-local d=(hrp.Position-meR.Position).Magnitude
-if not bestD or d<bestD then
-_0xbehxs,bestD=hrp,d
-end
-end)
-return _0xbehxs
-end
-local function _0x3a6sfs(buildingName,_0x320zeb,yawDeg)
-return R.hubSendPlaceStructure(buildingName,_0x320zeb,yawDeg,R.gt_snap_v,R.gt_yofs_v,_D({225,231,178,172,170},166))
-end
-local function _0x3a7pwg(buildingName,model)
-if not model then
-return false
-end
-if R.gt_only_alive_v then
-local gtHum=model:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if not(gtHum and gtHum.Health>0)then
-return false
-end
-end
-local okR,hrp=_0x3a0lrq(model,R.gt_range_v)
-if not(okR and hrp)then
-return false
-end
-if R.gt_only_full_v and not _0x39dgyj(model)then
-return false
-end
-local lead=Vector3.zero
-local vel=hrp.AssemblyLinearVelocity
-if vel and vel.Magnitude>0.1 then
-lead=vel.Unit*(R.gt_lead_v or 0)
-end
-return _0x3a6sfs(buildingName,hrp.Position+lead,R.gt_yaw_v)
-end
-local function _0x3a9woi(buildingName)
-local hit=_0x392xjc.Hit
-return hit and _0x3a6sfs(buildingName,hit.Position,R.gt_yaw_v)or false
-end
-UIS.InputBegan:Connect(function(input,gp)
-if gp then
-return
-end
-if _G.HubAwaitingRebindId or R.awaitingRebindFor then
-return
-end
-if input.UserInputType==Enum.UserInputType.MouseButton1
-or input.UserInputType==Enum.UserInputType.MouseButton2
-or input.UserInputType==Enum.UserInputType.MouseButton3 then
-if _G._0x66xej and _G._0x66xej()then
-return
-end
-end
-for name,st in pairs(S)do
-local _0x3aapms=_0x7jvd.GT_Bindings and _0x7jvd.GT_Bindings[name]
-local _0x3abasx=_0x3aapms and _G._0x64tge(_0x3aapms,input)
-or(input.UserInputType==Enum.UserInputType.Keyboard and input.KeyCode==st.key)
-if st.enabled and _0x3abasx then
-local now=tick()
-if now-st.lastAt<st.cd then
-if R.gt_debug_v then
-print(_D({253,244,148,191,187,151,169,33,109,116,71,89,38,32,43,7,86},166)..name)
-end
-return
-end
-local mdl=_0x39esai(_0x392xjc.Target)
-if R.gt_debug_v then
-print(_D({253,244,148,191,187,151,169,33,222,134,248,133,146,249,140,217,167,1,64,45,138,103,126,1,99,59,70,213,173,207,150,233,246,115,176,210,170,57,69,32,127,57,25,85,50,81,44,176,198,153,224,133,112,119},166)..name)
-if mdl then
-print(_D({253,244,148,191,187,151,169,33,222,138,248,142,146,247,140,223,166,51,64,36,123,63,20,97,15,100,216,212,148,207,153,233,253,130,236,77,170,56,68,31,126,15,232,5,94,62,119,216,158,243,138,237,244,135,221,75,94},166)..mdl.Name)
-end
-end
-local ok=_0x3a7pwg(name,mdl)
-if not ok and R.gt_allow_ground_v then
-ok=_0x3a9woi(name)
-end
-if ok then
-st.lastAt=now
-end
-break
-end
-end
-end)
-_0x391rmk:CreateSection(_D({231,198,180,162,250,160,155,101,46,79,90,84,50},166))
-R.UIElements.GT_AutoGodHut=_0x391rmk:CreateToggle({
-Name=_D({231,198,180,162,250,160,155,101,46,79,90,84,50,111,116,43,31,228,176,210,198,144,228,153,171,159,216,213,175,207,156,25,1,60,4,77,73,168,167,136},166),
-CurrentValue=R.gt_auto_god_hut_v,
-Flag=_D({225,231,159,140,175,147,155,70,97,127,96,64,54},166),
-Callback=function(v)
-_0x7jvd.GT_AutoGodHut=v==true
-R.gt_auto_god_hut_v=_0x7jvd.GT_AutoGodHut
-if _0x7jvd.GT_AutoGodHut then
-_0x7jvd.GT_AutoOn=true
-R.gt_auto_on_v=true
-_0x7jvd.GT_OnlyFull=true
-R.gt_only_full_v=true
-_0x7jvd.GT_AutoBuild=_D({228,218,167,237,149,139,211,33,70,110,92},166)
-R.gt_auto_build_v=_D({228,218,167,237,149,139,211,33,70,110,92},166)
-pcall(function()
-if R.UIElements.GT_AutoOn and R.UIElements.GT_AutoOn.Set then
-R.UIElements.GT_AutoOn:Set(true)
-end
-if R.UIElements.GT_OnlyFull and R.UIElements.GT_OnlyFull.Set then
-R.UIElements.GT_OnlyFull:Set(true)
-end
-if R.UIElements.GT_AutoBuild and R.UIElements.GT_AutoBuild.Set then
-R.UIElements.GT_AutoBuild:Set(_D({228,218,167,237,149,139,211,33,70,110,92},166))
-end
-end)
-end
-end,
-})
-_0x391rmk:CreateSection(_D({231,198,180,162,250,138,155,101,107},166))
-R.UIElements.GT_AutoOn=_0x391rmk:CreateToggle({Name=_D({231,198,180,162,250,151,152,96,109,126},166),CurrentValue=R.gt_auto_on_v,Flag=_D({225,231,159,140,175,147,155,78,96},166),Callback=function(v)_0x7jvd.GT_AutoOn=v;R.gt_auto_on_v=v end})
-R.UIElements.GT_AutoBuild=_0x391rmk:CreateDropdown({
-Name=_D({231,198,180,162,250,148,128,115,123,120,92,64,48,42},166),
-Options={_D({228,218,167,237,149,139,211,33,70,110,92},166),_D({239,193,175,163,250,176,149,109,98},166),_D({225,220,164,237,146,146,128},166),_D({234,210,164,169,191,149},166),_D({229,219,165,190,174},166)},
-CurrentOption=R.gt_auto_build_v,
-Flag=_D({225,231,159,140,175,147,155,67,123,114,68,81},166),
-Callback=function(v)_0x7jvd.GT_AutoBuild=v;R.gt_auto_build_v=v end,
-})
-R.UIElements.GT_AutoCD=_0x391rmk:CreateSlider({Name=_D({231,198,180,162,250,132,155,110,98,127,71,66,44,111,116,26,95},166),Range={0.10,1.00},Increment=0.01,Suffix="s",CurrentValue=R.gt_auto_cd_v,Flag=_D({225,231,159,140,175,147,155,66,74},166),Callback=function(v)_0x7jvd.GT_AutoCD=v;R.gt_auto_cd_v=v end})
-hubSchedRegister(
-_D({193,220,164,153,168,134,132,64,123,111,71},166),
-function()
-return math.max(tonumber(R.gt_auto_cd_v)or 0.25,0.1)
-end,
-function()
-local _0x3acuxt=R.gt_auto_god_hut_v or R.gt_only_full_v
-local _0x3adrxu=R.gt_auto_god_hut_v and_D({228,218,167,237,149,139,211,33,70,110,92},166)or(R.gt_auto_build_v or_D({228,218,167,237,149,139,211,33,70,110,92},166))
-local _0xbehxs=_0x3a2mxj(_0x3acuxt)
-if not _0xbehxs then
-return
-end
-local lead=Vector3.zero
-local vel=_0xbehxs.AssemblyLinearVelocity
-if vel and vel.Magnitude>0.1 then
-lead=vel.Unit*(R.gt_lead_v or 0)
-end
-_0x3a6sfs(_0x3adrxu,_0xbehxs.Position+lead,R.gt_yaw_v)
-if R.gt_debug_v then
-print((_D({253,244,148,191,187,151,212,64,123,111,71,104,98,106,47,73,91,189,176,184,217},166)):format(_0x3adrxu,_0xbehxs.Parent and _0xbehxs.Parent.Name or"?"))
-end
-end,
-function()
-return R.gt_auto_on_v or R.gt_auto_god_hut_v
-end
-)
-end
-do
-if _G._0x6eqce and _0x76prj then
-_G._0x6eqce(_0x76prj)
-end
-end
-do
-local _0x3aedsb=_0x6nun:CreateTab(_D({233,195,180,164,183,142,142,96,122,114,71,91},166),_D({193,210,181,170,191},166))
-local OPT_LOOT_NAMES=R.hubLootItemNames or{
-_D({228,214,178,191,163},166),_D({228,223,175,162,190,129,134,116,103,111},166),_D({228,223,181,168,188,149,129,104,122},166),_D({234,214,173,162,180},166),_D({245,199,178,172,173,133,145,115,124,98},166),_D({225,220,172,169},166),_D({244,210,183,237,157,136,152,101},166),_D({229,193,185,190,174,134,152,33,77,115,93,91,41},166),
-_D({229,220,169,163},166),_D({229,220,169,163,169},166),_D({229,220,169,163,250,180,128,96,109,112},166),_D({227,192,179,168,180,132,145},166),_D({227,222,165,191,187,139,144},166),_D({244,210,183,237,159,138,145,115,111,119,76},166),_D({246,218,174,166,250,163,157,96,99,116,70,81},166),
-_D({244,210,183,237,138,142,154,106,46,95,65,84,47,32,50,13},166),_D({240,220,169,169,250,180,156,96,124,127},166),_D({236,214,172,161,163},166),_D({235,210,167,163,191,147,157,117,107},166),_D({244,210,183,237,151,134,147,111,107,111,65,65,39},166),_D({231,215,181,191,179,147,145},166),_D({244,210,183,237,155,131,129,115,103,111,77},166),
-_D({239,208,165,237,153,146,150,100},166),_D({245,199,175,163,191},166),_D({239,193,175,163},166),_D({244,210,183,237,147,149,155,111},166),_D({245,199,165,168,182},166),_D({238,218,164,168},166),_D({234,214,161,187,191,148},166),_D({234,220,167},166),_D({241,220,175,169},166),_D({246,218,165},166),
-}
-R.optDestroyItemSel=_0x38chd(_0x7jvd.Opt_Destroy_Items or{})
-_0x7jvd.Opt_Destroy_Items=R.optDestroyItemSel
-local function _0x3affpk()
-local ch=lp and lp.Character
-return ch and ch:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-end
-local function _0x3b0stu(model)
-for _,obj in pairs(model:GetDescendants())do
-if obj:IsA(_D({228,210,179,168,138,134,134,117},166))then
-obj.CastShadow=false
-end
-end
-end
-local function _0x3b1vfx()
-if R.optShadowDescConn then
-R.optShadowDescConn:Disconnect()
-R.optShadowDescConn=nil
-end
-end
-function R.optApplyRemoveShadows(on)
-if on then
-_0x3b0stu(w)
-_0x3b1vfx()
-R.optShadowDescConn=w.DescendantAdded:Connect(function(obj)
-if _0x7jvd.Opt_NoShadows~=true then
-return
-end
-if obj:IsA(_D({228,210,179,168,138,134,134,117},166))then
-obj.CastShadow=false
-end
-end)
-else
-_0x3b1vfx()
-end
-end
-local OPT_SMALL_SHADOW_MAX=5
-local function _0x3b2iib(part)
-if not part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-return false
-end
-local s=part.Size
-if s.X>=OPT_SMALL_SHADOW_MAX and s.Y>=OPT_SMALL_SHADOW_MAX and s.Z>=OPT_SMALL_SHADOW_MAX then
-return false
-end
-if part.CastShadow~=true then
-return false
-end
-part.CastShadow=false
-return true
-end
-local function _0x3b3jcp(part)
-if not part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-return false
-end
-if not part.Anchored or part.CanCollide~=false then
-return false
-end
-if part.CanTouch~=true then
-return false
-end
-part.CanTouch=false
-return true
-end
-local function _0x3b4lta(part)
-_0x3b2iib(part)
-_0x3b3jcp(part)
-end
-function R.optRunSmartPhysicsPass(root)
-root=root or w
-local _0x3b5lph=0
-local _0x3b6tal=0
-for _,part in ipairs(root:GetDescendants())do
-if part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-if _0x3b2iib(part)then
-_0x3b5lph=_0x3b5lph+1
-end
-if _0x3b3jcp(part)then
-_0x3b6tal=_0x3b6tal+1
-end
-end
-end
-return _0x3b5lph,_0x3b6tal
-end
-local function _0x3b7gpx()
-if R.optSmartPhysicsDescConn then
-R.optSmartPhysicsDescConn:Disconnect()
-R.optSmartPhysicsDescConn=nil
-end
-end
-function R.optApplySmartPhysics(on)
-if on then
-R.optRunSmartPhysicsPass(w)
-_0x3b7gpx()
-R.optSmartPhysicsDescConn=w.DescendantAdded:Connect(function(obj)
-if _0x7jvd.Opt_SmartPhysics~=true then
-return
-end
-if obj:IsA(_D({228,210,179,168,138,134,134,117},166))then
-_0x3b4lta(obj)
-end
-end)
-else
-_0x3b7gpx()
-end
-end
-local Lighting=game:GetService(_D({234,218,167,165,174,142,154,102},166))
-local _0x3b8hwj=game:GetService(_D({244,198,174,158,191,149,130,104,109,126},166))
-local _0x3b9xaa={}
-local _0x3badfs=false
-local _0x3bbbpd=nil
-local _0x3bcyvw=nil
-local _0x3bddjn=0
-local _0x3begem=nil
-local _0x3bfufk=nil
-local _0x3c0vec=nil
-local _0x3c1prl={}
-local _0x3c2pgz={}
-local _0x3c3okg={}
-local _0x3c4pzl=nil
-local function _0x3c5rzo()
-return math.clamp(tonumber(_0x7jvd.Opt_ResourcesAlpha)or 1,0,1)
-end
-local function _0x3c6ubt()
-if _0x3bfufk then
-return
-end
-_0x3bfufk={
-GlobalShadows=Lighting.GlobalShadows,
-effects={},
-}
-for _,effect in ipairs(Lighting:GetChildren())do
-if effect:IsA(_D({246,220,179,185,159,129,146,100,109,111},166))
-or effect:IsA(_D({228,223,175,162,183,162,146,103,107,120,92},166))
-or effect:IsA(_D({228,223,181,191,159,129,146,100,109,111},166))
-or effect:IsA(_D({226,214,176,185,178,168,146,71,103,126,68,81,7,41,58,12,21,247},166))
-or effect:IsA(_D({245,198,174,159,187,158,135,68,104,125,77,86,54},166))
-then
-_0x3bfufk.effects[effect]=effect.Enabled
-end
-end
-end
-local function _0x3c7aee(_0x2afrda)
-if _0x3c0vec or not _0x2afrda then
-return
-end
-_0x3c0vec={
-WaterWaveSize=_0x2afrda.WaterWaveSize,
-WaterWaveSpeed=_0x2afrda.WaterWaveSpeed,
-WaterReflectance=_0x2afrda.WaterReflectance,
-WaterTransparency=_0x2afrda.WaterTransparency,
-}
-end
-local function _0x3c8fgx(object)
-pcall(function()
-if object:IsA(_D({228,210,179,168,138,134,134,117},166))then
-if not _0x3c1prl[object]then
-_0x3c1prl[object]={
-Material=object.Material,
-CastShadow=object.CastShadow,
-}
-end
-object.Material=Enum.Material.SmoothPlastic
-object.CastShadow=false
-elseif object:IsA(_D({242,214,184,185,175,149,145},166))or object:IsA(_D({226,214,163,172,182},166))then
-if not _0x3c2pgz[object]then
-_0x3c2pgz[object]=object.Transparency
-end
-object.Transparency=1
-elseif object:IsA(_D({246,210,178,185,179,132,152,100,75,118,65,65,54,42,46},166))or object:IsA(_D({242,193,161,164,182},166))or object:IsA(_D({245,222,175,166,191},166))or object:IsA(_D({245,195,161,191,177,139,145,114},166))then
-if _0x3c3okg[object]==nil then
-_0x3c3okg[object]=object.Enabled
-end
-object.Enabled=false
-end
-end)
-end
-local function _0x3c9bqj()
-if _0x3c4pzl then
-_0x3c4pzl:Disconnect()
-_0x3c4pzl=nil
-end
-end
-local function _0x3catcf()
-_0x3c9bqj()
-pcall(function()
-if _0x3bfufk then
-Lighting.GlobalShadows=_0x3bfufk.GlobalShadows
-for effect,enabled in pairs(_0x3bfufk.effects)do
-if effect and effect.Parent then
-effect.Enabled=enabled
-end
-end
-else
-Lighting.GlobalShadows=true
-end
-end)
-for part,data in pairs(_0x3c1prl)do
-pcall(function()
-if part and part.Parent then
-part.Material=data.Material
-part.CastShadow=data.CastShadow
-end
-end)
-end
-for decal,transparency in pairs(_0x3c2pgz)do
-pcall(function()
-if decal and decal.Parent then
-decal.Transparency=transparency
-end
-end)
-end
-for inst,enabled in pairs(_0x3c3okg)do
-pcall(function()
-if inst and inst.Parent then
-inst.Enabled=enabled
-end
-end)
-end
-local _0x2afrda=w:FindFirstChildOfClass(_D({242,214,178,191,187,142,154},166))
-if _0x2afrda and _0x3c0vec then
-pcall(function()
-_0x2afrda.WaterWaveSize=_0x3c0vec.WaterWaveSize
-_0x2afrda.WaterWaveSpeed=_0x3c0vec.WaterWaveSpeed
-_0x2afrda.WaterReflectance=_0x3c0vec.WaterReflectance
-_0x2afrda.WaterTransparency=_0x3c0vec.WaterTransparency
-end)
-end
-end
-function R.optRunGraphicsPass(root)
-root=root or w
-_0x3c6ubt()
-pcall(function()
-Lighting.GlobalShadows=false
-for _,effect in ipairs(Lighting:GetChildren())do
-if effect:IsA(_D({246,220,179,185,159,129,146,100,109,111},166))
-or effect:IsA(_D({228,223,175,162,183,162,146,103,107,120,92},166))
-or effect:IsA(_D({228,223,181,191,159,129,146,100,109,111},166))
-or effect:IsA(_D({226,214,176,185,178,168,146,71,103,126,68,81,7,41,58,12,21,247},166))
-or effect:IsA(_D({245,198,174,159,187,158,135,68,104,125,77,86,54},166))
-then
-if _0x3bfufk and _0x3bfufk.effects[effect]==nil then
-_0x3bfufk.effects[effect]=effect.Enabled
-end
-effect.Enabled=false
-end
-end
-end)
-for _,object in ipairs(root:GetDescendants())do
-_0x3c8fgx(object)
-end
-local _0x2afrda=w:FindFirstChildOfClass(_D({242,214,178,191,187,142,154},166))
-if _0x2afrda then
-_0x3c7aee(_0x2afrda)
-pcall(function()
-_0x2afrda.WaterWaveSize=0
-_0x2afrda.WaterWaveSpeed=0
-_0x2afrda.WaterReflectance=0
-_0x2afrda.WaterTransparency=0
-end)
-end
-end
-function R.optApplyGraphics(on)
-if on then
-if not game:IsLoaded()then
-game.Loaded:Wait()
-end
-R.optRunGraphicsPass(w)
-_0x3c9bqj()
-_0x3c4pzl=w.DescendantAdded:Connect(function(obj)
-if _0x7jvd.Opt_Graphics~=true then
-return
-end
-_0x3c8fgx(obj)
-end)
-else
-_0x3catcf()
-end
-end
-local function _0x3cbfrv(child)
-local parts={}
-if child:IsA(_D({228,210,179,168,138,134,134,117},166))then
-parts[1]=child
-elseif child:IsA(_D({235,220,164,168,182},166))then
-for _,p in ipairs(child:GetDescendants())do
-if p:IsA(_D({228,210,179,168,138,134,134,117},166))then
-parts[#parts+1]=p
-end
-end
-end
-return parts
-end
-local function _0x3cdjzc()
-for part,orig in pairs(_0x3b9xaa)do
-pcall(function()
-if part and part.Parent then
-part.Transparency=orig
-end
-end)
-end
-table.clear(_0x3b9xaa)
-end
-local function _0x3cebjt(part,hidden)
-if not part or not part:IsA(_D({228,210,179,168,138,134,134,117},166))then
-return
-end
-if hidden then
-if _0x3b9xaa[part]==nil then
-_0x3b9xaa[part]=part.Transparency
-end
-part.Transparency=_0x3c5rzo()
-part.CastShadow=false
-else
-local orig=_0x3b9xaa[part]
-if orig~=nil then
-part.Transparency=orig
-end
-end
-end
-local function _0x3d0wav()
-if not _0x7jvd.Opt_ResourcesHide then
-return
-end
-local hrp=_0x3affpk()
-local _0x121aqo=w:FindFirstChild(_D({244,214,179,162,175,149,151,100,125},166))
-if not hrp or not _0x121aqo then
-return
-end
-local radius=math.clamp(tonumber(_0x7jvd.Opt_ResourcesDist)or 100,20,500)
-local _0x3d2mlb=radius*radius
-local _0x21asku=hrp.Position
-local _0x3d3ujl={}
-for _,child in ipairs(_0x121aqo:GetChildren())do
-for _,part in ipairs(_0x3cbfrv(child))do
-if part.Parent then
-local d=part.Position-_0x21asku
-if d.X*d.X+d.Y*d.Y+d.Z*d.Z<=_0x3d2mlb then
-_0x3cebjt(part,true)
-_0x3d3ujl[part]=true
-end
-end
-end
-end
-for part,orig in pairs(_0x3b9xaa)do
-if not _0x3d3ujl[part]and part and part.Parent then
-part.Transparency=orig
-end
-end
-end
-R._0x3d0wav=_0x3d0wav
-local function _0x3d4lsj()
-if _0x3bcyvw then
-_0x3bcyvw:Disconnect()
-_0x3bcyvw=nil
-end
-_0x3begem=nil
-end
-local function _0x3d5kib(hrp)
-_0x3d4lsj()
-if not hrp then
-return
-end
-_0x3begem=hrp.Position
-_0x3bcyvw=hrp:GetPropertyChangedSignal(_D({246,220,179,164,174,142,155,111},166)):Connect(function()
-if not _0x7jvd.Opt_ResourcesHide or not _0x3badfs then
-return
-end
-local pos=hrp.Position
-if _0x3begem and(pos-_0x3begem).Magnitude<3 then
-return
-end
-_0x3begem=pos
-_0x3d0wav()
-end)
-end
-function R.optStopResourcesHide()
-_0x3badfs=false
-if _0x3bbbpd then
-_0x3bbbpd:Disconnect()
-_0x3bbbpd=nil
-end
-_0x3d4lsj()
-_0x3bddjn=0
-_0x3cdjzc()
-end
-function R.optStartResourcesHide()
-if _0x3badfs then
-_0x3d0wav()
-return
-end
-_0x3badfs=true
-_0x3d0wav()
-_0x3d5kib(_0x3affpk())
-_0x3bbbpd=_0x3b8hwj.Heartbeat:Connect(function(dt)
-if not _0x7jvd.Opt_ResourcesHide or not _0x3badfs then
-return
-end
-_0x3bddjn+=dt
-if _0x3bddjn>=0.05 then
-_0x3bddjn=0
-_0x3d0wav()
-end
-end)
-end
-function R.optApplyResourcesHide(on)
-if on then
-R.optStartResourcesHide()
-else
-R.optStopResourcesHide()
-end
-end
-if lp then
-lp.CharacterAdded:Connect(function(char)
-task.defer(function()
-if _0x7jvd.Opt_ResourcesHide==true and _0x3badfs then
-local hrp=char:WaitForChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166),8)
-if hrp then
-_0x3d5kib(hrp)
-_0x3d0wav()
-end
-end
-end)
-end)
-end
-local _0x3d6dzc=string.lower
-local _0x3d7hyk=nil
-local _0x3d8dmw=nil
-local _0x3d9zwq=nil
-local _0x3daelt=nil
-local _0x3dblqk=false
-local _0x3dcjjp=false
-local function _0x3ddtfs()
-_0x3d7hyk=nil
-end
-R._0x3ddtfs=_0x3ddtfs
-local function _0x3deetk(text)
-local _0x16kgz={}
-if type(text)~=_D({213,199,178,164,180,128},166)then
-return _0x16kgz
-end
-for chunk in string.gmatch(text,_D({253,237,236,144,241},166))do
-local n=_0x3d6dzc((chunk:gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")))
-if n~=""then
-_0x16kgz[n]=true
-end
-end
-return _0x16kgz
-end
-local function _0x3dfxrx()
-if _0x3d7hyk then
-return _0x3d7hyk
-end
-local _0x16kgz=_0x3deetk(_0x7jvd.Opt_Destroy_CustomText)
-for k,v in pairs(R.optDestroyItemSel or{})do
-if v then
-_0x16kgz[_0x3d6dzc(k)]=true
-end
-end
-_0x3d7hyk=_0x16kgz
-return _0x16kgz
-end
-local function _0x3e0jnq(root,_0x3e7kif)
-if not root or not next(_0x3e7kif)then
-return false
-end
-local _0x3e1brj=R.hubLootNormName
-local _0x21cvpt={_0x3d6dzc(root.Name)}
-if _0x3e1brj then
-_0x21cvpt[#_0x21cvpt+1]=_0x3d6dzc(_0x3e1brj(root))
-end
-for _,cand in ipairs(_0x21cvpt)do
-if _0x3e7kif[cand]then
-return true
-end
-for pattern,_ in pairs(_0x3e7kif)do
-if cand==pattern or cand:find(pattern,1,true)or pattern:find(cand,1,true)then
-return true
-end
-end
-end
-return false
-end
-local function _0x3e2hox(ch)
-local _0x3e3vnp=R._0x210qru
-if _0x3e3vnp then
-return _0x3e3vnp(ch)
-end
-local root=ch:IsA(_D({235,220,164,168,182},166))and ch or ch:FindFirstAncestorOfClass(_D({235,220,164,168,182},166))
-local part=ch:IsA(_D({228,210,179,168,138,134,134,117},166))and ch or nil
-return root,part
-end
-local function _0x3e4niq()
-return workspace:FindFirstChild(_D({239,199,165,160,169},166))
-end
-local function _0x3e5hgh(inst)
-local p=inst and inst.Parent
-while p and p~=workspace do
-if p.Name==_D({229,220,174,185,191,137,128,114},166)then
-return true
-end
-p=p.Parent
-end
-return false
-end
-local function _0x3e6trz(ch)
-if _0x7jvd.Opt_DestroyItemsNear~=true then
-return
-end
-local _0x1d5ejb=_0x3e4niq()
-if not _0x1d5ejb or not ch.Parent or not ch:IsDescendantOf(_0x1d5ejb)then
-return
-end
-if _0x3e5hgh(ch)then
-return
-end
-local hrp=_0x3affpk()
-if not hrp then
-return
-end
-local _0x3e7kif=_0x3dfxrx()
-if not next(_0x3e7kif)then
-return
-end
-local root,part=_0x3e2hox(ch)
-if not root or not root.Parent then
-return
-end
-if not _0x3e0jnq(root,_0x3e7kif)then
-return
-end
-part=part or root.PrimaryPart or root:FindFirstChildWhichIsA(_D({228,210,179,168,138,134,134,117},166),true)
-if not part then
-return
-end
-local radius=math.clamp(tonumber(_0x7jvd.Opt_DestroyItemsDist)or 25,5,200)
-local _0x3d2mlb=radius*radius
-local d=part.Position-hrp.Position
-if d.X*d.X+d.Y*d.Y+d.Z*d.Z>_0x3d2mlb then
-return
-end
-pcall(function()
-root:Destroy()
-end)
-end
-local function _0x3e8how(_0x121aqo)
-if not _0x121aqo or _0x7jvd.Opt_DestroyItemsNear~=true then
-return
-end
-for _,ch in ipairs(_0x121aqo:GetChildren())do
-_0x3e6trz(ch)
-end
-end
-local function _0x3e9egw()
-if _0x3dcjjp or _0x7jvd.Opt_DestroyItemsNear~=true then
-return
-end
-_0x3dcjjp=true
-task.defer(function()
-_0x3dcjjp=false
-local _0x121aqo=R.optItemsWatchFolder or _0x3e4niq()
-if _0x121aqo then
-_0x3e8how(_0x121aqo)
-end
-end)
-end
-local function _0x3eatne()
-if _0x3d8dmw then
-_0x3d8dmw:Disconnect()
-_0x3d8dmw=nil
-end
-R.optItemsWatchFolder=nil
-end
-local function _0x3ebdnh(_0x121aqo)
-_0x3eatne()
-if not _0x121aqo then
-return
-end
-R.optItemsWatchFolder=_0x121aqo
-_0x3d8dmw=_0x121aqo.ChildAdded:Connect(function(ch)
-task.defer(function()
-_0x3e6trz(ch)
-end)
-end)
-_0x3e8how(_0x121aqo)
-end
-local function _0x3ecsfa()
-if _0x3daelt then
-_0x3daelt:Disconnect()
-_0x3daelt=nil
-end
-_0x3dblqk=false
-end
-local function _0x3edukj(hrp)
-_0x3ecsfa()
-if not hrp then
-return
-end
-_0x3daelt=hrp:GetPropertyChangedSignal(_D({246,220,179,164,174,142,155,111},166)):Connect(function()
-if _0x7jvd.Opt_DestroyItemsNear~=true then
-return
-end
-if _0x3dblqk then
-return
-end
-_0x3dblqk=true
-task.delay(0.25,function()
-_0x3dblqk=false
-_0x3e9egw()
-end)
-end)
-end
-function R.optStopItemDeleteWatcher()
-_0x3eatne()
-if _0x3d9zwq then
-_0x3d9zwq:Disconnect()
-_0x3d9zwq=nil
-end
-_0x3ecsfa()
-_0x3dcjjp=false
-end
-function R.optStartItemDeleteWatcher()
-R.optStopItemDeleteWatcher()
-if _0x7jvd.Opt_DestroyItemsNear~=true then
-return
-end
-local _0x121aqo=_0x3e4niq()
-if _0x121aqo then
-_0x3ebdnh(_0x121aqo)
-end
-_0x3d9zwq=workspace.ChildAdded:Connect(function(ch)
-if ch.Name==_D({239,199,165,160,169},166)then
-_0x3ebdnh(ch)
-end
-end)
-local hrp=_0x3affpk()
-if hrp then
-_0x3edukj(hrp)
-end
-end
-function R.optRunDestroyNear()
-_0x3e9egw()
-end
-R.destroySelectedItemsInRadius=function(_0x21asku)
-local _0x121aqo=_0x3e4niq()
-if _0x121aqo then
-_0x3e8how(_0x121aqo)
-end
-end
-if lp then
-lp.CharacterAdded:Connect(function(char)
-task.defer(function()
-if _0x7jvd.Opt_DestroyItemsNear==true then
-local hrp=char:WaitForChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166),8)
-if hrp then
-_0x3edukj(hrp)
-end
-end
-end)
-end)
-end
-task.defer(function()
-if _0x7jvd.Opt_DestroyItemsNear==true then
-R.optStartItemDeleteWatcher()
-end
-if _0x7jvd.Opt_Graphics==true then
-R.optApplyGraphics(true)
-end
-if _0x7jvd.Opt_ResourcesHide==true then
-R.optApplyResourcesHide(true)
-end
-end)
-_0x3aedsb:CreateSection(_D({224,227,147,237,56,103,96,33,223,153,248,128,146,242,140,209},166))
-R.UIElements.Opt_NoShadows=_0x3aedsb:CreateToggle({
-Name=_D({118,16,16,124,11,103,36,177,223,153,249,185,98,12,61,26,2,208,248,252,206,216,179,241,14,86,40,181,50,207,150,233,246,130,224,188,248,87,33},166),
-CurrentValue=_0x7jvd.Opt_NoShadows==true,
-Flag=_D({233,195,180,146,148,136,167,105,111,127,71,66,49},166),
-Callback=function(v)
-_0x7jvd.Opt_NoShadows=v==true
-R.optApplyRemoveShadows(_0x7jvd.Opt_NoShadows)
-end,
-})
-_0x3aedsb:CreateButton({
-Name=_D({212,214,173,162,172,130,167,105,111,127,71,66,49,103,43,6,4,232,227,237,203,212,161,248,254,58,121,213,167,207,149,232,193,131,208,188,251},166),
-Callback=function()
-_0x3b0stu(w)
-if _0x7jvd.Opt_NoShadows==true then
-R.optApplyRemoveShadows(true)
-end
-_0x5ufy:Notify({Title=_D({233,195,180,164,183,142,142,96,122,114,71,91},166),Content=_D({229,210,179,185,137,143,149,101,97,108,8,229,252,158,222,185,204,83,43,76,36,102,67,0,79,59,69},166),Duration=2})
-end,
-})
-_0x3aedsb:CreateSection(_D({224,227,147,237,56,103,96,33,222,167,248,128,146,244,140,211,166,59,64,40,138,103,112,1,107,58,122,213,162,207,151,233,254,115,176,213,90,196,245,207,250,212,189,182,138},166))
-_0x3aedsb:CreateParagraph({
-Title=_D({118,16,16,113,10,90,36,177,223,148,8,229,252,158,219,185,206,82,17,76,40,103,126,1,110},166),
-Content=_D({118,17,16,120,10,90,36,185,46,202,170,229,252,159,231,184,250,83,42,77,20,151,21,82,254,59,76,213,167,206,174,233,246,131,219,189,207,87,45,129,146,155,253,245,145,155,137,109,101,3,224,130,154,233,68,161,197,90,22,117,3,111,114,9,95,211,208,179,203,166,228,249,96,123,43,20,236,219,243,220,213,171,240,224,202,145,101,125,109,78,24,148,209,127,188,206,86,35,112,23,107,71,4,84,62,68,216,174,243,190,236,244,134,222,161,246,91,18,132,96,57,27,104,52,115,46,142,201,147,227,249,109,138,214,164,52,94,44,136,101,120,31,98,57,77,211,171,205,146,231,243,129,230,187,192,165,186,222,194,218,174,188,146,136,158,39,63,1,109,90,38,22,13,3,16,224,242,198,144,219,171,187,151,148,215,37},166),
-})
-R.UIElements.Opt_SmartPhysics=_0x3aedsb:CreateToggle({
-Name=_D({118,16,16,113,10,90,36,177,223,148,8,229,252,159,227,184,244,83,40,77,22,103,124,1,105,59,72,212,148,207,148,232,201,115,72,188,248,87,33,113,19,107,112,245,201,207,191,104,120,119,95,72,41,63,77},166),
-CurrentValue=_0x7jvd.Opt_SmartPhysics==true,
-Flag=_D({233,195,180,146,137,138,149,115,122,75,64,76,49,38,63,26},166),
-Callback=function(v)
-_0x7jvd.Opt_SmartPhysics=v==true
-R.optApplySmartPhysics(_0x7jvd.Opt_SmartPhysics)
-end,
-})
-_0x3aedsb:CreateButton({
-Name=_D({118,44,17,77,10,89,37,132,222,165,248,129,98,159,227,185,200,163,231,242,216,220,183,161,191,136,157,37,195,158,252,140,150,234,177,234,170,55,69,32},166),
-Callback=function()
-local _0x3b5lph,_0x3b6tal=R.optRunSmartPhysicsPass(w)
-if _0x7jvd.Opt_SmartPhysics==true then
-R.optApplySmartPhysics(true)
-end
-_0x5ufy:Notify({
-Title=_D({233,195,180,164,183,142,142,96,122,114,71,91},166),
-Content=(_D({118,17,16,120,10,90,36,185,52,59,13,81,98,51,124,42,23,237,196,242,223,212,172,235,254,206,156},166)):format(_0x3b5lph,_0x3b6tal),
-Duration=3,
-})
-end,
-})
-_0x3aedsb:CreateSection(_D({224,227,147,237,56,103,96,33,222,168,249,181,146,255,141,237,166,59,64,39,122,7,228,1,102,203,40,186,194,161,253,184,151,209,176,211,170,54,69,33,126,11,24,100,50,81,45,139,198,153,224,141},166))
-_0x3aedsb:CreateParagraph({
-Title=_D({118,32,17,77,10,87,37,133,222,163,248,143,146,255},166),
-Content=_D({225,223,175,175,187,139,167,105,111,127,71,66,49,111,51,15,16,175,176,77,21,103,122,0,95,58,122,212,159,206,168,232,194,131,213,189,192,86,22,112,37,155,167,179,132,195,220,90,123,76,95,73,34,7,8,16,13,255,241,198,158,159,136,188,133,146,108,34,78,66,76,53,59,41,13,85,83,14,76,19,103,67,1,86,58,69,212,161,207,165,233,199,131,222,189,246,170,179,113,42,106,119,5,96,63,121,216,173,243,169,237,194,118,12,22,27,166,183,240,212,204,185,185,140,156,223,220,171,246,141,144,249,138,215,84,238,232,253,134,149,18,110,12,83,38,179,192,160,250,143,149,209,143,232,168,48,67,29,140,105,116,3,85,60,123,214,152,1,89,84,58,62,17,31,29,234,243,141,144,109,88,6,111,33,68,219,163,244,188,238,203,137,222,83,244,226,253,192,216,164,238,57,104,97,34,223,162,248,180,147,234,141,218,166,6,191},166),
-})
-R.UIElements.Opt_Graphics=_0x3aedsb:CreateToggle({
-Name=_D({118,32,17,77,10,87,37,133,222,163,249,178,146,250,141,232,166,57,64,45,123,56,228,1,96,59,71,212,144,207,148,233,250,131,216,189,205,87,36,112,40,107,112,4,109},166),
-CurrentValue=_0x7jvd.Opt_Graphics==true,
-Flag=_D({233,195,180,146,157,149,149,113,102,114,75,70},166),
-Callback=function(v)
-_0x7jvd.Opt_Graphics=v==true
-R.optApplyGraphics(_0x7jvd.Opt_Graphics)
-end,
-})
-_0x3aedsb:CreateButton({
-Name=_D({201,195,180,164,183,142,142,100,73,105,73,69,42,38,63,26,94,170,176,76,43,103,113,1,103,58,127,213,162,206,173},166),
-Callback=function()
-R.optRunGraphicsPass(w)
-if _0x7jvd.Opt_Graphics==true then
-R.optApplyGraphics(true)
-end
-_0x5ufy:Notify({Title=_D({233,195,180,164,183,142,142,96,122,114,71,91},166),Content=_D({118,32,17,77,10,87,37,133,222,163,248,143,146,255,124,185,200,83,47,76,40,103,124,1,98,59,64,213,165,207,148,232,198,131,222,189,200,87,36,113,19,107,120},166),Duration=2})
-end,
-})
-_0x3aedsb:CreateSection(_D({239,199,165,160,250,163,145,109,107,111,77,21,106,12,52,0,26,231,209,249,206,210,160,253,254,59,73,213,167,207,155,25,151,213,176,213,170,61,68,26,126,5,24,103,203},166))
-_0x3aedsb:CreateParagraph({
-Title=_D({118,43,16,113,10,82,36,188,222,171},166),
-Content=_D({118,17,16,115,10,92,37,141,222,161,248,139,98,56,51,27,29,240,224,252,201,210,234,152,170,142,149,118,50,55,252,134,151,211,176,216,170,51,68,29,126,14,25,87,51,100,220,217,171,243,128,29,154,224,180,196,174,55,72,30,98,10,229,247,198,35,161,220,153,247,137,145,250,138,235,165,56,95,36,137,242,166,160,177,133,142,101,115,114,78,75,106,17,48,2,13,227,253,212,222,154,23,105,49,91,219,217,151,243,175,236,247,134,208,160,205,90,34,117,51,144,235,155,141,155,147,104,88,66,87,37,41,122,76,84,81,49,74,40,101,124,30,89,57,72,211,164,61,250,136,149,209,142,211,88,85,38,79,30,105,126,3,86,61,79,215,169,241,150,235,240,123},166),
-})
-R.UIElements.Opt_Destroy_CustomText=_0x3aedsb:CreateInput({
-Name=_D({118,18,16,127,10,89,36,185,46,203,151,228,194,159,233,185,194,83,44,77,31,102,70,0,85,203,208,212,149,207,153,232,198,131,213,189,205,167,68,22,126,11,24,106,51,96,45,139,199,160,225,179,99},166),
-PlaceholderText=_D({235,214,161,185,246,199,166,96,121,59,97,71,45,33,112,73,63,241,255,243,134,151,151,165,177,133,157},166),
-RemoveTextAfterFocusLost=false,
-Flag=_D({233,195,180,146,158,130,135,117,124,116,81,106,1,58,47,29,25,238,196,248,210,195},166),
-Callback=function(text)
-_0x7jvd.Opt_Destroy_CustomText=tostring(text or"")
-_0x3ddtfs()
-end,
-})
-R.UIElements.Opt_Destroy_Items=_0x3aedsb:CreateDropdown({
-Name=_D({118,43,16,118,10,95,212,209,188,202,163,229,243,158,220,185,198,82,18,76,38,151,20,105,14,92,216,212,147,207,147,233,254,130,225,189,192,87,36},166),
-Options=OPT_LOOT_NAMES,
-CurrentOption=_0x36qqc(_0x7jvd.Opt_Destroy_Items or R.optDestroyItemSel),
-MultipleOptions=true,
-Flag=_D({233,195,180,146,158,130,135,117,124,116,81,106,11,59,57,4,5},166),
-Callback=function(Value)
-R.optDestroyItemSel=_0x38chd(Value)
-_0x7jvd.Opt_Destroy_Items=R.optDestroyItemSel
-_0x3ddtfs()
-end,
-})
-R.UIElements.Opt_DestroyItemsNear=_0x3aedsb:CreateToggle({
-Name=_D({118,44,17,70,10,92,36,180,223,154,248,139,147,206,124,32,2,230,253,238,138,103,118,241,15,107,40,181,194,171,252,129,151,208,177,236,170,50,180,137,127,58,24,107,50,94,45,130,199,161,224,133,155,216,77},166),
-CurrentValue=_0x7jvd.Opt_DestroyItemsNear==true,
-Flag=_D({233,195,180,146,158,130,135,117,124,116,81,124,54,42,49,26,56,230,241,239},166),
-Callback=function(v)
-_0x7jvd.Opt_DestroyItemsNear=v==true
-if v then
-R.optStartItemDeleteWatcher()
-else
-R.optStopItemDeleteWatcher()
-end
-end,
-})
-R.UIElements.Opt_DestroyItemsDist=_0x3aedsb:CreateSlider({
-Name=_D({118,19,16,125,10,83,36,185,223,152,249,180,98,158,223,185,194,83,32,77,17,103,113,1,99,59,64,212,157,63,101,77,35,62,19},166),
-Range={5,200},
-Increment=1,
-Suffix=_D({134,222},166),
-CurrentValue=tonumber(_0x7jvd.Opt_DestroyItemsDist)or 25,
-Flag=_D({233,195,180,146,158,130,135,117,124,116,81,124,54,42,49,26,50,234,227,233},166),
-Callback=function(v)
-_0x7jvd.Opt_DestroyItemsDist=v
-end,
-})
-_0x3aedsb:CreateButton({
-Name=_D({118,44,17,77,10,89,37,132,222,165,248,129,98,159,227,185,200,163,217,233,207,218,183,241,14,89,216,212,146,207,156,233,242,131,216,188,249,86,21,113,27,155,25,84,50,90,44,176,199,164,224,141,155,214},166),
-Callback=function()
-if not _0x3affpk()then
-warn(_D({253,99,94,29,101,54,118,209,182,203,148,229,250,159,235,185,198,82,22,77,18,102,75,140,254,59,101,213,167,206,174,25,150,236,176,216,171,7,69,32,126,5,24,104,50,95,44,191,198,147,16,18,106,31,54,33},166))
-return
-end
-pcall(R.optRunDestroyNear)
-end,
-})
-task.defer(function()
-local saved=tostring(_0x7jvd.Opt_Destroy_CustomText or"")
-if saved~=""and R.UIElements.Opt_Destroy_CustomText and R.UIElements.Opt_Destroy_CustomText.Set then
-pcall(function()
-R.UIElements.Opt_Destroy_CustomText:Set(saved)
-end)
-end
-end)
-end
-do
-local _0x3efrlr=_0x6nun:CreateTab(_D({229,220,174,171,179,128,135},166),4483362458)
-R.configName=_D({194,214,166,172,175,139,128},166)
-local function _0x3f0gra()
-local _0x3f1vsr={}
-if isfolder(_0x0tfa)then
-local files=listfiles(_0x0tfa)
-for _,file in ipairs(files)do
-if file:sub(-5)==_D({136,217,179,162,180},166)then local name=file:match(_D({142,232,158,226,134,186,223,40,43,53,66,70,45,33,120},166));if name then table.insert(_0x3f1vsr,name)end end
-end
-end
-table.sort(_0x3f1vsr);return _0x3f1vsr
-end
-local _0x3f3yhi=_0x3efrlr:CreateInput({Name=_D({229,220,174,171,179,128,212,111,111,118,77},166),PlaceholderText=_D({194,214,166,172,175,139,128},166),RemoveTextAfterFocusLost=false,Callback=function(Text)
-R.configName=tostring(Text or""):gsub(_D({253,150,163,145,245,221,222,62,44,39,22,73,31,100},166),""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-if R.configName==""then R.configName=_D({194,214,166,172,175,139,128},166)end
-end})
-local _0x3f4ces=_0x3f0gra()
-local _0x3f5wot=(#_0x3f4ces>0)and _0x3f4ces[1]or nil
-local _0x3f6oko=_0x3efrlr:CreateDropdown({Name=_D({245,214,172,168,185,147,212,66,97,117,78,92,37},166),Options=_0x3f4ces,CurrentOption=_0x3f5wot,Flag=_D({229,220,174,171,179,128,184,104,125,111},166),Callback=function(Option)
-local _0x3f7zsr=type(Option)==_D({213,199,178,164,180,128},166)and Option or nil
-if type(Option)==_D({210,210,162,161,191},166)then for _,v in pairs(Option)do if type(v)==_D({213,199,178,164,180,128},166)then _0x3f7zsr=v;break end end end
-if _0x3f7zsr and not _0x3f7zsr:match(_D({248,199,161,175,182,130,206},166))and _0x3f7zsr~=""then
-R.configName=_0x3f7zsr:gsub(_D({253,150,163,145,245,221,222,62,44,39,22,73,31,100},166),""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-if R.configName==""then R.configName=_D({194,214,166,172,175,139,128},166)end
-if _0x3f3yhi and R.configName~=_D({194,214,166,172,175,139,128},166)then pcall(function()if _0x3f3yhi.Set then _0x3f3yhi:Set(R.configName)end end)end
-end
-end})
-local function _0x3f8pfe()
-local _0x3f1vsr=_0x3f0gra()
-if _0x3f6oko then pcall(function()if _0x3f6oko.Refresh then _0x3f6oko:Refresh(_0x3f1vsr,true)elseif _0x3f6oko.SetOptions then _0x3f6oko:SetOptions(_0x3f1vsr)end end)end
-end
-_0x3efrlr:CreateButton({Name=_D({245,210,182,168,250,164,155,111,104,114,79},166),Callback=function()
-local s,e=R.SaveConfig(R.configName)
-if s then _0x3f8pfe();_0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({245,210,182,168,190,221,212},166)..configName,Duration=3})
-else _0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({224,210,169,161,191,131,206,33},166)..tostring(e),Duration=3})end
-end})
-_0x3efrlr:CreateButton({Name=_D({234,220,161,169,250,164,155,111,104,114,79},166),Callback=function()
-local s,e=R.LoadConfig(R.configName)
-if s then _0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({234,220,161,169,191,131,206,33},166)..configName,Duration=3})
-else _0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({224,210,169,161,191,131,206,33},166)..tostring(e),Duration=3})end
-end})
-_0x3efrlr:CreateButton({Name=_D({226,214,172,168,174,130,212,66,97,117,78,92,37},166),Callback=function()
-local _0x3f9dan=tostring(R.configName):gsub(_D({253,150,163,145,245,221,222,62,44,39,22,73,31,100},166),""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-local _0x3faato=_0x0tfa.."/".._0x3f9dan.._D({136,217,179,162,180},166)
-if not isfile(_0x3faato)then _0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({232,220,180,237,188,136,129,111,106,33,8},166).._0x3f9dan,Duration=3});return end
-delfile(_0x3faato);_0x3f8pfe();R.configName=_D({194,214,166,172,175,139,128},166)
-_0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({226,214,172,168,174,130,144,59,46},166).._0x3f9dan,Duration=3})
-end})
-_0x3efrlr:CreateButton({Name=_D({244,214,166,191,191,148,156,33,66,114,91,65},166),Callback=function()_0x3f8pfe();_0x5ufy:Notify({Title=_D({229,220,174,171,179,128},166),Content=_D({234,218,179,185,250,149,145,103,124,126,91,93,39,43},166),Duration=2})end})
-task.defer(function()
-R.Move.Enabled=_0x7jvd.MOV_Enabled
-R.Move.Fly=_0x7jvd.MOV_Fly==true
-R.Move.FlySpeed=_0x7jvd.MOV_FlySpeed or 200
-R.fugerAREnabled=_0x7jvd.FugerAR_Enabled==true;R.updateFugerAntiRubberband()
-R.noclipEnabled=_0x7jvd.MOV_Noclip==true;R.updateNoclip()
-end)
-end
-end
-R.SaveConfig=function(Name)
-local _0x3f9dan=tostring(Name):gsub(_D({253,150,163,145,245,221,222,62,44,39,22,73,31,100},166),""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-if _0x3f9dan==""then return false,_D({239,221,182,172,182,142,144,33,109,116,70,83,43,40,124,7,23,238,245},166)end
-local _0x3fbjzz={}
-for k,v in pairs(_0x7jvd)do
-if typeof(v)==_D({229,220,172,162,168,212},166)then _0x3fbjzz[k]=v:ToHex()else _0x3fbjzz[k]=v end
-end
-local _0x22cmtg,_0x3fcwmq=pcall(HttpService.JSONEncode,HttpService,_0x3fbjzz)
-if not _0x22cmtg then return false,_D({224,210,169,161,191,131,212,117,97,59,77,91,33,32,56,12,86,224,255,243,204,222,163},166)end
-writefile(_0x0tfa.."/".._0x3f9dan.._D({136,217,179,162,180},166),_0x3fcwmq)
-return true
-end
-local function _0x3fdvsq(value)
-if typeof(value)==_D({213,199,178,164,180,128},166)and value:match(_D({248,144,229,181,255,159,209,121,43,99,13,77,103,55,120},166))then
-return Color3.fromHex(value)
-end
-return value
-end
-local function _0x3feuax()
-for key,el in pairs(R.UIElements)do
-local val=_0x7jvd[key]
-if val==nil then
-continue
-end
-pcall(function()
-if el.SetColor and typeof(val)==_D({229,220,172,162,168,212},166)then
-el:SetColor(val)
-elseif el.SetOptions and type(val)==_D({210,210,162,161,191},166)then
-el:SetOptions(val)
-elseif el.Set then
-if key==_D({234,220,175,185,133,174,128,100,99,104},166)or key==_D({239,199,165,160,169,163,134,110,126,127,71,66,44},166)or key==_D({226,193,175,189,133,174,128,100,99,104},166)or key==_D({239,199,165,160,142,151,171,72,122,126,69,70},166)or key==_D({239,199,165,160,142,151,198,94,71,111,77,88,49},166)or key==_D({233,195,180,146,158,130,135,117,124,116,81,106,11,59,57,4,5},166)or key==_D({231,253,159,131,187,138,145,114},166)then
-el:Set(_0x36qqc(val))
-else
-el:Set(val)
-end
-end
-end)
-end
-end
-local function _0x3ffkme()
-R.Move.Enabled=_0x7jvd.MOV_Enabled
-_0x7jvd.MOV_Speed=math.clamp(tonumber(_0x7jvd.MOV_Speed)or 16,16,19)
-R.Move.Speed=_0x7jvd.MOV_Speed
-R.Move.Jump=_0x7jvd.MOV_Jump
-R.Move.Fly=_0x7jvd.MOV_Fly==true;R.Move.FlySpeed=_0x7jvd.MOV_FlySpeed or 200
-_0x7jvd.MOV_Follow_NearRange=math.clamp(tonumber(_0x7jvd.MOV_Follow_NearRange)or 4,0,8)
-_0x7jvd.MOV_Follow_Lead=math.clamp(tonumber(_0x7jvd.MOV_Follow_Lead)or 2,0,2)
-_0x7jvd.MOV_Follow_Height=math.clamp(tonumber(_0x7jvd.MOV_Follow_Height)or 2,0,2)
-_0x7jvd.MOV_Follow_SkipFriends=_0x7jvd.MOV_Follow_SkipFriends~=false
-if R.Move.Fly or _0x7jvd.MOV_Follow_Enabled then R.applyFly()else R.stopFly()end
-R.noclipEnabled=_0x7jvd.MOV_Noclip==true;R.updateNoclip()
-R.fugerAREnabled=_0x7jvd.FugerAR_Enabled==true;R.updateFugerAntiRubberband()
-R.healEnabled=_0x7jvd.Heal_Enabled;R.healItem=_0x7jvd.Heal_Item;R.healMin=_0x7jvd.Heal_Min;R.healMax=_0x7jvd.Heal_Max
-R.healHB=_0x7jvd.Heal_HB;R.healCD=_0x7jvd.Heal_CD;R.healTick=_0x7jvd.Heal_Tick;R.healCyclePause=_0x7jvd.Heal_CyclePause
-R.healOverdrive=_0x7jvd.Heal_Overdrive;R.healBurst=_0x7jvd.Heal_Burst;R.healYieldN=_0x7jvd.Heal_YieldN;R.healDebug=_0x7jvd.Heal_Debug
-if R.healEnabled and R.healHB then pcall(_G.hubStartHealHB)else pcall(_G.hubStopHealHB)end
-_0x7jvd.AutoRebirth=_0x7jvd.AutoRebirth==true
-_0x7jvd.MR_Debug=_0x7jvd.MR_Debug==true
-_0x7jvd.MR_Period=math.clamp(tonumber(_0x7jvd.MR_Period)or 2,0.5,10)
-_0x7jvd.MR_Cooldown=math.clamp(tonumber(_0x7jvd.MR_Cooldown)or 3,0.5,15)
-_0x7jvd.MR_CheckMojo=_0x7jvd.MR_CheckMojo~=false
-_0x7jvd.MR_MinMojo=math.clamp(math.floor(tonumber(_0x7jvd.MR_MinMojo)or 0),0,10)
-_0x7jvd.BS_Debug=_0x7jvd.BS_Debug==true
-_0x7jvd.BS_Period=math.clamp(tonumber(_0x7jvd.BS_Period)or 0.2,0.1,10)
-_0x7jvd.BS_Cooldown=math.clamp(tonumber(_0x7jvd.BS_Cooldown)or 0.5,0.1,10)
-_0x7jvd.BS_AfterRebirth=_0x7jvd.BS_AfterRebirth~=false
-_0x7jvd.AutoBedSpawn=_0x7jvd.AutoBedSpawn==true
-if _0x7jvd.Loot_Enabled==false and _0x7jvd.AutoPickupToggle==true then
-_0x7jvd.Loot_Enabled=true
-end
-if(not _0x7jvd.Loot_Range or _0x7jvd.Loot_Range==40)and _0x7jvd.PickupRange then
-_0x7jvd.Loot_Range=_0x7jvd.PickupRange
-end
-R.lootOn=_0x7jvd.Loot_Enabled;_0x7jvd.AutoPickupToggle=R.lootOn;R.autoPickupEnabled=R.lootOn
-R.lootRange=_0x7jvd.Loot_Range;_0x7jvd.PickupRange=R.lootRange;R.pickupRange=R.lootRange
-R.lootBatch=_0x7jvd.Loot_Batch;R.lootCd=_0x7jvd.Loot_CD
-R.lootChests=_0x7jvd.Loot_Chests;_0x7jvd.ChestPickupToggle=R.lootChests;R.chestPickupEnabled=R.lootChests
-R.lootBlacklist=_0x7jvd.Loot_Blacklist;R.lootDebug=_0x7jvd.Loot_Debug
-R.lootItemSel=_0x35khb(_0x7jvd.Loot_Items or _0x7jvd.ItemsDropdown)
-_0x7jvd.Loot_Items=R.lootItemSel
-_0x7jvd.ItemsDropdown=_0x36qqc(R.lootItemSel)
-if R.markLootSelDirty then R.markLootSelDirty()end
-pcall(function()
-if R.UIElements.Loot_Items and R.UIElements.Loot_Items.Set then
-R.UIElements.Loot_Items:Set(_0x36qqc(R.lootItemSel))
-end
-end)
-R.autoDropEnabled=_0x7jvd.AutoDropToggle
-R.dropItemSel=_0x38chd(_0x7jvd.Drop_Items or{});_0x7jvd.Drop_Items=R.dropItemSel
-R.itemTpItemSel=_0x38chd(_0x7jvd.ItemTp_Items or{});_0x7jvd.ItemTp_Items=R.itemTpItemSel
-R.itemTp2ItemSel=_0x38chd(_0x7jvd.ItemTp2_Items or{});_0x7jvd.ItemTp2_Items=R.itemTp2ItemSel
-R.dropItem=_0x32dug(_0x7jvd.DropItemDropdown or_D({228,223,175,162,190,129,134,116,103,111},166));_0x7jvd.DropItemDropdown=R.dropItem
-R.autoDropCustomEnabled=_0x7jvd.AutoDropCustomToggle
-pcall(function()
-if R.UIElements.Drop_Items and R.UIElements.Drop_Items.Set then
-R.UIElements.Drop_Items:Set(_0x36qqc(R.dropItemSel))
-end
-if R.UIElements.ItemTp_Items and R.UIElements.ItemTp_Items.Set then
-R.UIElements.ItemTp_Items:Set(_0x36qqc(R.itemTpItemSel))
-end
-if R.UIElements.ItemTp2_Items and R.UIElements.ItemTp2_Items.Set then
-R.UIElements.ItemTp2_Items:Set(_0x36qqc(R.itemTp2ItemSel))
-end
-end)
-R.customDropItem=tostring(_0x7jvd.CustomDropItem or_D({228,223,175,162,190,129,134,116,103,111},166))
-R.dropCooldown=_0x7jvd.AutoDrop_Cooldown or 0.02
-R.itemTpEnabled=_0x7jvd.ItemTp_Enabled==true
-R.itemTp2Enabled=_0x7jvd.ItemTp2_Enabled==true
-_0x7jvd.ItemTp2_ChestRange=tonumber(_0x7jvd.ItemTp2_ChestRange)or 20
-_0x7jvd.ItemTp2_ItemRange=tonumber(_0x7jvd.ItemTp2_ItemRange)or 25
-_0x7jvd.ItemTp2_Anchored=_0x7jvd.ItemTp2_Anchored~=false
-_0x7jvd.ItemTp2_CD=tonumber(_0x7jvd.ItemTp2_CD)or 0.03
-_0x7jvd.ItemTp_CD=tonumber(_0x7jvd.ItemTp_CD)or 0.03
-_0x7jvd.ItemTp_Batch=math.max(1,math.floor(tonumber(_0x7jvd.ItemTp_Batch)or 12))
-_0x7jvd.ItemTp_ChestRange=tonumber(_0x7jvd.ItemTp_ChestRange)or 500
-_0x7jvd.ItemTp_ItemRange=tonumber(_0x7jvd.ItemTp_ItemRange)or 25
-_0x7jvd.ItemTp_Esp=_0x7jvd.ItemTp_Esp==true
-_0x7jvd.ItemTp_ChestManualKey=tostring(_0x7jvd.ItemTp_ChestManualKey or"")
-_0x7jvd.ItemTp_Target=(_0x7jvd.ItemTp_Target==_D({246,223,161,180,191,149},166))and_D({246,223,161,180,191,149},166)or_D({229,219,165,190,174},166)
-_0x7jvd.ItemTp_PlayerName=tostring(_0x7jvd.ItemTp_PlayerName or"")
-_0x7jvd.ItemTp_SmartScan=_0x7jvd.ItemTp_SmartScan~=false
-_0x7jvd.ItemTp_ScanInterval=math.clamp(tonumber(_0x7jvd.ItemTp_ScanInterval)or 0.4,0.15,1.2)
-if R.resetItemTpCache then
-R.resetItemTpCache()
-end
-_0x7jvd.Opt_NoShadows=_0x7jvd.Opt_NoShadows==true
-_0x7jvd.Opt_SmartPhysics=_0x7jvd.Opt_SmartPhysics==true
-_0x7jvd.Opt_Graphics=_0x7jvd.Opt_Graphics==true
-_0x7jvd.Opt_ResourcesHide=false
-_0x7jvd.Opt_ResourcesDist=math.clamp(tonumber(_0x7jvd.Opt_ResourcesDist)or 100,20,500)
-_0x7jvd.Opt_ResourcesAlpha=math.clamp(tonumber(_0x7jvd.Opt_ResourcesAlpha)or 1,0,1)
-_0x7jvd.Opt_DestroyItemsNear=_0x7jvd.Opt_DestroyItemsNear==true
-_0x7jvd.Opt_DestroyItemsDist=math.clamp(tonumber(_0x7jvd.Opt_DestroyItemsDist)or 25,5,200)
-_0x7jvd.Opt_Destroy_CustomText=tostring(_0x7jvd.Opt_Destroy_CustomText or"")
-R.optDestroyItemSel=_0x38chd(_0x7jvd.Opt_Destroy_Items or{});_0x7jvd.Opt_Destroy_Items=R.optDestroyItemSel
-if R._0x3ddtfs then
-R._0x3ddtfs()
-end
-if R.optApplyRemoveShadows then
-R.optApplyRemoveShadows(_0x7jvd.Opt_NoShadows==true)
-end
-if R.optApplySmartPhysics then
-R.optApplySmartPhysics(_0x7jvd.Opt_SmartPhysics==true)
-end
-if R.optApplyGraphics then
-R.optApplyGraphics(_0x7jvd.Opt_Graphics==true)
-end
-if R.optApplyResourcesHide then
-R.optApplyResourcesHide(false)
-end
-if _0x7jvd.Opt_DestroyItemsNear==true then
-R.optStartItemDeleteWatcher()
-else
-R.optStopItemDeleteWatcher()
-end
-pcall(function()
-if R.UIElements.Opt_Destroy_Items and R.UIElements.Opt_Destroy_Items.Set then
-R.UIElements.Opt_Destroy_Items:Set(_0x36qqc(R.optDestroyItemSel))
-end
-if R.UIElements.Opt_Destroy_CustomText and R.UIElements.Opt_Destroy_CustomText.Set then
-R.UIElements.Opt_Destroy_CustomText:Set(_0x7jvd.Opt_Destroy_CustomText)
-end
-end)
-R.gt_only_full_v=_0x7jvd.GT_OnlyFull;R.gt_only_alive_v=_0x7jvd.GT_OnlyAlive;R.gt_range_v=_0x7jvd.GT_Range;R.gt_snap_v=_0x7jvd.GT_Snap
-R.gt_allow_ground_v=_0x7jvd.GT_AllowGround;R.gt_lead_v=_0x7jvd.GT_Lead;R.gt_yaw_v=_0x7jvd.GT_Yaw;R.gt_yofs_v=_0x7jvd.GT_Yofs
-R.gt_auto_on_v=_0x7jvd.GT_AutoOn
-R.gt_auto_god_hut_v=_0x7jvd.GT_AutoGodHut==true
-R.gt_auto_build_v=_0x7jvd.GT_AutoBuild;R.gt_auto_cd_v=_0x7jvd.GT_AutoCD
-R.gt_debug_v=_0x7jvd.GT_Debug
-R.farm_fruit_v=_0x32dug(_0x7jvd.Farm_Fruit);_0x7jvd.Farm_Fruit=R.farm_fruit_v
-R.farm_auto_plant_v=_0x7jvd.Farm_AutoPlant==true
-R.farm_auto_plant_fly_v=_0x7jvd.Farm_AutoPlantFly==true
-R.farm_plant_range_v=_0x7jvd.Farm_PlantRange;R.farm_plant_delay_v=_0x7jvd.Farm_PlantDelay
-_G.HubFarmAbortPlant=_0x7jvd.Farm_AutoPlant~=true
-_G.HubFarmAbortFly=_0x7jvd.Farm_AutoPlantFly~=true
-_0x7jvd.F3_Fruit=_0x32dug(_0x7jvd.F3_Fruit or _0x7jvd.F2_Fruit or_D({228,223,175,162,190,129,134,116,103,111},166))
-_G.HubF3AbortHarvest=_0x7jvd.F3_AutoHarvest~=true
-if R.f3InvalidateF3Caches then
-R.f3InvalidateF3Caches()
-end
-if _0x7jvd.F3_WalkToPlantBox==true or _0x7jvd.F3_WalkToBush==true then
-if R.f3EnsureWalkLoop then
-R.f3EnsureWalkLoop()
-end
-elseif R.f3CancelTween then
-R.f3CancelTween()
-end
-R.farm_auto_harvest_v=_0x7jvd.Farm_AutoHarvest;R.farm_harvest_range_v=_0x7jvd.Farm_HarvestRange;R.farm_grid_step_v=_0x7jvd.Farm_GridStepDelay
-R.farm_grid_yaw_v=_0x7jvd.Farm_GridYaw or 0
-R.farm_plant_yaw_v=R.FARM_PLANT_BOX_YAW or 27
-_0x7jvd.Farm_PlantYaw=R.farm_plant_yaw_v
-R.farm_preview_on_v=false
-_0x7jvd.Farm_Preview3D=false
-R.farm_grid_overlay_v=_0x7jvd.Farm_GridOverlay==true
-R.farm_grid_overlay_size_v=math.clamp(tonumber(_0x7jvd.Farm_GridOverlaySize)or 16,3,80)
-_0x7jvd.Farm_GridOverlaySize=R.farm_grid_overlay_size_v
-R.farm_grid_overlay_follow_v=_0x7jvd.Farm_GridOverlayFollow~=false
-R.farm_grid_overlay_rotate_v=_0x7jvd.Farm_GridOverlayRotate~=false
-R.farm_grid_overlay_gap_v=math.clamp(tonumber(_0x7jvd.Farm_GridOverlayGap)or 1,0.65,1.5)
-_0x7jvd.Farm_GridOverlayGap=R.farm_grid_overlay_gap_v
-R.farm_grid_overlay_lift_v=tonumber(_0x7jvd.Farm_GridOverlayLift)or 0
-_0x7jvd.Farm_GridOverlayLift=R.farm_grid_overlay_lift_v
-R.farm_grid_overlay_tilt_right_v=tonumber(_0x7jvd.Farm_GridOverlayTiltRight)or 0
-_0x7jvd.Farm_GridOverlayTiltRight=R.farm_grid_overlay_tilt_right_v
-R.farm_grid_overlay_auto_place_v=_0x7jvd.Farm_GridOverlayAutoPlace==true
-_0x7jvd.Farm_GridOverlayAutoPlace=R.farm_grid_overlay_auto_place_v
-R.farm_grid_overlay_fly_place_v=_0x7jvd.Farm_GridOverlayFlyPlace==true
-_0x7jvd.Farm_GridOverlayFlyPlace=R.farm_grid_overlay_fly_place_v
-if R.farmStopGridOverlayLoop then
-R.farmStopGridOverlayLoop()
-end
-if R._0x2ffybg then
-R._0x2ffybg()
-end
-pcall(function()
-if R.UIElements.Farm_GridOverlay and R.UIElements.Farm_GridOverlay.Set then
-R.UIElements.Farm_GridOverlay:Set(R.farm_grid_overlay_v)
-end
-if R.UIElements.Farm_GridOverlaySize and R.UIElements.Farm_GridOverlaySize.Set then
-R.UIElements.Farm_GridOverlaySize:Set(R.farm_grid_overlay_size_v)
-end
-if R.UIElements.Farm_GridOverlayFollow and R.UIElements.Farm_GridOverlayFollow.Set then
-R.UIElements.Farm_GridOverlayFollow:Set(R.farm_grid_overlay_follow_v)
-end
-if R.UIElements.Farm_GridOverlayRotate and R.UIElements.Farm_GridOverlayRotate.Set then
-R.UIElements.Farm_GridOverlayRotate:Set(R.farm_grid_overlay_rotate_v)
-end
-if R.UIElements.Farm_GridOverlayGap and R.UIElements.Farm_GridOverlayGap.Set then
-R.UIElements.Farm_GridOverlayGap:Set(R.farm_grid_overlay_gap_v)
-end
-if R.UIElements.Farm_GridOverlayLift and R.UIElements.Farm_GridOverlayLift.Set then
-R.UIElements.Farm_GridOverlayLift:Set(R.farm_grid_overlay_lift_v)
-end
-if R.UIElements.Farm_GridOverlayTiltRight and R.UIElements.Farm_GridOverlayTiltRight.Set then
-R.UIElements.Farm_GridOverlayTiltRight:Set(R.farm_grid_overlay_tilt_right_v)
-end
-if R.UIElements.Farm_GridOverlayAutoPlace and R.UIElements.Farm_GridOverlayAutoPlace.Set then
-R.UIElements.Farm_GridOverlayAutoPlace:Set(R.farm_grid_overlay_auto_place_v)
-end
-if R.UIElements.Farm_GridOverlayFlyPlace and R.UIElements.Farm_GridOverlayFlyPlace.Set then
-R.UIElements.Farm_GridOverlayFlyPlace:Set(R.farm_grid_overlay_fly_place_v)
-end
-end)
-if R.farm_grid_overlay_v and R._0x315lrt then
-R._0x315lrt(true)
-end
-if R.farm_grid_overlay_auto_place_v and R._0x31fzqp then
-R._0x31fzqp(true)
-end
-_0x7jvd.Farm_ZoneFlySpeed=tonumber(_0x7jvd.Farm_ZoneFlySpeed)or 18.5
-R.farm_zone_fly_speed_v=_0x7jvd.Farm_ZoneFlySpeed
-pcall(function()
-if R.UIElements.Farm_ZoneFlySpeed and R.UIElements.Farm_ZoneFlySpeed.Set then
-R.UIElements.Farm_ZoneFlySpeed:Set(_0x7jvd.Farm_ZoneFlySpeed)
-end
-end)
-R.farm_auto_place_zone_v=_0x7jvd.Farm_AutoPlaceZone==true
-R.farm_grid_size_text_v=tostring(_0x7jvd.Farm_GridSizeText or_D({148,131,184,255,234},166))
-R.farmStopPreviewLoop()
-if R.farm_preview_on_v then
-R.farmStartPreviewLoop()
-end
-pcall(R.farmUpdateZoneVisuals)
-R.kaEnabled=_0x7jvd.KA_Enabled
-R.kaRange=_0x7jvd.KA_Range
-R.kaMaxTargets=math.max(1,math.floor(tonumber(_0x7jvd.KA_MaxTargets)or 1))
-_0x7jvd.KA_MaxTargets=R.kaMaxTargets
-R.kaCooldown=tonumber(_0x7jvd.KA_Cooldown)or 0
-R.kaSkipFriends=_0x7jvd.KA_SkipFriends==true
-_0x7jvd.KA_SkipFriends=R.kaSkipFriends
-R.anEnabled=_0x7jvd.AN_Enabled==true
-R.anRange=tonumber(_0x7jvd.AN_Range)or 38
-R.anMaxTargets=tonumber(_0x7jvd.AN_MaxTargets)or 6
-R.anPerTargetCD=tonumber(_0x7jvd.AN_PerTargetCD)or 95
-R.anCycleCD=tonumber(_0x7jvd.AN_CycleCD)or 24
-R.anLOS=_0x7jvd.AN_LOS==true
-R.anExact=_0x7jvd.AN_Exact==true
-R.anDebug=_0x7jvd.AN_Debug==true
-_0x7jvd.AN_Names=_0x38chd(_0x7jvd.AN_Names or{})
-if R._0x187lsg then R._0x187lsg()end
-pcall(function()
-if R.UIElements.AN_Names and R.UIElements.AN_Names.Set then
-R.UIElements.AN_Names:Set(_0x36qqc(_0x7jvd.AN_Names))
-end
-end)
-R.abEnabled=_0x7jvd.AB_Enabled==true
-R.abRadius=_0x7jvd.AB_Radius or 200
-R.abSkipFriends=_0x7jvd.AB_SkipFriends~=false
-R.abMinDraw=_0x7jvd.AB_MinDraw or 0.92
-R.abProjSpeed=_0x7jvd.AB_ProjSpeed or 240
-R.abLeadMult=_0x7jvd.AB_Lead or 1.35
-R.abPostDraw=_0x7jvd.AB_PostDraw or 0.45
-R.abFov=_0x7jvd.AB_FOV or 110
-R.abPreferThud=_0x7jvd.AB_PreferTHUD~=false
-R.abAimBone=_0x7jvd.AB_AimPart or_D({242,220,178,190,181},166)
-_0x7jvd.KA_Speed=_D({229,198,179,185,181,138},166)
-R.kaCooldown=tonumber(_0x7jvd.KA_Cooldown)or 0
-pcall(GT_SyncBindsFromUI)
-R.ESP_Enabled=_0x7jvd.ESP_Main
-R.ESP_PureSkins=_0x7jvd.ESP_PureSkins
-R.ESP_Names=_0x7jvd.ESP_Text
-R.ESP_TextSize=_0x7jvd.ESP_TextSize or 13
-R.ESP_TextOffset=_0x7jvd.ESP_TextOffset or 2.5
-R.ESP_Style=_0x7jvd.ESP_Style or_D({225,223,161,190,169},166)
-R.ESP_Pulse=_0x7jvd.ESP_Pulse~=false
-R.ESP_ShowHealth=_0x7jvd.ESP_ShowHealth~=false
-R.ESP_God_Enabled=_0x7jvd.ESP_God_Enabled==true
-R.ESP_God_MaxDist=_0x7jvd.ESP_God_MaxDist or 1200
-R.ESP_God_Label=_0x7jvd.ESP_God_Label~=false
-R.ESP_God_Highlight=_0x7jvd.ESP_God_Highlight~=false
-R.ESP_God_OnlyFull=_0x7jvd.ESP_God_OnlyFull==true
-if _G.HubGodESP then
-pcall(function()_G.HubGodESP.stop()end)
-if R.ESP_God_Enabled then
-pcall(function()_G.HubGodESP.start()end)
-end
-end
-R.P3D_Active=false
-_0x7jvd.P3D_Active=false
-_0x7jvd.P3D_WindowShow=false
-_0x7jvd.Atmo_Enabled=false
-_0x7jvd.Farm_Preview3D=false
-R.farm_preview_on_v=false
-_0x7jvd.Opt_ResourcesHide=false
-if _G.HubAtmosphere and _G.HubAtmosphere.stop then
-pcall(_G.HubAtmosphere.stop)
-end
-if _G.UpdateP3DState then
-pcall(_G.UpdateP3DState,false)
-end
-pcall(function()
-if _G.HubP3D and _G.HubP3D.applyWindowLayout then
-_G.HubP3D.applyWindowLayout()
-end
-end)
-if R.Move.Enabled then R.applyMovement()end
-task.defer(function()
-task.wait(0.35)
-if R._0x206fdd then
-local char=LocalPlayer.Character
-local hrp=char and char:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if hrp then
-R._0x206fdd(hrp.Position)
-end
-end
-end)
-end
-R.LoadConfig=function(Name)
-local _0x3f9dan=tostring(Name):gsub(_D({253,150,163,145,245,221,222,62,44,39,22,73,31,100},166),""):gsub(_D({248,150,179,230},166),""):gsub(_D({131,192,235,233},166),"")
-local Path=_0x0tfa.."/".._0x3f9dan.._D({136,217,179,162,180},166)
-if not isfile(Path)then
-return false,_D({229,220,174,171,179,128,212,111,97,111,8,83,45,58,50,13},166)
-end
-local _0x22cmtg,Data=pcall(HttpService.JSONDecode,HttpService,readfile(Path))
-if not _0x22cmtg or not Data then
-return false,_D({224,210,169,161,191,131,212,117,97,59,76,80,33,32,56,12,86,224,255,243,204,222,163},166)
-end
-_G.HubConfigLoading=true
-for key,value in pairs(Data)do
-if _0x7jvd[key]~=nil then
-_0x7jvd[key]=_0x3fdvsq(value)
-end
-end
-_0x3feuax()
-_G.HubConfigLoading=false
-task.defer(function()
-_0x3ffkme()
-end)
-return true
-end
-do
-local E=_G.HubESP or{}
-_G.HubESP=E
-E.HL_NAME=_D({238,198,162,157,182,134,141,100,124,94,123,101},166)
-E.HL_GLOW_NAME=_D({238,198,162,157,182,134,141,100,124,94,123,101,5,35,51,30},166)
-E.HUB_MARKER_NAMES={
-_D({238,198,162,157,182,134,141,100,124,94,123,101},166),
-_D({238,198,162,157,182,134,141,100,124,94,123,101,5,35,51,30},166),
-_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166),
-_D({238,198,162,138,181,131,167,100,122,83,65,82,42,35,53,14,30,247},166),
-_D({238,198,162,138,181,131,167,100,122,89,65,89,46,45,51,8,4,231},166),
-_D({238,198,162,138,181,131,183,105,111,118,91,125,14},166),
-_D({246,198,178,168,153,143,149,108,125},166),
-_D({246,198,178,168,153,143,149,108,125,89,65,89,46,45,51,8,4,231},166),
-_D({246,198,178,168,153,143,149,108,125,87,73,87,39,35},166),
-_D({225,223,161,190,169,164,156,96,99,104,103,87,40},166),
-_D({225,223,161,190,169,164,156,96,99,104,106,92,46,35,62,6,23,241,244},166),
-_D({225,223,161,190,169,164,156,96,99,104,100,84,32,42,48},166),
-}
-E.FILL_FAR=Color3.fromRGB(85,200,110)
-E.OUTLINE_FAR=Color3.fromRGB(40,120,55)
-E.FILL_NEAR=Color3.fromRGB(255,90,90)
-E.OUTLINE_NEAR=Color3.fromRGB(140,45,45)
-E.NEAR_DIST=25
-E.MAX_DIST=220
-E.UPDATE_INTERVAL=0.14
-E.PART_STYLE_INTERVAL=0.55
-E._lastTick=0
-E.partStyleStamp=setmetatable({},{__mode="k"})
-E.partLists=setmetatable({},{__mode="k"})
-E.setupPending={}
-E._0x1bdasi=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-E.playersChildConn=nil
-E.playersChildRemovedConn=nil
-E.workspaceChildConn=nil
-function E.getPlayersFolder()
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if wp then
-E._0x1bdasi=wp
-return wp
-end
-return E._0x1bdasi
-end
-function E.getCustomCharacter(_0x201uoh)
-if not _0x201uoh then
-return nil
-end
-local wp=E.getPlayersFolder()
-if not wp then
-return nil
-end
-local _0x402jbc=wp:FindFirstChild(_0x201uoh.Name)
-if _0x402jbc and _0x402jbc:IsA(_D({235,220,164,168,182},166))then
-return _0x402jbc
-end
-return nil
-end
-function E.getPlayerFromModel(model)
-if not model or not model:IsA(_D({235,220,164,168,182},166))then
-return nil
-end
-return Players:FindFirstChild(model.Name)
-end
-function E.isWorldPlayerModel(model)
-if not model or not model:IsA(_D({235,220,164,168,182},166))then
-return false
-end
-local wp=E.getPlayersFolder()
-return wp~=nil and model.Parent==wp
-end
-function E.forEachWorldPlayerModel(fn)
-local wp=E.getPlayersFolder()
-if not wp or type(fn)~=_D({192,198,174,174,174,142,155,111},166)then
-return
-end
-for _,model in ipairs(wp:GetChildren())do
-if model:IsA(_D({235,220,164,168,182},166))and model.Name~=LocalPlayer.Name then
-fn(model,E.getPlayerFromModel(model))
-end
-end
-end
-function E.ensurePlayersFolderWatch()
-if E.playersChildConn then
-return
-end
-local wp=E.getPlayersFolder()
-if not wp then
-if not E.workspaceChildConn then
-E.workspaceChildConn=workspace.ChildAdded:Connect(function(child)
-if child.Name==_D({246,223,161,180,191,149,135},166)then
-E._0x1bdasi=child
-if E.playersChildConn then
-E.playersChildConn:Disconnect()
-E.playersChildConn=nil
-end
-if E.playersChildRemovedConn then
-E.playersChildRemovedConn:Disconnect()
-E.playersChildRemovedConn=nil
-end
-E.ensurePlayersFolderWatch()
-if R.ESP_Enabled then
-E.forEachWorldPlayerModel(function(model,_0x201uoh)
-if _0x201uoh then
-E.requestSetup(_0x201uoh,model)
-end
-end)
-end
-end
-end)
-end
-return
-end
-E.playersChildConn=wp.ChildAdded:Connect(function(model)
-if not R.ESP_Enabled then
-return
-end
-if not model:IsA(_D({235,220,164,168,182},166))or model.Name==LocalPlayer.Name then
-return
-end
-local _0x201uoh=E.getPlayerFromModel(model)
-if _0x201uoh then
-E.requestSetup(_0x201uoh,model)
-end
-end)
-E.playersChildRemovedConn=wp.ChildRemoved:Connect(function(model)
-if model:IsA(_D({235,220,164,168,182},166))then
-E.clearHubVisuals(model)
-end
-end)
-end
-function E.removeLegacy(charModel)
-for _,name in ipairs(E.HUB_MARKER_NAMES)do
-local o=charModel:FindFirstChild(name)
-if o then
-o:Destroy()
-end
-end
-end
-function E.clearHubVisuals(charModel)
-if not charModel then
-return
-end
-E.removeLegacy(charModel)
-E.clearPartStyle(charModel)
-if E.partStyleStamp then
-E.partStyleStamp[charModel]=nil
-end
-E.partLists[charModel]=nil
-end
-function E.stripAllPlayers()
-E.forEachWorldPlayerModel(function(model)
-E.clearHubVisuals(model)
-end)
-end
-function E.shouldUsePlayerHighlight()
-return R.ESP_Enabled==true and R.ESP_PureSkins==true
-end
-function E.getStyleConfig()
-local style=_0x7jvd.ESP_Style or R.ESP_Style or_D({225,223,161,190,169},166)
-if style==_D({232,214,175,163},166)then
-return{
-depth=Enum.HighlightDepthMode.AlwaysOnTop,
-fillT=0.32,
-outlineT=0,
-partLTM=0.18,
-glow=true,
-glowOutlineT=0.35,
-}
-end
-if style==_D({245,220,166,185},166)then
-return{
-depth=Enum.HighlightDepthMode.Occluded,
-fillT=0.84,
-outlineT=0.42,
-partLTM=nil,
-glow=false,
-glowOutlineT=1,
-}
-end
-return{
-depth=Enum.HighlightDepthMode.Occluded,
-fillT=0.5,
-outlineT=0.06,
-partLTM=0.4,
-glow=true,
-glowOutlineT=0.55,
-}
-end
-function E.lerpColor(a,b,t)
-return Color3.new(
-a.R+(b.R-a.R)*t,
-a.G+(b.G-a.G)*t,
-a.B+(b.B-a.B)*t
-)
-end
-function E.getPartList(model)
-if not model or not model.Parent then
-return nil
-end
-local cached=E.partLists[model]
-local count=_G.HubModelDescendantCount(model)
-if cached and cached.count==count then
-return cached.parts
-end
-local parts={}
-for _,d in ipairs(model:GetDescendants())do
-if d:IsA(_D({228,210,179,168,138,134,134,117},166))and d.Transparency<0.85 then
-parts[#parts+1]=d
-end
-end
-E.partLists[model]={count=count,parts=parts}
-return parts
-end
-function E.clearPartStyle(model)
-if not model then
-return
-end
-local parts=E.partLists[model]and E.partLists[model].parts or E.getPartList(model)
-if parts then
-for i=1,#parts do
-local d=parts[i]
-if d.Parent then
-d.LocalTransparencyModifier=0
-end
-end
-end
-if model:IsA(_D({228,210,179,168,138,134,134,117},166))then
-model.LocalTransparencyModifier=0
-end
-end
-function E.applyPartStyle(model,_0x422vjg)
-if not model or not model.Parent then
-return
-end
-local _0x405yrm=E.getStyleConfig()
-if not _0x405yrm.partLTM then
-E.clearPartStyle(model)
-return
-end
-local now=tick()
-local stamp=E.partStyleStamp[model]
-if stamp and(now-stamp)<E.PART_STYLE_INTERVAL then
-return
-end
-E.partStyleStamp[model]=now
-local parts=E.getPartList(model)
-if not parts then
-return
-end
-local ltm=_0x405yrm.partLTM
-if _0x7jvd.ESP_Pulse~=false and R.ESP_Pulse~=false then
-ltm=ltm+math.sin(now*3.2)*0.06
-end
-for i=1,#parts do
-local d=parts[i]
-if d.Parent then
-d.LocalTransparencyModifier=math.clamp(ltm,0.05,0.75)
-end
-end
-end
-function E.applyGlowHighlight(model,_0x40acrw,_0x40bxzr,_0x405yrm)
-if not _0x405yrm.glow then
-local _0x408vok=model:FindFirstChild(E.HL_GLOW_NAME)
-if _0x408vok then
-_0x408vok:Destroy()
-end
-return nil
-end
-local glow=model:FindFirstChild(E.HL_GLOW_NAME)
-if not glow then
-glow=Instance.new(_D({238,218,167,165,182,142,147,105,122},166))
-glow.Name=E.HL_GLOW_NAME
-glow.Adornee=model
-glow.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
-glow.FillTransparency=1
-glow.Enabled=false
-glow.Parent=model
-end
-glow.OutlineColor=_0x40bxzr
-glow.OutlineTransparency=_0x405yrm.glowOutlineT
-return glow
-end
-function E.applyHighlight(model,_0x422vjg)
-local _0x405yrm=E.getStyleConfig()
-local _0x40acrw=_0x422vjg and E.FILL_NEAR or E.FILL_FAR
-local _0x40bxzr=_0x422vjg and E.OUTLINE_NEAR or E.OUTLINE_FAR
-local hl=model:FindFirstChild(E.HL_NAME)
-if not hl then
-hl=Instance.new(_D({238,218,167,165,182,142,147,105,122},166))
-hl.Name=E.HL_NAME
-hl.Adornee=model
-hl.Enabled=false
-hl.Parent=model
-end
-hl.DepthMode=_0x405yrm.depth
-hl.FillTransparency=_0x405yrm.fillT
-hl.OutlineTransparency=_0x405yrm.outlineT
-hl.FillColor=_0x40acrw
-hl.OutlineColor=_0x40bxzr
-E.applyGlowHighlight(model,_0x40acrw,_0x40bxzr,_0x405yrm)
-return hl
-end
-function E.ensureBillboardUi(bbGui,_0x201uoh)
-bbGui.AlwaysOnTop=true
-bbGui.Size=UDim2.fromOffset(220,74)
-bbGui.LightInfluence=0
-bbGui.MaxDistance=600
-local card=bbGui:FindFirstChild(_D({238,198,162,136,169,151,183,96,124,127},166))
-if not card then
-card=Instance.new(_D({224,193,161,160,191},166))
-card.Name=_D({238,198,162,136,169,151,183,96,124,127},166)
-card.Size=UDim2.fromScale(1,1)
-card.BackgroundColor3=Color3.fromRGB(12,14,22)
-card.BackgroundTransparency=0.28
-card.BorderSizePixel=0
-card.Parent=bbGui
-local _0xfjya=Instance.new(_D({243,250,131,162,168,137,145,115},166))
-_0xfjya.CornerRadius=UDim.new(0,8)
-_0xfjya.Parent=card
-local stroke=Instance.new(_D({243,250,147,185,168,136,159,100},166))
-stroke.Name=_D({238,198,162,136,169,151,167,117,124,116,67,80},166)
-stroke.Thickness=1.2
-stroke.Color=Color3.fromRGB(120,180,255)
-stroke.Transparency=0.35
-stroke.Parent=card
-local grad=Instance.new(_D({243,250,135,191,187,131,157,100,96,111},166))
-grad.Name=_D({238,198,162,136,169,151,179,115,111,127,65,80,44,59},166)
-grad.Rotation=90
-grad.Color=ColorSequence.new({
-ColorSequenceKeypoint.new(0,Color3.fromRGB(40,55,95)),
-ColorSequenceKeypoint.new(1,Color3.fromRGB(10,12,20)),
-})
-grad.Transparency=NumberSequence.new({
-NumberSequenceKeypoint.new(0,0.15),
-NumberSequenceKeypoint.new(1,0.45),
-})
-grad.Parent=card
-local pad=Instance.new(_D({243,250,144,172,190,131,157,111,105},166))
-pad.PaddingTop=UDim.new(0,6)
-pad.PaddingBottom=UDim.new(0,6)
-pad.PaddingLeft=UDim.new(0,8)
-pad.PaddingRight=UDim.new(0,8)
-pad.Parent=card
-end
-local _0x40fqmz=card:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,87,73,87,39,35},166))
-if not _0x40fqmz then
-_0x40fqmz=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-_0x40fqmz.Name=_D({238,198,162,157,182,134,141,100,124,87,73,87,39,35},166)
-_0x40fqmz.Size=UDim2.new(1,0,0,22)
-_0x40fqmz.Position=UDim2.fromOffset(0,0)
-_0x40fqmz.BackgroundTransparency=1
-_0x40fqmz.Font=Enum.Font.GothamBold
-_0x40fqmz.TextSize=15
-_0x40fqmz.TextXAlignment=Enum.TextXAlignment.Left
-_0x40fqmz.TextColor3=Color3.fromRGB(245,248,255)
-_0x40fqmz.TextStrokeTransparency=0.55
-_0x40fqmz.TextStrokeColor3=Color3.fromRGB(0,0,0)
-_0x40fqmz.Parent=card
-end
-_0x40fqmz.Text=_0x201uoh.DisplayName~=""and _0x201uoh.DisplayName or _0x201uoh.Name
-local _0x410duu=card:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,95,65,70,54},166))
-if not _0x410duu then
-_0x410duu=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-_0x410duu.Name=_D({238,198,162,157,182,134,141,100,124,95,65,70,54},166)
-_0x410duu.Size=UDim2.new(1,0,0,16)
-_0x410duu.Position=UDim2.fromOffset(0,22)
-_0x410duu.BackgroundTransparency=1
-_0x410duu.Font=Enum.Font.Gotham
-_0x410duu.TextSize=12
-_0x410duu.TextXAlignment=Enum.TextXAlignment.Left
-_0x410duu.TextColor3=Color3.fromRGB(170,195,230)
-_0x410duu.TextStrokeTransparency=0.7
-_0x410duu.Parent=card
-end
-local hpBg=card:FindFirstChild(_D({238,198,162,133,191,134,152,117,102,89,79},166))
-if not hpBg then
-hpBg=Instance.new(_D({224,193,161,160,191},166))
-hpBg.Name=_D({238,198,162,133,191,134,152,117,102,89,79},166)
-hpBg.Size=UDim2.new(1,0,0,5)
-hpBg.Position=UDim2.new(0,0,1,-5)
-hpBg.BackgroundColor3=Color3.fromRGB(30,32,42)
-hpBg.BackgroundTransparency=0.2
-hpBg.BorderSizePixel=0
-hpBg.Visible=_0x7jvd.ESP_ShowHealth~=false
-hpBg.Parent=card
-local _0x412yii=Instance.new(_D({243,250,131,162,168,137,145,115},166))
-_0x412yii.CornerRadius=UDim.new(1,0)
-_0x412yii.Parent=hpBg
-local hpFill=Instance.new(_D({224,193,161,160,191},166))
-hpFill.Name=_D({238,198,162,133,191,134,152,117,102,93,65,89,46},166)
-hpFill.Size=UDim2.fromScale(1,1)
-hpFill.BackgroundColor3=Color3.fromRGB(80,220,120)
-hpFill.BorderSizePixel=0
-hpFill.Parent=hpBg
-local _0x414yhk=Instance.new(_D({243,250,131,162,168,137,145,115},166))
-_0x414yhk.CornerRadius=UDim.new(1,0)
-_0x414yhk.Parent=hpFill
-end
-hpBg.Visible=_0x7jvd.ESP_ShowHealth~=false and R.ESP_ShowHealth~=false
-return card
-end
-function E.updateBillboard(bbGui,_0x201uoh,dist,_0x422vjg,_0x442ljb)
-if not bbGui then
-return
-end
-local card=E.ensureBillboardUi(bbGui,_0x201uoh)
-local _0x410duu=card:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,95,65,70,54},166))
-if _0x410duu then
-_0x410duu.Text=string.format(_D({131,215,224,190,174,146,144,114},166),math.floor(dist))
-_0x410duu.TextColor3=_0x422vjg and Color3.fromRGB(255,130,130)or Color3.fromRGB(170,195,230)
-end
-local _0x40fqmz=card:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,87,73,87,39,35},166))
-if _0x40fqmz then
-_0x40fqmz.TextSize=R.ESP_TextSize or _0x7jvd.ESP_TextSize or 15
-_0x40fqmz.TextColor3=_0x422vjg and Color3.fromRGB(255,210,210)or Color3.fromRGB(245,248,255)
-end
-local stroke=card:FindFirstChild(_D({238,198,162,136,169,151,167,117,124,116,67,80},166))
-if stroke then
-stroke.Color=_0x422vjg and Color3.fromRGB(255,90,90)or Color3.fromRGB(90,180,255)
-end
-local hpBg=card:FindFirstChild(_D({238,198,162,133,191,134,152,117,102,89,79},166))
-if hpBg and hpBg.Visible then
-local hum=_0x442ljb and _0x442ljb:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local fill=hpBg:FindFirstChild(_D({238,198,162,133,191,134,152,117,102,93,65,89,46},166))
-if hum and fill then
-local ratio=math.clamp(hum.Health/math.max(hum.MaxHealth,1),0,1)
-fill.Size=UDim2.fromScale(ratio,1)
-fill.BackgroundColor3=E.lerpColor(
-Color3.fromRGB(255,70,70),
-Color3.fromRGB(70,230,120),
-ratio
-)
-end
-end
-end
-function E.requestSetup(_0x201uoh,charModel)
-if not _0x201uoh or not charModel then
-return
-end
-if not E.isWorldPlayerModel(charModel)then
-charModel=E.getCustomCharacter(_0x201uoh)
-end
-if not charModel or not E.isWorldPlayerModel(charModel)then
-return
-end
-if not R.ESP_Enabled then
-return
-end
-local uid=_0x201uoh.UserId
-if E.setupPending[uid]then
-return
-end
-E.setupPending[uid]=true
-task.spawn(function()
-E.setupPlayerVisual(_0x201uoh,charModel)
-E.setupPending[uid]=nil
-end)
-end
-function E.setupPlayerVisual(_0x201uoh,charModel)
-task.wait(0.3)
-if not R.ESP_Enabled then
-local _0x417ikp=E.getCustomCharacter(_0x201uoh)
-if _0x417ikp then
-E.clearHubVisuals(_0x417ikp)
-end
-return
-end
-local _0x418bws=E.getCustomCharacter(_0x201uoh)
-if not _0x418bws or not _0x418bws.Parent or not E.isWorldPlayerModel(_0x418bws)then
-return
-end
-E.removeLegacy(_0x418bws)
-if E.shouldUsePlayerHighlight()then
-local _0x419mts=E.applyHighlight(_0x418bws,false)
-if _0x419mts then
-_0x419mts.Enabled=true
-end
-else
-local oldHl=_0x418bws:FindFirstChild(E.HL_NAME)
-if oldHl then
-oldHl:Destroy()
-end
-E.clearPartStyle(_0x418bws)
-end
-local oldBb=_0x418bws:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166))
-if oldBb and not R.ESP_Names then
-oldBb:Destroy()
-end
-if not R.ESP_Names then
-return
-end
-local head=_0x418bws:WaitForChild(_D({238,214,161,169},166),5)
-if not head then
-return
-end
-local bbGui=_0x418bws:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166))or Instance.new(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))
-bbGui.Name=_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166)
-bbGui.Adornee=head
-bbGui.Enabled=R.ESP_Enabled==true
-bbGui.Parent=_0x418bws
-E.ensureBillboardUi(bbGui,_0x201uoh)
-end
-function E.applyPlayer(_0x201uoh)
-if _0x201uoh==LocalPlayer then
-return
-end
-if not R.ESP_Enabled then
-return
-end
-local _0x402jbc=E.getCustomCharacter(_0x201uoh)
-if _0x402jbc then
-E.requestSetup(_0x201uoh,_0x402jbc)
-end
-task.spawn(function()
-for _=1,12 do
-if not R.ESP_Enabled then
-break
-end
-_0x402jbc=E.getCustomCharacter(_0x201uoh)
-if _0x402jbc then
-E.requestSetup(_0x201uoh,_0x402jbc)
-if _0x402jbc:FindFirstChild(E.HL_NAME)or not R.ESP_PureSkins then
-break
-end
-end
-task.wait(0.75)
-end
-end)
-end
-function E.onRenderStep()
-if not R.ESP_Enabled then
-return
-end
-local now=tick()
-if now-E._lastTick<E.UPDATE_INTERVAL then
-return
-end
-E._lastTick=now
-local _0xb8vpx=E.getCustomCharacter(LocalPlayer)
-local _0xb9kro=_0xb8vpx and _0xb8vpx:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local _0x41drjb=E.MAX_DIST*E.MAX_DIST
-local _0x41exea=E.NEAR_DIST*E.NEAR_DIST
-local _0x41flyu=90*90
-E.forEachWorldPlayerModel(function(_0x442ljb,_0x201uoh)
-if not _0x201uoh then
-return
-end
-if not _0x442ljb or not _0x442ljb.Parent or not E.isWorldPlayerModel(_0x442ljb)then
-return
-end
-local hrp=_0x442ljb:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not hrp or not _0xb9kro then
-return
-end
-local delta=hrp.Position-_0xb9kro.Position
-local _0x1e5wts=delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z
-if _0x1e5wts>_0x41drjb then
-if R.ESP_PureSkins then
-E.clearPartStyle(_0x442ljb)
-end
-local hlFar=_0x442ljb:FindFirstChild(E.HL_NAME)
-if hlFar then
-hlFar.Enabled=false
-end
-local bbFar=_0x442ljb:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166))
-if bbFar then
-bbFar.Enabled=false
-end
-return
-end
-if not _0x442ljb:FindFirstChild(E.HL_NAME)and R.ESP_PureSkins then
-E.requestSetup(_0x201uoh,_0x442ljb)
-end
-local hl=_0x442ljb:FindFirstChild(E.HL_NAME)
-local bbGui=_0x442ljb:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166))
-local label=bbGui and bbGui:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,87,73,87,39,35},166))
-local _0x422vjg=_0x1e5wts<=_0x41exea
-local dist=math.sqrt(_0x1e5wts)
-local _0x405yrm=E.getStyleConfig()
-local pulse=1
-if _0x7jvd.ESP_Pulse~=false and R.ESP_Pulse~=false then
-pulse=0.55+0.45*math.sin(now*4.2)
-end
-if R.ESP_PureSkins then
-if _0x1e5wts<=_0x41flyu then
-E.applyPartStyle(_0x442ljb,_0x422vjg)
-end
-if hl then
-hl.FillColor=_0x422vjg and E.FILL_NEAR or E.FILL_FAR
-hl.OutlineColor=_0x422vjg and E.OUTLINE_NEAR or E.OUTLINE_FAR
-hl.OutlineTransparency=_0x405yrm.outlineT*(0.65+0.35*pulse)
-hl.Enabled=true
-end
-local glow=_0x442ljb:FindFirstChild(E.HL_GLOW_NAME)
-if glow then
-glow.OutlineColor=_0x422vjg and E.OUTLINE_NEAR or E.OUTLINE_FAR
-glow.OutlineTransparency=_0x405yrm.glowOutlineT*(0.7+0.3*pulse)
-glow.Enabled=_0x405yrm.glow==true
-end
-else
-E.clearPartStyle(_0x442ljb)
-if hl then
-hl:Destroy()
-end
-local _0x424mma=_0x442ljb:FindFirstChild(E.HL_GLOW_NAME)
-if _0x424mma then
-_0x424mma:Destroy()
-end
-end
-if not R.ESP_Names then
-if bbGui then
-bbGui:Destroy()
-end
-elseif bbGui and hrp and _0xb9kro then
-bbGui.Enabled=true
-bbGui.StudsOffset=Vector3.new(0,R.ESP_TextOffset,0)
-E.updateBillboard(bbGui,_0x201uoh,dist,_0x422vjg,_0x442ljb)
-end
-end)
-end
-end
-do
-local E=_G.HubESP
-local _0x425xgd=false
-local function _0x426quk()
-E.stripAllPlayers()
-end
-local function _0x427twv()
-_0x426quk()
-if not(R.ESP_God_Enabled==true)and _G.HubGodESP and _G.HubGodESP.stop then
-pcall(function()
-_G.HubGodESP.stop()
-end)
-end
-end
-_G._0x426quk=_0x426quk
-_G._0x427twv=_0x427twv
-E.ensurePlayersFolderWatch()
-if not R.ESP_Enabled then
-_0x426quk()
-elseif not R.ESP_Names then
-E.forEachWorldPlayerModel(function(ch)
-local bb=ch:FindFirstChild(_D({238,198,162,157,182,134,141,100,124,89,65,89,46,45,51,8,4,231},166))
-if bb then
-bb:Destroy()
-end
-end)
-end
-if R.ESP_Enabled then
-E.forEachWorldPlayerModel(function(_,_0x201uoh)
-if _0x201uoh then
-E.applyPlayer(_0x201uoh)
-end
-end)
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh~=LocalPlayer then
-E.applyPlayer(_0x201uoh)
-end
-end
-end
-Players.PlayerAdded:Connect(function(_0x201uoh)
-if R.ESP_Enabled and _0x201uoh~=LocalPlayer then
-E.applyPlayer(_0x201uoh)
-end
-end)
-RunService.RenderStepped:Connect(function()
-if not R.ESP_Enabled then
-if _0x425xgd then
-_0x426quk()
-_0x425xgd=false
-end
-return
-end
-_0x425xgd=true
-E.onRenderStep()
-end)
-end
-do
-local A=_G.HubAtmosphere or{}
-_G.HubAtmosphere=A
-function A.apply()end
-function A.stop()end
-function A.refreshParticles()end
-end
-do
-local G=_G.HubGodESP or{}
-_G.HubGodESP=G
-G.COLOR_FULL=Color3.fromRGB(90,255,120)
-G.COLOR_FRIEND=G.COLOR_FULL
-G.HEAVY_INTERVAL=1.1
-G.LIGHT_INTERVAL=0.22
-G.GOD_RESCAN_INTERVAL=2.5
-G.LABEL_TEXT=_D({225,220,164,237,233,200,199},166)
-G.LABEL_FRIEND=_D({118,39,17,77,11,100,36,178},166)
-G.STARTUP_GOD_SCAN_DIST=3000
-G.godSetCache=setmetatable({},{__mode="k"})
-G.characterCache={}
-G.MATCH={
-halo={_D({193,220,164,237,178,134,152,110},166),_D({206,210,172,162},166),_D({193,220,164,237,185,149,155,118,96},166),_D({197,193,175,186,180},166)},
-chest={_D({193,220,164,237,185,143,145,114,122,107,68,84,54,42},166),_D({197,219,165,190,174,151,152,96,122,126},166),_D({193,220,164,237,187,149,153,110,124},166),_D({193,220,164,237,187,149,153,110,123,105},166),_D({193,220,164,237,170,139,149,117,107},166)},
-legs={_D({193,220,164,237,182,130,147,114},166),_D({193,220,164,237,182,130,147,102,103,117,79,70},166),_D({193,220,164,237,189,149,145,96,120,126,91},166),_D({193,220,164,237,184,136,155,117,125},166),_D({193,193,165,172,172,130,135},166)},
-}
-G.map={}
-G.loopConn=nil
-G.addConn=nil
-G.remConn=nil
-G.playersChildConn=nil
-G.workspaceChildConn=nil
-G.lastHeavyTick=0
-G.lastLightTick=0
-G._0x1bdasi=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-local _0x3d6dzc=string.lower
-local ipairs=ipairs
-local tick=tick
-local _0x428bea=task.spawn
-local function _0x429uzf(s)
-return _0x3d6dzc(tostring(s or""))
-end
-function G.nameMatch(name,list)
-local n=_0x429uzf(name)
-for i=1,#list do
-if n:find(list[i],1,true)then
-return true
-end
-end
-return false
-end
-function G.scanGodBits(bits,inst)
-local nm=inst.Name
-if not bits.halo and G.nameMatch(nm,G.MATCH.halo)then
-bits.halo=true
-elseif not bits.chest and G.nameMatch(nm,G.MATCH.chest)then
-bits.chest=true
-elseif not bits.legs and G.nameMatch(nm,G.MATCH.legs)then
-bits.legs=true
-end
-return bits.halo and bits.chest and bits.legs
-end
-function G.hasFullGodSet(model)
-if not model then
-return false
-end
-local cached=G.godSetCache[model]
-if cached~=nil then
-return cached
-end
-local bits={halo=false,chest=false,legs=false}
-local _0x215ssp=model:GetChildren()
-for _,ch in ipairs(_0x215ssp)do
-if G.scanGodBits(bits,ch)then
-G.godSetCache[model]=true
-return true
-end
-end
-if bits.halo and bits.chest and bits.legs then
-G.godSetCache[model]=true
-return true
-end
-local _0x42bizf=false
-for _,ch in ipairs(_0x215ssp)do
-if _0x429uzf(ch.Name):find(_D({193,220,164},166),1,true)then
-_0x42bizf=true
-break
-end
-end
-if not _0x42bizf then
-return false
-end
-for _,d in ipairs(model:GetDescendants())do
-if G.scanGodBits(bits,d)then
-G.godSetCache[model]=true
-return true
-end
-end
-G.godSetCache[model]=false
-return false
-end
-function G.distSqToRoot(root,_0xb9kro)
-if not root or not _0xb9kro then
-return 0
-end
-local delta=root.Position-_0xb9kro.Position
-return delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z
-end
-function G.invalidateGodScan(rec)
-rec.godScanAt=0
-rec.godScanModel=nil
-if rec.model then
-G.godSetCache[rec.model]=nil
-end
-end
-function G.getGodFullCached(rec,model,now,force)
-if not force and rec.godScanModel==model and rec.godScanAt and(now-rec.godScanAt)<G.GOD_RESCAN_INTERVAL then
-return rec.full==true
-end
-rec.godScanModel=model
-rec.godScanAt=now
-rec.full=G.hasFullGodSet(model)
-return rec.full
-end
-function G.isFriendPlayerCached(_0x201uoh)
-if not _0x201uoh or _0x201uoh==LocalPlayer then
-return false
-end
-local ok,_0xc3yrq=pcall(_0x1bowv,_0x201uoh)
-return ok and _0xc3yrq==true
-end
-function G.getCharModel(_0x201uoh)
-local cached=G.characterCache[_0x201uoh]
-if cached and cached.Parent then
-local _0x1fannn=_G.HubESP
-if _0x1fannn and _0x1fannn.isWorldPlayerModel and _0x1fannn.isWorldPlayerModel(cached)then
-return cached
-end
-G.characterCache[_0x201uoh]=nil
-end
-local _0x1fannn=_G.HubESP
-if _0x1fannn and _0x1fannn.getCustomCharacter then
-local c=_0x1fannn.getCustomCharacter(_0x201uoh)
-if c then
-G.characterCache[_0x201uoh]=c
-return c
-end
-end
-return nil
-end
-function G.applyGodVisualState(rec,inDist,_0x430exa,showHl,labelText)
-labelText=labelText or rec.labelText or G.LABEL_TEXT
-rec.labelText=labelText
-if rec.tl then
-rec.tl.Text=labelText
-rec.tl.TextColor3=G.COLOR_FULL
-end
-if rec.bb then
-rec.bb.Enabled=_0x430exa and inDist
-end
-if rec.hl then
-rec.hl.Enabled=showHl and inDist
-end
-end
-function G.destroyVisuals(rec)
-if rec.bb then
-pcall(function()
-rec.bb:Destroy()
-end)
-rec.bb=nil
-rec.tl=nil
-end
-if rec.hl then
-pcall(function()
-rec.hl:Destroy()
-end)
-rec.hl=nil
-end
-end
-function G.detachPlayer(_0x201uoh)
-local rec=G.map[_0x201uoh]
-if not rec then
-return
-end
-if rec.charConn then
-rec.charConn:Disconnect()
-rec.charConn=nil
-end
-if rec.gearConn then
-rec.gearConn:Disconnect()
-rec.gearConn=nil
-end
-G.destroyVisuals(rec)
-G.map[_0x201uoh]=nil
-G.characterCache[_0x201uoh]=nil
-end
-function G.hideGodVisuals(rec)
-if rec.bb then
-rec.bb.Enabled=false
-end
-if rec.hl then
-rec.hl.Enabled=false
-end
-end
-function G.onPlayerModelChanged(_0x201uoh)
-local rec=G.map[_0x201uoh]
-if not rec then
-return
-end
-G.characterCache[_0x201uoh]=nil
-G.destroyVisuals(rec)
-rec.model,rec.root=nil,nil
-rec.eligible=nil
-rec.full=false
-G.invalidateGodScan(rec)
-local model=G.getCharModel(_0x201uoh)
-if model then
-rec.model=model
-rec.root=model:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or model.PrimaryPart
-G.attachModelWatch(rec,model)
-end
-end
-function G.attachModelWatch(rec,model)
-if rec.gearConn then
-rec.gearConn:Disconnect()
-rec.gearConn=nil
-end
-if not model or not model.Parent then
-return
-end
-local _0x42drhm=false
-rec.gearConn=model.DescendantAdded:Connect(function(inst)
-if _0x42drhm then
-return
-end
-local n=_0x429uzf(inst.Name)
-if n:find(_D({193,220,164},166),1,true)
-or G.nameMatch(inst.Name,G.MATCH.halo)
-or G.nameMatch(inst.Name,G.MATCH.chest)
-or G.nameMatch(inst.Name,G.MATCH.legs)
-then
-_0x42drhm=true
-G.invalidateGodScan(rec)
-rec.eligible=nil
-task.delay(0.3,function()
-_0x42drhm=false
-end)
-end
-end)
-end
-function G.ensurePlayersFolderWatch()
-if G.playersChildConn then
-return
-end
-local pf=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if not pf then
-if not G.workspaceChildConn then
-G.workspaceChildConn=workspace.ChildAdded:Connect(function(child)
-if child.Name==_D({246,223,161,180,191,149,135},166)then
-G._0x1bdasi=child
-if G.playersChildConn then
-G.playersChildConn:Disconnect()
-G.playersChildConn=nil
-end
-G.ensurePlayersFolderWatch()
-end
-end)
-end
-return
-end
-G._0x1bdasi=pf
-G.playersChildConn=pf.ChildAdded:Connect(function(model)
-if not model:IsA(_D({235,220,164,168,182},166))then
-return
-end
-local _0x201uoh=Players:FindFirstChild(model.Name)
-if _0x201uoh and _0x201uoh~=LocalPlayer then
-G.characterCache[_0x201uoh]=nil
-G.onPlayerModelChanged(_0x201uoh)
-task.defer(G.tickHeavy)
-end
-end)
-end
-function G.createVisuals(rec)
-if rec.bb and rec.hl then
-return
-end
-local model,root=rec.model,rec.root
-if not model or not root or not root.Parent then
-return
-end
-if not rec.bb then
-local bb=Instance.new(_D({228,218,172,161,184,136,149,115,106,92,93,92},166))
-bb.Name=_D({238,198,162,138,181,131,167,100,122,89,65,89,46,45,51,8,4,231},166)
-bb.AlwaysOnTop=true
-bb.Size=UDim2.fromOffset(120,22)
-bb.StudsOffset=Vector3.new(0,3.8,0)
-bb.Adornee=root
-bb.Enabled=false
-local tl=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-tl.Name=_D({238,198,162,138,181,131,167,100,122,87,73,87,39,35},166)
-tl.BackgroundTransparency=1
-tl.Size=UDim2.fromScale(1,1)
-tl.Font=Enum.Font.GothamBold
-tl.TextScaled=true
-tl.TextStrokeTransparency=0.2
-tl.Text=rec.labelText or G.LABEL_TEXT
-tl.TextColor3=G.COLOR_FULL
-tl.Parent=bb
-rec.bb,rec.tl=bb,tl
-bb.Parent=root
-end
-if not rec.hl then
-local hl=Instance.new(_D({238,218,167,165,182,142,147,105,122},166))
-hl.Name=_D({238,198,162,138,181,131,167,100,122,83,65,82,42,35,53,14,30,247},166)
-hl.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
-hl.FillTransparency=0.85
-hl.OutlineTransparency=0
-hl.FillColor=G.COLOR_FULL
-hl.OutlineColor=G.COLOR_FULL
-hl.Adornee=model
-hl.Enabled=false
-rec.hl=hl
-hl.Parent=model
-end
-end
-function G.tickHeavy()
-pcall(_0x14qbu,false)
-local _0xb8vpx=G.getCharModel(LocalPlayer)
-local _0xb9kro=_0xb8vpx and _0xb8vpx:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not _0xb9kro then
-return
-end
-local now=tick()
-local _0x42elpw=R.ESP_God_MaxDist or 1200
-local _0x41drjb=_0x42elpw*_0x42elpw
-local _0x42fuub=_0x41drjb*1.08
-local _0x430exa=R.ESP_God_Label~=false
-local showHl=R.ESP_God_Highlight~=false
-for _0x201uoh,rec in pairs(G.map)do
-if _0x201uoh==LocalPlayer or not _0x201uoh.Parent then
-continue
-end
-local model=G.getCharModel(_0x201uoh)
-if not model or not model.Parent then
-rec.model,rec.root=nil,nil
-rec.eligible=nil
-rec.full=false
-G.hideGodVisuals(rec)
-continue
-end
-rec.model=model
-rec.root=model:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or model.PrimaryPart
-if not rec.root then
-rec.eligible=nil
-rec.full=false
-G.hideGodVisuals(rec)
-continue
-end
-if rec.godScanModel~=model then
-G.invalidateGodScan(rec)
-G.attachModelWatch(rec,model)
-end
-local full=G.getGodFullCached(rec,model,now,rec.eligible==nil)
-local _0xc3yrq=G.isFriendPlayerCached(_0x201uoh)
-rec.eligible=full or _0xc3yrq
-if not rec.eligible then
-rec.labelText=nil
-G.destroyVisuals(rec)
-continue
-end
-rec.labelText=full and G.LABEL_TEXT or G.LABEL_FRIEND
-local _0x1e5wts=G.distSqToRoot(rec.root,_0xb9kro)
-local inDist=_0x1e5wts<=_0x41drjb
-rec.inDist=inDist
-if _0x1e5wts>_0x42fuub then
-G.hideGodVisuals(rec)
-continue
-end
-G.createVisuals(rec)
-G.applyGodVisualState(rec,inDist,_0x430exa,showHl,rec.labelText)
-end
-end
-function G.tickLight()
-local _0xb8vpx=G.getCharModel(LocalPlayer)
-local _0xb9kro=_0xb8vpx and _0xb8vpx:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not _0xb9kro then
-return
-end
-local _0x42elpw=R.ESP_God_MaxDist or 1200
-local _0x41drjb=_0x42elpw*_0x42elpw
-local _0x430exa=R.ESP_God_Label~=false
-local showHl=R.ESP_God_Highlight~=false
-for _0x201uoh,rec in pairs(G.map)do
-if _0x201uoh==LocalPlayer or not rec.root or not rec.root.Parent then
-continue
-end
-local inDist=G.distSqToRoot(rec.root,_0xb9kro)<=_0x41drjb
-rec.inDist=inDist
-if not rec.eligible then
-if not inDist then
-continue
-end
-local model=rec.model or G.getCharModel(_0x201uoh)
-if not model or not model.Parent then
-continue
-end
-local now=tick()
-local full=G.getGodFullCached(rec,model,now,true)
-local _0xc3yrq=G.isFriendPlayerCached(_0x201uoh)
-rec.eligible=full or _0xc3yrq
-if not rec.eligible then
-continue
-end
-rec.labelText=full and G.LABEL_TEXT or G.LABEL_FRIEND
-G.createVisuals(rec)
-end
-if rec.eligible and(rec.bb or rec.hl)then
-G.applyGodVisualState(rec,inDist,_0x430exa,showHl,rec.labelText)
-else
-G.applyGodVisualState(rec,false,false,false)
-end
-end
-end
-function G.bindPlayer(_0x201uoh)
-if not _0x201uoh or _0x201uoh==LocalPlayer then
-return
-end
-local rec=G.map[_0x201uoh]
-if not rec then
-rec={full=false}
-G.map[_0x201uoh]=rec
-end
-if rec.bound then
-return
-end
-rec.bound=true
-G.onPlayerModelChanged(_0x201uoh)
-end
-function G.tick()
-if not R.ESP_God_Enabled then
-return
-end
-local now=tick()
-if now-G.lastLightTick>=G.LIGHT_INTERVAL then
-G.lastLightTick=now
-_0x428bea(G.tickLight)
-end
-if now-G.lastHeavyTick>=G.HEAVY_INTERVAL then
-G.lastHeavyTick=now
-_0x428bea(G.tickHeavy)
-end
-end
-function G.start()
-if G.loopConn then
-return
-end
-G.lastHeavyTick=0
-G.lastLightTick=0
-G._0x1bdasi=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))or G._0x1bdasi
-G.ensurePlayersFolderWatch()
-for _,p in ipairs(Players:GetPlayers())do
-G.bindPlayer(p)
-end
-G.addConn=Players.PlayerAdded:Connect(function(p)
-if p~=LocalPlayer then
-G.bindPlayer(p)
-pcall(_0x14qbu,true)
-task.defer(G.tickHeavy)
-end
-end)
-G.remConn=Players.PlayerRemoving:Connect(G.detachPlayer)
-G.loopConn=RunService.Heartbeat:Connect(G.tick)
-task.defer(G.tickHeavy)
-end
-function G.stop()
-if G.loopConn then
-G.loopConn:Disconnect()
-G.loopConn=nil
-end
-if G.addConn then
-G.addConn:Disconnect()
-G.addConn=nil
-end
-if G.remConn then
-G.remConn:Disconnect()
-G.remConn=nil
-end
-if G.playersChildConn then
-G.playersChildConn:Disconnect()
-G.playersChildConn=nil
-end
-if G.workspaceChildConn then
-G.workspaceChildConn:Disconnect()
-G.workspaceChildConn=nil
-end
-for _0x201uoh,_ in pairs(G.map)do
-G.detachPlayer(_0x201uoh)
-end
-end
-function G.runStartupGod33Scan()
-local _0x42elpw=tonumber(G.STARTUP_GOD_SCAN_DIST)or 3000
-local _0x41drjb=_0x42elpw*_0x42elpw
-task.spawn(function()
-local _0xb9kro
-for _=1,48 do
-local _0xb8vpx=G.getCharModel(LocalPlayer)
-_0xb9kro=_0xb8vpx and _0xb8vpx:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if _0xb9kro and _0xb9kro.Parent then
-break
-end
-task.wait(0.25)
-end
-local _0x434zet=0
-local _0x435dvp=0
-local _0x436vue={}
-local _0x437ovb={}
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh==LocalPlayer then
-continue
-end
-local model=G.getCharModel(_0x201uoh)
-if not model or not model.Parent then
-continue
-end
-local hum=model:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local root=model:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or model.PrimaryPart
-if not hum or hum.Health<=0 or not root then
-continue
-end
-if not G.hasFullGodSet(model)then
-continue
-end
-_0x434zet+=1
-_0x436vue[#_0x436vue+1]=_0x201uoh.DisplayName~=""and _0x201uoh.DisplayName or _0x201uoh.Name
-if _0xb9kro and G.distSqToRoot(root,_0xb9kro)<=_0x41drjb then
-_0x435dvp+=1
-_0x437ovb[#_0x437ovb+1]=_0x201uoh.DisplayName~=""and _0x201uoh.DisplayName or _0x201uoh.Name
-end
-end
-local lines={}
-lines[#lines+1]=string.format(_D({118,46,16,125,250,54,117,209,187,202,168,229,240,159,233,184,246,83,37,189,123,54,228,150,177,143,216,54,61,44,22,25,99,55},166),_0x434zet)
-if _0xb9kro then
-lines[#lines+1]=string.format(_D({118,33,224,28,90,55,68,209,186,203,144,228,193,158,221,185,195,163,181,249,138,196,176,164,186,152,194,37,55,123},166),_0x42elpw,_0x435dvp)
-else
-lines[#lines+1]=string.format(_D({118,33,224,28,90,55,68,209,186,203,144,228,193,158,221,185,195,163,181,249,138,196,176,164,186,152,194,37,240,159,184,25,110,131,221,189,207,86,22,129,126,4,24,96,51,111,45,136,198,157,224,128,154,231,180,199,174,59,177},166),_0x42elpw)
-end
-lines[#lines+1]=string.format(_D({118,43,16,126,11,103,36,191,222,161,248,139,146,253,124,185,203,83,32,189,123,54,20,100,15,107,40,183,194,170,253,185,150,230,90,77,95,227},166),math.max(0,#Players:GetPlayers()-1))
-local _0x439jwu=_0x435dvp>0 and _0x437ovb or _0x436vue
-if#_0x439jwu>0 and#_0x439jwu<=10 then
-lines[#lines+1]=table.concat(_0x439jwu,_D({138,147},166))
-elseif#_0x439jwu>10 then
-local short={}
-for i=1,10 do
-short[i]=_0x439jwu[i]
-end
-lines[#lines+1]=table.concat(short,_D({138,147},166)).._D({134,81,64,107},166)
-end
-pcall(function()
-_0x5ufy:Notify({
-Title=_D({225,220,164,237,233,200,199,33,236,155,188,21,147,206,140,211,166,51,64,32,138,103,123,0,94,59,64,37,195,158,253,187,150,227,177,237,171,5,68,20},166),
-Content=table.concat(lines,_D({172},166)),
-Duration=9,
-})
-end)
-end)
-end
-R.ESP_God_OnlyFull=false
-_0x7jvd.ESP_God_OnlyFull=false
-task.defer(function()
-if R.ESP_God_Enabled then
-G.start()
-else
-G.stop()
-end
-end)
-end
-do
-_G.HubP3D=_G.HubP3D or{}
-function _G.HubP3D.applyWindowLayout()end
-function _G.HubP3D.rebuild()end
-function _G.UpdateP3DState(state)
-if _G.HubR then _G.HubR.P3D_Active=false end
-end
-end
-do
-local T=_G.HubTHUD or{}
-_G.HubTHUD=T
-T.lp=game:GetService(_D({246,223,161,180,191,149,135},166)).LocalPlayer
-local _0x43bdmr=game:GetService(_D({229,220,178,168,157,146,157},166)):FindFirstChild(_D({244,220,162,161,181,159,179,116,103},166))or T.lp:WaitForChild(_D({246,223,161,180,191,149,179,116,103},166))
-T.screenGui=Instance.new(_D({245,208,178,168,191,137,179,116,103},166))
-T.screenGui.Name=_D({242,210,178,170,191,147,188,84,74,68,100,92,52,42,12,6,5,230,207,218,223,222},166)
-T.screenGui.ResetOnSpawn=false
-T.screenGui.IgnoreGuiInset=true
-T.screenGui.Parent=_0x43bdmr
-T.frame=Instance.new(_D({224,193,161,160,191},166))
-T.frame.Name=_D({238,230,132,139,168,134,153,100},166)
-T.frame.Size=UDim2.new(0,360,0,140)
-T.frame.Position=UDim2.new(0.4,0,0.7,0)
-T.frame.BackgroundColor3=Color3.fromRGB(15,15,15)
-T.frame.BackgroundTransparency=0.15
-T.frame.BorderSizePixel=0
-T.frame.Active=true
-T.frame.Visible=false
-T.frame.Parent=T.screenGui
-pcall(function()
-T.frame.Draggable=true
-end)
-Instance.new(_D({243,250,131,162,168,137,145,115},166),T.frame).CornerRadius=UDim.new(0,8)
-T.viewport=Instance.new(_D({240,218,165,186,170,136,134,117,72,105,73,88,39},166))
-T.viewport.Name=_D({242,210,178,170,191,147,162,104,107,108,88,90,48,59},166)
-T.viewport.Size=UDim2.new(0,100,0,120)
-T.viewport.Position=UDim2.new(0,10,0,10)
-T.viewport.BackgroundColor3=Color3.fromRGB(25,25,25)
-T.viewport.BackgroundTransparency=0.4
-T.viewport.BorderSizePixel=0
-T.viewport.Ambient=Color3.fromRGB(220,220,220)
-T.viewport.LightColor=Color3.fromRGB(255,255,255)
-T.viewport.Parent=T.frame
-Instance.new(_D({243,250,131,162,168,137,145,115},166),T.viewport).CornerRadius=UDim.new(0,6)
-T.vpCamera=Instance.new(_D({229,210,173,168,168,134},166))
-T.viewport.CurrentCamera=T.vpCamera
-T.vpCamera.Parent=T.viewport
-T._0x40fqmz=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-T._0x40fqmz.Size=UDim2.new(0,230,0,25)
-T._0x40fqmz.Position=UDim2.new(0,120,0,15)
-T._0x40fqmz.BackgroundTransparency=1
-T._0x40fqmz.Text=_D({242,210,178,170,191,147},166)
-T._0x40fqmz.TextColor3=Color3.fromRGB(255,255,255)
-T._0x40fqmz.TextSize=18
-T._0x40fqmz.Font=Enum.Font.GothamBold
-T._0x40fqmz.TextXAlignment=Enum.TextXAlignment.Left
-T._0x40fqmz.Parent=T.frame
-T.healthLabel=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-T.healthLabel.Size=UDim2.new(0,230,0,28)
-T.healthLabel.Position=UDim2.new(0,120,0,38)
-T.healthLabel.BackgroundTransparency=1
-T.healthLabel.Text=_D({151,131,240,227,234,194},166)
-T.healthLabel.TextColor3=Color3.fromRGB(255,255,255)
-T.healthLabel.TextSize=22
-T.healthLabel.Font=Enum.Font.GothamBold
-T.healthLabel.TextXAlignment=Enum.TextXAlignment.Left
-T.healthLabel.TextStrokeTransparency=0.5
-T.healthLabel.Parent=T.frame
-T.distanceLabel=Instance.new(_D({242,214,184,185,150,134,150,100,98},166))
-T.distanceLabel.Size=UDim2.new(0,230,0,20)
-T.distanceLabel.Position=UDim2.new(0,120,0,60)
-T.distanceLabel.BackgroundTransparency=1
-T.distanceLabel.Text=_D({226,218,179,185,187,137,151,100,52,59,24,21,47},166)
-T.distanceLabel.TextColor3=Color3.fromRGB(200,200,200)
-T.distanceLabel.TextSize=14
-T.distanceLabel.Font=Enum.Font.Gotham
-T.distanceLabel.TextXAlignment=Enum.TextXAlignment.Left
-T.distanceLabel.Parent=T.frame
-T.healthBarBg=Instance.new(_D({224,193,161,160,191},166))
-T.healthBarBg.Size=UDim2.new(0,220,0,12)
-T.healthBarBg.Position=UDim2.new(0,120,0,95)
-T.healthBarBg.BackgroundColor3=Color3.fromRGB(14,14,18)
-T.healthBarBg.BorderSizePixel=0
-T.healthBarBg.ClipsDescendants=true
-T.healthBarBg.Parent=T.frame
-Instance.new(_D({243,250,131,162,168,137,145,115},166),T.healthBarBg).CornerRadius=UDim.new(0,4)
-T.healthFill=Instance.new(_D({224,193,161,160,191},166))
-T.healthFill.Size=UDim2.new(1,0,1,0)
-T.healthFill.Position=UDim2.new(0,0,0,0)
-T.healthFill.AnchorPoint=Vector2.new(0,0)
-T.healthFill.BackgroundColor3=Color3.fromRGB(130,255,75)
-T.healthFill.BorderSizePixel=0
-T.healthFill.ZIndex=2
-T.healthFill.Parent=T.healthBarBg
-Instance.new(_D({243,250,131,162,168,137,145,115},166),T.healthFill).CornerRadius=UDim.new(0,4)
-T.cloneModel=nil
-T.currentTarget=nil
-T.lastItemCount=0
-T.syncPairs={}
-T.TARGET_SCAN_INTERVAL=0.55
-T.UI_UPDATE_INTERVAL=0.1
-T.POSE_SYNC_INTERVAL=1/18
-T.lastTargetScan=0
-T.lastUiUpdate=0
-T.lastPoseSync=0
-T.modelDirty=false
-T.watchConns={}
-T._0x1bdasi=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-T.cachedLocalHRP=nil
-T.lastHpShown=-1
-T.lastHpPct=-1
-T.lastDistShown=-1
-T.hpTween=nil
-T.tweenService=game:GetService(_D({242,196,165,168,180,180,145,115,120,114,75,80},166))
-end
-do
-local T=_G.HubTHUD
-function T.getLocalCharacter()
-local wp=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-if wp then
-local _0x402jbc=wp:FindFirstChild(T.lp.Name)
-if _0x402jbc and _0x402jbc:IsA(_D({235,220,164,168,182},166))then
-return _0x402jbc
-end
-end
-return T.lp.Character
-end
-function T.unwatchTarget()
-for _,c in ipairs(T.watchConns)do
-pcall(function()
-c:Disconnect()
-end)
-end
-T.watchConns={}
-T.modelDirty=false
-end
-function T.watchTarget(model)
-T.unwatchTarget()
-if not model then
-return
-end
-local function _0x43cein()
-T.modelDirty=true
-end
-T.watchConns[#T.watchConns+1]=model.DescendantAdded:Connect(_0x43cein)
-T.watchConns[#T.watchConns+1]=model.DescendantRemoving:Connect(_0x43cein)
-end
-function T.getWorldModel(_0x201uoh)
-if not T._0x1bdasi or not T._0x1bdasi.Parent then
-T._0x1bdasi=workspace:FindFirstChild(_D({246,223,161,180,191,149,135},166))
-end
-local pf=T._0x1bdasi
-if pf and _0x201uoh then
-local m=pf:FindFirstChild(_0x201uoh.Name)
-if m and m:IsA(_D({235,220,164,168,182},166))then
-return m
-end
-end
-return _0x201uoh and _0x201uoh.Character
-end
-function T.isRobloxFriendName(playerName)
-local plr=Players:FindFirstChild(playerName)
-if not plr then
-return false
-end
-local ok,_0xc3yrq=pcall(_0x1bowv,plr)
-return ok and _0xc3yrq==true
-end
-function T.playerIsAttackingEnemy(attackerModel,enemyHRP,_0x448dxe)
-local _0x43dqif=attackerModel:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))or attackerModel.PrimaryPart
-if not _0x43dqif or not enemyHRP then
-return false
-end
-local _0x43ekxw=enemyHRP.Position-_0x43dqif.Position
-local dist=_0x43ekxw.Magnitude
-if dist>_0x448dxe then
-return false
-end
-local look=_0x43dqif.CFrame.LookVector
-local dir=dist>0.05 and _0x43ekxw.Unit or look
-return look:Dot(dir)>0.2
-end
-function T.countTeammatesAttacking(enemyHRP,_0x448dxe)
-local n=0
-for _,mate in ipairs(Players:GetPlayers())do
-if mate~=T.lp then
-local ok,_0xc3yrq=pcall(_0x1bowv,mate)
-if ok and _0xc3yrq then
-local _0x43fsvs=T.getWorldModel(mate)
-if _0x43fsvs and T.playerIsAttackingEnemy(_0x43fsvs,enemyHRP,_0x448dxe)then
-n+=1
-end
-end
-end
-end
-return n
-end
-function T.getPlayerCharModel(_0x201uoh)
-local _0x1fannn=_G.HubESP
-if _0x1fannn and _0x1fannn.getCustomCharacter then
-return _0x1fannn.getCustomCharacter(_0x201uoh)
-end
-return _0x201uoh.Character
-end
-function T.pickBestEnemyInRange(_0xbacge,_0x447uzv,_0x448dxe,attackerModel,scoreFn)
-local _0x440lfh,_0x168dep,_0x441kzy=nil,0,_0x447uzv
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh==T.lp then
-continue
-end
-if T.isRobloxFriendName(_0x201uoh.Name)then
-continue
-end
-local _0x442ljb=T.getPlayerCharModel(_0x201uoh)
-if not _0x442ljb or not _0x442ljb.Parent then
-continue
-end
-local hrp=_0x442ljb:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local _0x443qwb=_0x442ljb:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hrp and _0x443qwb and _0x443qwb.Health>0 then
-local delta=hrp.Position-_0xbacge
-local _0x1e5wts=delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z
-if _0x1e5wts<=_0x447uzv then
-local score
-if attackerModel then
-if not T.playerIsAttackingEnemy(attackerModel,hrp,_0x448dxe)then
-continue
-end
-score=scoreFn and scoreFn(hrp)or 1
-else
-score=scoreFn and scoreFn(hrp)or 0
-end
-if score>0 and(score>_0x168dep or(score==_0x168dep and _0x1e5wts<_0x441kzy))then
-_0x168dep=score
-_0x441kzy=_0x1e5wts
-_0x440lfh=_0x442ljb
-end
-end
-end
-end
-return _0x440lfh
-end
-function T.pickNearestEnemy(_0xbacge,_0x447uzv)
-local _0x440lfh,_0x441kzy=nil,_0x447uzv
-for _,_0x201uoh in ipairs(Players:GetPlayers())do
-if _0x201uoh==T.lp then
-continue
-end
-if T.isRobloxFriendName(_0x201uoh.Name)then
-continue
-end
-local _0x442ljb=T.getPlayerCharModel(_0x201uoh)
-if not _0x442ljb or not _0x442ljb.Parent then
-continue
-end
-local hrp=_0x442ljb:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local _0x443qwb=_0x442ljb:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if hrp and _0x443qwb and _0x443qwb.Health>0 then
-local delta=hrp.Position-_0xbacge
-local _0x1e5wts=delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z
-if _0x1e5wts<=_0x447uzv and _0x1e5wts<_0x441kzy then
-_0x441kzy=_0x1e5wts
-_0x440lfh=_0x442ljb
-end
-end
-end
-return _0x440lfh
-end
-function T.findClosestTarget()
-local _0x444ymz=T.getLocalCharacter()
-local _0x445qco=_0x444ymz and _0x444ymz:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not _0x445qco then
-T.cachedLocalHRP=nil
-return nil
-end
-T.cachedLocalHRP=_0x445qco
-local _0x446yno=tonumber(_0x7jvd.THUD_TargetRange)or 120
-local _0x447uzv=_0x446yno*_0x446yno
-local _0x448dxe=tonumber(_0x7jvd.THUD_FriendHitRange)or 18
-local _0xbacge=_0x445qco.Position
-local _0x449tqy=T.pickBestEnemyInRange(_0xbacge,_0x447uzv,_0x448dxe,_0x444ymz,nil)
-if _0x449tqy then
-return _0x449tqy
-end
-local _0xbbnwn=tonumber(_0x7jvd.THUD_NearRange)or 35
-local _0xbcyxs=_0xbbnwn*_0xbbnwn
-return T.pickNearestEnemy(_0xbacge,math.min(_0xbcyxs,_0x447uzv))
-end
-function T.buildSyncPairs(realModel)
-T.syncPairs={}
-if not realModel or not T.cloneModel then
-return
-end
-for _,realPart in ipairs(realModel:GetDescendants())do
-if realPart:IsA(_D({228,210,179,168,138,134,134,117},166))and realPart.Name~=_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166)then
-local segs={}
-local _0x1beeoo=realPart.Parent
-while _0x1beeoo and _0x1beeoo~=realModel do
-table.insert(segs,1,_0x1beeoo.Name)
-_0x1beeoo=_0x1beeoo.Parent
-end
-table.insert(segs,realPart.Name)
-local _0x44bcnx=T.cloneModel
-for _,seg in ipairs(segs)do
-_0x44bcnx=_0x44bcnx and _0x44bcnx:FindFirstChild(seg)
-end
-if _0x44bcnx and _0x44bcnx:IsA(_D({228,210,179,168,138,134,134,117},166))then
-T.syncPairs[#T.syncPairs+1]={real=realPart,clone=_0x44bcnx}
-end
-end
-end
-end
-function T.syncLivePose()
-if not T.currentTarget or not T.cloneModel then
-return
-end
-local _0x44csli=T.currentTarget:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local _0x44duhv=T.cloneModel:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if not _0x44csli or not _0x44duhv then
-return
-end
-_0x44duhv.CFrame=CFrame.new(0,0,0)
-for i=1,#T.syncPairs do
-local pair=T.syncPairs[i]
-if pair.real.Parent and pair.clone.Parent then
-local _0x44fkuv=_0x44csli.CFrame:ToObjectSpace(pair.real.CFrame)
-pair.clone.CFrame=_0x44duhv.CFrame:ToWorldSpace(_0x44fkuv)
-end
-end
-end
-function T.rebuildPreview(_0x113daf)
-T.unwatchTarget()
-T.syncPairs={}
-if T.cloneModel then
-T.cloneModel:Destroy()
-T.cloneModel=nil
-end
-if not _0x113daf then
-return
-end
-T.watchTarget(_0x113daf)
-_0x113daf.Archivable=true
-local _0x450ela=_0x113daf:Clone()
-_0x113daf.Archivable=false
-for _,obj in ipairs(_0x450ela:GetDescendants())do
-if obj:IsA(_D({234,220,163,172,182,180,151,115,103,107,92},166))or obj:IsA(_D({245,208,178,164,170,147},166))or obj:IsA(_D({245,220,181,163,190},166))or obj:IsA(_D({231,221,169,160,187,147,145},166))then
-obj:Destroy()
-elseif obj:IsA(_D({228,210,179,168,138,134,134,117},166))then
-obj.CanCollide=false
-obj.Anchored=true
-end
-end
-local _0x44duhv=_0x450ela:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if _0x44duhv then
-_0x44duhv.CFrame=CFrame.new(0,0,0)
-_0x44duhv.Anchored=true
-end
-local _0x443qwb=_0x450ela:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-if _0x443qwb then
-_0x443qwb.PlatformStand=true
-_0x443qwb.AutoRotate=false
-_0x443qwb.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
-end
-_0x450ela.Parent=T.viewport
-T.cloneModel=_0x450ela
-T.lastItemCount=_G.HubModelDescendantCount(_0x113daf)
-T.modelDirty=false
-T.buildSyncPairs(_0x113daf)
-T.syncLivePose()
-T.lastPoseSync=tick()
-end
-function T.clearTarget()
-T.unwatchTarget()
-T.currentTarget=nil
-T.syncPairs={}
-T.lastHpShown=-1
-T.lastHpPct=-1
-T.lastDistShown=-1
-if T.hpTween then
-pcall(function()
-T.hpTween:Cancel()
-end)
-T.hpTween=nil
-end
-if T.cloneModel then
-T.cloneModel:Destroy()
-T.cloneModel=nil
-end
-T.frame.Visible=false
-end
-function T.setHealthPercent(pct,instant)
-pct=math.clamp(pct,0,1)
-local _0x451elr=math.floor(pct*1000+0.5)/10
-T.healthLabel.Text=string.format(_D({131,157,241,171,255,194},166),_0x451elr)
-T.lastHpShown=_0x451elr
-local _0x452pkt=math.abs(pct-(T.lastHpPct or-1))>0.0005
-if not _0x452pkt and not instant then
-return
-end
-T.lastHpPct=pct
-local goal=UDim2.new(pct,0,1,0)
-if T.hpTween then
-pcall(function()
-T.hpTween:Cancel()
-end)
-T.hpTween=nil
-end
-if instant then
-T.healthFill.Size=goal
-return
-end
-T.hpTween=T.tweenService:Create(
-T.healthFill,
-TweenInfo.new(0.35,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),
-{Size=goal}
-)
-T.hpTween:Play()
-end
-function T.setTarget(_0x113daf)
-if _0x113daf==T.currentTarget then
-return
-end
-T.currentTarget=_0x113daf
-if _0x113daf then
-T.rebuildPreview(_0x113daf)
-T.frame.Visible=true
-T._0x40fqmz.Text=_0x113daf.Name
-T.setHealthPercent(1,true)
-else
-T.clearTarget()
-end
-end
-function T.updateHudLabels()
-local _0x453qus=T.currentTarget:FindFirstChildOfClass(_D({238,198,173,172,180,136,157,101},166))
-local _0x44csli=T.currentTarget:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-local _0x445qco=T.cachedLocalHRP
-if not _0x445qco or not _0x445qco.Parent then
-local _0x444ymz=T.getLocalCharacter()
-_0x445qco=_0x444ymz and _0x444ymz:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-T.cachedLocalHRP=_0x445qco
-end
-if not(_0x453qus and _0x44csli and _0x445qco)then
-return
-end
-local maxHp=math.max(1,_0x453qus.MaxHealth)
-local pct=math.clamp(_0x453qus.Health/maxHp,0,1)
-T.setHealthPercent(pct,false)
-local delta=_0x445qco.Position-_0x44csli.Position
-local dist=math.sqrt(delta.X*delta.X+delta.Y*delta.Y+delta.Z*delta.Z)
-local _0x456hcq=math.floor(dist*10+0.5)/10
-if _0x456hcq~=T.lastDistShown then
-T.lastDistShown=_0x456hcq
-T.distanceLabel.Text=string.format(_D({226,218,179,185,187,137,151,100,52,59,13,27,115,41,124,4},166),_0x456hcq)
-end
-end
-function T.updateViewportPose()
-if not T.currentTarget or not T.cloneModel then
-return
-end
-T.syncLivePose()
-local _0x44duhv=T.cloneModel:FindFirstChild(_D({238,198,173,172,180,136,157,101,92,116,71,65,18,46,46,29},166))
-if _0x44duhv then
-T.vpCamera.CFrame=CFrame.new(
-_0x44duhv.Position+Vector3.new(0,0.7,-4.6),
-_0x44duhv.Position+Vector3.new(0,0.1,0)
-)
-end
-end
-function T.onRenderStep()
-if _0x7jvd.THUD_Active~=true then
-if T.frame.Visible then
-T.clearTarget()
-end
-return
-end
-local now=tick()
-if now-T.lastTargetScan>=T.TARGET_SCAN_INTERVAL then
-T.lastTargetScan=now
-T.setTarget(T.findClosestTarget())
-end
-if not T.currentTarget or not T.currentTarget.Parent then
-if T.currentTarget then
-T.clearTarget()
-end
-return
-end
-if T.modelDirty then
-T.modelDirty=false
-local cnt=_G.HubModelDescendantCount(T.currentTarget)
-if cnt~=T.lastItemCount then
-T.rebuildPreview(T.currentTarget)
-end
-end
-if now-T.lastUiUpdate>=T.UI_UPDATE_INTERVAL then
-T.lastUiUpdate=now
-T.updateHudLabels()
-end
-if now-T.lastPoseSync>=T.POSE_SYNC_INTERVAL then
-T.lastPoseSync=now
-T.updateViewportPose()
-end
-end
-end
-do
-RunService.Heartbeat:Connect(function()
-if _0x7jvd.THUD_Active~=true then
-return
-end
-_G.HubTHUD.onRenderStep()
-end)
-end
-UIS.InputBegan:Connect(_G._0x70sgm)
-local function _0x458ehc()
-_0x7jvd.ESP_Main=false
-_0x7jvd.ESP_PureSkins=false
-_0x7jvd.ESP_Text=false
-_0x7jvd.ESP_God_Enabled=false
-_0x7jvd.ItemTp_Esp=false
-R.ESP_Enabled=false
-R.ESP_PureSkins=false
-R.ESP_Names=false
-R.ESP_God_Enabled=false
-if _G._0x427twv then
-pcall(_G._0x427twv)
-end
-if _G.HubGodESP and _G.HubGodESP.stop then
-pcall(function()
-_G.HubGodESP.stop()
-end)
-end
-for _,inst in ipairs(workspace:GetDescendants())do
-if inst.Name==_D({238,198,162,142,178,130,135,117,75,104,88,125,14},166)or inst.Name==_D({238,198,162,142,178,130,135,117,75,104,88,119,0},166)then
-pcall(function()
-inst:Destroy()
-end)
-end
-end
-pcall(function()
-_G.hubSyncToggle(_D({227,224,144,146,151,134,157,111},166),false)
-_G.hubSyncToggle(_D({227,224,144,146,138,146,134,100,93,112,65,91,49},166),false)
-_G.hubSyncToggle(_D({227,224,144,146,142,130,140,117},166),false)
-_G.hubSyncToggle(_D({227,224,144,146,157,136,144,94,75,117,73,87,46,42,56},166),false)
-_G.hubSyncToggle(_D({239,199,165,160,142,151,171,68,125,107},166),false)
-end)
-end
-_0x75sam()
-_0x458ehc()
-task.defer(function()
-task.wait(0.6)
-if _G.HubGodESP and _G.HubGodESP.runStartupGod33Scan then
-pcall(_G.HubGodESP.runStartupGod33Scan)
-end
-end)
+-- protected
+local _K=186
+local _S=table.concat({
+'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'
+})
+local function _B(data)
+	local b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+	data=string.gsub(data,'[^'..b..'=]','')
+	return (data:gsub('.',function(x)
+		if x=='=' then return '' end
+		local r,f='',(b:find(x,1,true)-1)
+		for i=6,1,-1 do r=r..(f%2^i-f%2^(i-1)>0 and '1' or '0') end
+		return r
+	end):gsub('%d%d%d?%d?%d?%d?%d?%d?',function(x)
+		if #x~=8 then return '' end
+		local c=0
+		for i=1,8 do c=c+(x:sub(i,i)=='1' and 2^(8-i) or 0) end
+		return string.char(c)
+	end))
+end
+local function _X(s,k)
+	local t={}
+	for i=1,#s do
+		local v=string.byte(s,i)
+		local kk=(k+(i-1)*17)%256
+		local r=0
+		local a,b=v,kk
+		for bit=0,7 do
+			local abit=a%2
+			local bbit=b%2
+			if abit~=bbit then r=r+2^bit end
+			a=(a-abit)/2
+			b=(b-bbit)/2
+		end
+		t[i]=string.char(r)
+	end
+	return table.concat(t)
+end
+local _src=_X(_B(_S),_K)
+local _fn=loadstring or load
+local _c,_e=_fn(_src)
+if not _c then error(_e) end
+_c()
